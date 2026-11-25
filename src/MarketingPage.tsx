@@ -3,8 +3,8 @@ import Hero from './components/Hero';
 import Features from './components/Features';
 import GatewaySection from './components/gateway/GatewaySection';
 import Pricing from './components/Pricing';
-//import Highlights from './components/Highlights';
 import FAQ from './components/FAQ';
+import FinalCta from './components/FinalCta';
 import Footer from './components/Footer';
 import CookieConsentToast from './components/CookieConsentToast';
 
@@ -67,7 +67,7 @@ export default function MarketingPage() {
       '@type': 'WebSite',
       name: 'Factory Flow',
       url: 'https://factoryflow.io/',
-      description: 'Production monitoring for modern factories',
+      description: 'Real-time production monitoring for any machine',
       publisher: {
         '@type': 'Organization',
         name: 'Factory Flow',
@@ -76,7 +76,7 @@ export default function MarketingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20">
+    <div className="min-h-screen bg-canvas text-ink">
       {structuredData.map((item, i) => (
         <script
           key={i}
@@ -92,6 +92,7 @@ export default function MarketingPage() {
         <GatewaySection />
         <Pricing />
         <FAQ />
+        <FinalCta />
       </main>
       <Footer />
       <CookieConsentToast />

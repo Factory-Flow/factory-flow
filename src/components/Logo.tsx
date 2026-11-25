@@ -5,7 +5,7 @@ export default function SitemarkIcon(props: React.SVGProps<SVGSVGElement>) {
       width="130"
       viewBox="0 0 1323.51 254.57"
       fill="currentColor"
-      className="text-white mr-2"
+      className="text-ink mr-2"
       role="img"
       aria-label="Factory Flow Logo"
       {...props}

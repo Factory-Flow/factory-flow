@@ -40,7 +40,7 @@ import {
 import { Link } from 'react-router-dom';
 import AppAppBar from '../AppAppBar';
 import Footer from '../Footer';
-import BetaSignupForm from '../BetaSignupForm';
+import { Container, buttonClass } from '../ui';
 import FactoryFlowMark from './FactoryFlowMark';
 import MatchupBadge from './MatchupBadge';
 import ToolTile from './ToolTile';
@@ -77,18 +77,18 @@ export type ComparisonPageProps = {
 
 function CellIcon({ kind }: { kind: ComparisonCellKind }) {
   if (kind === 'yes') {
-    return <Check className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
+    return <Check className="w-4 h-4 text-run flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
   }
   if (kind === 'partial') {
-    return <Minus className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
+    return <Minus className="w-4 h-4 text-idle flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
   }
-  return <X className="w-4 h-4 text-red-400/70 flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
+  return <X className="w-4 h-4 text-fault/80 flex-shrink-0 mt-0.5" strokeWidth={2.5} />;
 }
 
 const cellTone: Record<ComparisonCellKind, { bg: string; text: string }> = {
-  yes: { bg: 'bg-green-500/[0.05]', text: 'text-white/90' },
-  partial: { bg: 'bg-amber-500/[0.05]', text: 'text-secondary' },
-  no: { bg: 'bg-red-500/[0.04]', text: 'text-white/45' },
+  yes: { bg: 'bg-run/[0.05]', text: 'text-ink' },
+  partial: { bg: 'bg-idle/[0.05]', text: 'text-ink-2' },
+  no: { bg: '', text: 'text-ink-3' },
 };
 
 const rowIcons: Record<string, LucideIcon> = {
@@ -138,7 +138,7 @@ const rowIcons: Record<string, LucideIcon> = {
 
 function RowIcon({ label }: { label: string }) {
   const Icon = rowIcons[label] ?? Circle;
-  return <Icon className="w-4 h-4 text-white/70 flex-shrink-0" strokeWidth={2} />;
+  return <Icon className="w-4 h-4 text-ink-3 flex-shrink-0" strokeWidth={2} />;
 }
 
 export default function ComparisonPage({
@@ -152,61 +152,52 @@ export default function ComparisonPage({
   otherComparisons = [],
 }: ComparisonPageProps) {
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20">
+    <div className="min-h-screen bg-canvas text-ink">
       <AppAppBar />
-      <main className="relative pt-32 pb-24 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-white/[0.04] blur-[150px] rounded-full pointer-events-none hidden md:block" />
+      <main className="pt-28 md:pt-32">
+        {/* Header */}
+        <Container className="pb-16 md:pb-20">
+          <Link
+            to="/compare"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            All comparisons
+          </Link>
 
-        <div className="max-w-[1280px] mx-auto px-6 md:px-8 relative z-10">
-          <div className="max-w-[1200px] mx-auto mb-8">
-            <Link
-              to="/compare"
-              className="inline-flex items-center gap-1.5 text-sm text-secondary hover:text-white transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-              All comparisons
-            </Link>
-          </div>
-
-          <div className="max-w-[760px] mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center mt-10">
             <div className="mb-8">
               <MatchupBadge toolName={toolName} logo={logo} size="lg" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] mb-6 text-white">
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-ink text-balance">
               {title}
             </h1>
-            <p className="text-lg text-secondary leading-relaxed max-w-[620px] mx-auto">{intro}</p>
+            <p className="mt-6 text-lg text-ink-2 leading-relaxed max-w-2xl mx-auto text-pretty">{intro}</p>
           </div>
+        </Container>
 
-          {/* Comparison table */}
-          <div className="max-w-[1200px] mx-auto mb-20">
-            <div className="rounded-2xl border border-white/[0.12] bg-white/[0.02] overflow-x-auto">
+        {/* Comparison table */}
+        <section className="bg-surface border-y border-line py-16 md:py-20">
+          <Container>
+            <div className="rounded-2xl border border-line bg-canvas shadow-sm overflow-x-auto">
               <div className="min-w-[640px]">
-                <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-white/[0.08]">
-                  <div className="px-6 py-4" />
+                <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-line bg-surface">
+                  <div className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-ink-3 flex items-center">Feature</div>
                   <div className="px-6 py-4 flex items-center gap-2.5">
-                    {logo.kind === 'image' ? (
-                      <div className="w-6 h-6 rounded-full overflow-hidden ring-1 ring-white/10 flex-shrink-0">
-                        <img src={logo.src} alt={logo.alt} className="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <div className={`w-6 h-6 rounded-md ${logo.bg} flex items-center justify-center flex-shrink-0`}>
-                        <logo.Icon className={`w-4 h-4 ${logo.color}`} strokeWidth={1.75} />
-                      </div>
-                    )}
-                    <span className="text-sm font-medium text-white/70 truncate">{toolName}</span>
+                    <ToolTile logo={logo} size="xs" />
+                    <span className="text-sm font-semibold text-ink-2 truncate">{toolName}</span>
                   </div>
                   <div className="px-6 py-4 flex items-center gap-2.5">
-                    <div className="w-6 h-6 rounded-md bg-white flex items-center justify-center flex-shrink-0">
-                      <FactoryFlowMark className="w-4 h-4 text-black" />
+                    <div className="w-6 h-6 rounded-md bg-accent flex items-center justify-center flex-shrink-0">
+                      <FactoryFlowMark className="w-4 h-4 text-white" />
                     </div>
-                    <span className="text-sm font-semibold text-white truncate">Factory Flow</span>
+                    <span className="text-sm font-semibold text-ink truncate">Factory Flow</span>
                   </div>
                 </div>
-                <div className="divide-y divide-white/[0.06]">
+                <div className="divide-y divide-line">
                   {rows.map((row) => (
                     <div key={row.label} className="grid grid-cols-[1fr_1fr_1fr]">
-                      <div className="px-6 py-4 text-sm font-medium text-white flex items-center gap-2.5">
+                      <div className="px-6 py-4 text-sm font-medium text-ink flex items-center gap-2.5">
                         <RowIcon label={row.label} />
                         {row.label}
                       </div>
@@ -223,38 +214,50 @@ export default function ComparisonPage({
                 </div>
               </div>
             </div>
-            <p className="sm:hidden text-xs text-white/30 text-center mt-3">Swipe to see the full table →</p>
-          </div>
+            <p className="sm:hidden text-xs text-ink-3 text-center mt-3">Swipe to see the full table →</p>
+          </Container>
+        </section>
 
+        <Container className="py-16 md:py-20">
           {/* When the alternative still makes sense */}
-          <div className="max-w-[720px] mx-auto mb-20">
-            <h2 className="text-xl font-semibold text-white mb-4">{whenGoodTitle}</h2>
-            {whenGoodParagraphs.map((paragraph, i) => (
-              <p key={i} className="text-secondary leading-relaxed mb-3 last:mb-0">
-                {paragraph}
-              </p>
-            ))}
+          <div className="max-w-2xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-4 text-balance">{whenGoodTitle}</h2>
+            <div className="space-y-4">
+              {whenGoodParagraphs.map((paragraph, i) => (
+                <p key={i} className="text-base text-ink-2 leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
           {/* CTA */}
-          <div className="max-w-[500px] mx-auto text-center">
-            <h2 className="text-2xl font-semibold text-white mb-3">Get started today</h2>
-            <BetaSignupForm />
+          <div className="max-w-2xl mx-auto mt-16 rounded-2xl border border-line bg-surface p-8 md:p-10 text-center">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Get started today</h2>
+            <p className="mt-3 text-ink-2">See your machines live in Factory Flow without months of integration work.</p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
+                Get started
+              </a>
+              <a href="https://demo.factoryflow.io" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>
+                Try demo
+              </a>
+            </div>
           </div>
 
           {/* See also */}
           {otherComparisons.length > 0 && (
-            <div className="max-w-[1200px] mx-auto mt-20 pt-12 border-t border-white/[0.08]">
-              <p className="text-sm font-medium text-secondary text-center mb-6">See also</p>
-              <div className="rounded-2xl border border-white/[0.12] bg-white/[0.02] overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y divide-x divide-white/[0.06]">
+            <div className="mt-20 pt-12 border-t border-line">
+              <p className="text-sm font-semibold text-ink-3 text-center mb-6">More comparisons</p>
+              <div className="rounded-2xl border border-line overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-line">
                 {otherComparisons.map((c) => (
                   <Link
                     key={c.slug}
                     to={`/compare/${c.slug}`}
-                    className="group p-4 sm:p-5 flex flex-col items-center gap-2 text-center hover:bg-white/[0.04] transition-colors"
+                    className="group bg-canvas p-4 sm:p-5 flex flex-col items-center gap-2 text-center hover:bg-surface transition-colors"
                   >
                     <ToolTile logo={c.logo} size="sm" />
-                    <span className="text-sm font-medium text-white/80 group-hover:text-white transition-colors">
+                    <span className="text-sm font-medium text-ink-2 group-hover:text-ink transition-colors">
                       vs. {c.toolName}
                     </span>
                   </Link>
@@ -262,7 +265,7 @@ export default function ComparisonPage({
               </div>
             </div>
           )}
-        </div>
+        </Container>
       </main>
       <Footer />
     </div>

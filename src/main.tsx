@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import "@fontsource/geist-sans/latin.css";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -11,7 +10,6 @@ import {
 } from "react-router-dom";
 import ReactGA from "react-ga4";
 
-import { Provider } from "./provider.tsx";
 import "./index.css";
 import MarketingPage from "./MarketingPage.tsx";
 import TermsPage from "./TermsPage.tsx";
@@ -85,20 +83,18 @@ function LegacyLegalRedirect() {
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <Provider>
-        <ScrollToTop />
-        <AnalyticsTracker />
-        <Routes>
-          <Route path="/" element={<MarketingPage />} />
-          <Route path="/legal" element={<LegacyLegalRedirect />} />
-          <Route path="/legal/:sectionId" element={<LegacyLegalRedirect />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/cookies" element={<CookiesPage />} />
-          <Route path="/compare" element={<Navigate to="/" replace />} />
-          <Route path="/compare/:slug" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Provider>
+      <ScrollToTop />
+      <AnalyticsTracker />
+      <Routes>
+        <Route path="/" element={<MarketingPage />} />
+        <Route path="/legal" element={<LegacyLegalRedirect />} />
+        <Route path="/legal/:sectionId" element={<LegacyLegalRedirect />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
+        <Route path="/compare" element={<Navigate to="/" replace />} />
+        <Route path="/compare/:slug" element={<Navigate to="/" replace />} />
+      </Routes>
     </BrowserRouter>
   </React.StrictMode>,
 );

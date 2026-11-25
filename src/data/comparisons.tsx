@@ -22,11 +22,11 @@ export const comparisons: ComparisonDefinition[] = [
   {
     slug: 'manual',
     toolName: 'Manual tracking',
-    logo: { kind: 'icon', Icon: ClipboardList, color: 'text-amber-400', bg: 'bg-amber-500/10' },
+    logo: { kind: 'icon', Icon: ClipboardList, color: 'text-amber-600', bg: 'bg-amber-500/10' },
     title: (
       <>
         Clipboards and spreadsheets work.{' '}
-        <span className="text-gradient">Until someone asks for last month's trend.</span>
+        <span className="text-ink-3">Until someone asks for last month's trend.</span>
       </>
     ),
     intro:
@@ -91,7 +91,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         Node-RED is great for wiring things up.{' '}
-        <span className="text-gradient">It wasn't built to be your analytics platform.</span>
+        <span className="text-ink-3">It wasn't built to be your analytics platform.</span>
       </>
     ),
     intro:
@@ -156,7 +156,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         Ignition can build almost anything.{' '}
-        <span className="text-gradient">That's also the problem.</span>
+        <span className="text-ink-3">That's also the problem.</span>
       </>
     ),
     intro:
@@ -221,7 +221,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         Tulip lets you build almost any shop-floor app.{' '}
-        <span className="text-gradient">We built the one you actually need first.</span>
+        <span className="text-ink-3">We built the one you actually need first.</span>
       </>
     ),
     intro:
@@ -286,7 +286,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         MachineMetrics goes deep on CNC.{' '}
-        <span className="text-gradient">We cover the whole floor.</span>
+        <span className="text-ink-3">We cover the whole floor.</span>
       </>
     ),
     intro:
@@ -351,7 +351,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         Vorne put a scoreboard on the line.{' '}
-        <span className="text-gradient">We put the whole floor on your screen.</span>
+        <span className="text-ink-3">We put the whole floor on your screen.</span>
       </>
     ),
     intro:
@@ -411,7 +411,7 @@ export const comparisons: ComparisonDefinition[] = [
     title: (
       <>
         Grafana makes a great dashboard.{' '}
-        <span className="text-gradient">Someone still has to build everything behind it.</span>
+        <span className="text-ink-3">Someone still has to build everything behind it.</span>
       </>
     ),
     intro:
@@ -472,11 +472,11 @@ export const comparisons: ComparisonDefinition[] = [
   {
     slug: 'ai-built',
     toolName: 'AI-built internal tools',
-    logo: { kind: 'icon', Icon: Sparkles, color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    logo: { kind: 'icon', Icon: Sparkles, color: 'text-violet-600', bg: 'bg-violet-500/10' },
     title: (
       <>
         AI can write the code in an afternoon.{' '}
-        <span className="text-gradient">Running it reliably for a year is a different job.</span>
+        <span className="text-ink-3">Running it reliably for a year is a different job.</span>
       </>
     ),
     intro:

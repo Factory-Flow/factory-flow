@@ -194,12 +194,12 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
   return createPortal(
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center p-6 transition-all duration-200 ${
-        visible ? 'bg-black/85 backdrop-blur-sm' : 'bg-transparent backdrop-blur-none'
+        visible ? 'bg-ink/50 backdrop-blur-sm' : 'bg-transparent backdrop-blur-none'
       }`}
       onClick={handleClose}
     >
       <div
-        className={`relative w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#0a0b0d] p-6 shadow-2xl transition-all duration-200 ${
+        className={`relative w-full max-w-md rounded-2xl border border-line bg-canvas p-6 shadow-2xl transition-all duration-200 ${
           visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -208,31 +208,31 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
           type="button"
           onClick={handleClose}
           aria-label="Close"
-          className="absolute top-4 right-4 text-secondary hover:text-white transition-colors"
+          className="absolute top-4 right-4 text-ink-3 hover:text-ink transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {status === 'success' ? (
           <div className="py-1">
-            <div className="w-11 h-11 rounded-xl bg-green-500/10 border border-green-400/20 flex items-center justify-center mb-4">
-              <Check className="w-5 h-5 text-green-400" strokeWidth={2.5} />
+            <div className="w-11 h-11 rounded-xl bg-run/10 border border-run/20 flex items-center justify-center mb-4">
+              <Check className="w-5 h-5 text-run" strokeWidth={2.5} />
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Check your email</h3>
-            <p className="text-sm text-secondary leading-relaxed">
-              We sent a download link to <span className="text-white">{email}</span>. It expires in an hour.
+            <h3 className="text-lg font-semibold text-ink mb-2">Check your email</h3>
+            <p className="text-sm text-ink-2 leading-relaxed">
+              We sent a download link to <span className="font-medium text-ink">{email}</span>. It expires in an hour.
             </p>
           </div>
         ) : (
           <>
-            <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/[0.08] flex items-center justify-center mb-4">
-              <GatewayMark className="w-5 h-5 text-white" />
+            <div className="w-11 h-11 rounded-xl bg-accent-soft flex items-center justify-center mb-4">
+              <GatewayMark className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="text-lg font-semibold text-white mb-1 pr-6">
+            <h3 className="text-lg font-semibold text-ink mb-1 pr-6">
               Download Factory Flow{' '}
-              <span className="bg-clip-text text-transparent bg-gradient-to-br from-purple-400 to-indigo-400">Gateway</span>
+              Gateway
             </h3>
-            <p className="text-sm text-secondary leading-relaxed mb-5">
+            <p className="text-sm text-ink-2 leading-relaxed mb-5">
               We'll send you a one-time download link.
             </p>
 
@@ -246,8 +246,8 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
                     aria-pressed={topPlatform === p.value}
                     className={`flex flex-col items-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium transition-colors cursor-pointer ${
                       topPlatform === p.value
-                        ? 'border-indigo-400/50 bg-indigo-500/10 text-white'
-                        : 'border-white/[0.12] bg-white/[0.02] text-secondary hover:bg-white/[0.04] hover:text-white'
+                        ? 'border-accent bg-accent-soft text-accent'
+                        : 'border-line bg-canvas text-ink-2 hover:bg-surface hover:text-ink'
                     }`}
                   >
                     {p.icon}
@@ -266,8 +266,8 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
                       aria-pressed={platform === v.value}
                       className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
                         platform === v.value
-                          ? 'border-indigo-400/50 bg-indigo-500/10 text-white'
-                          : 'border-white/[0.12] bg-white/[0.02] text-secondary hover:bg-white/[0.04] hover:text-white'
+                          ? 'border-accent bg-accent-soft text-accent'
+                          : 'border-line bg-canvas text-ink-2 hover:bg-surface hover:text-ink'
                       }`}
                     >
                       {v.label}
@@ -282,17 +282,17 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.12] bg-white/[0.02] px-3 py-2.5 text-sm text-white placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+                className="w-full rounded-lg border border-line-strong bg-canvas px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
 
               {TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
 
-              {status === 'error' && <p className="text-xs text-red-400">{errorMessage}</p>}
+              {status === 'error' && <p className="text-xs text-fault">{errorMessage}</p>}
 
               <button
                 type="submit"
                 disabled={!email || !turnstileToken || status === 'submitting'}
-                className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-white text-black font-medium hover:bg-white/90 transition-all text-[15px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-colors text-base cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === 'submitting' && <Loader2 className="w-4 h-4 animate-spin" />}
                 Send me the download link

@@ -38,17 +38,17 @@ export default function CookieConsentToast() {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-6">
-      <div className="bg-[#0d0e10]/95 backdrop-blur-xl border card-border-hover p-5 rounded-xl shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <div className="bg-canvas border border-line p-5 rounded-xl shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="flex-1 text-sm">
-          <p className="font-medium text-white mb-1.5 text-[15px]">We use cookies</p>
-          <p className="text-secondary text-[13px] leading-relaxed">
+          <p className="font-semibold text-ink mb-1">We use cookies</p>
+          <p className="text-ink-2 text-sm leading-relaxed">
             We use cookies to improve your experience. By clicking accept, you agree to our{' '}
-            <a href="/privacy" className="text-white hover:text-white/80 underline underline-offset-2 transition-colors">privacy policy</a>.
+            <a href="/privacy" className="text-accent hover:text-accent-hover underline underline-offset-2 transition-colors">privacy policy</a>.
           </p>
         </div>
         <button
           onClick={handleAccept}
-          className="px-5 py-2 bg-white text-black font-medium rounded-md hover:bg-white/90 transition-all whitespace-nowrap text-sm cursor-pointer"
+          className="px-5 py-2 bg-accent text-white font-medium rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap text-sm cursor-pointer"
         >
           Accept
         </button>

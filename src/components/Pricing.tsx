@@ -1,6 +1,12 @@
 import { Check, Server } from 'lucide-react';
+import { Section, SectionHeader, buttonClass } from './ui';
 
 export default function Pricing() {
+  const scrollToGateway = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.getElementById('gateway')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const scrollToLimits = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     document.getElementById('plan-limits')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -32,7 +38,12 @@ export default function Pricing() {
         'Visualize your factory in 3D with overlaid analytics',
         'Invite your team to collaborate',
         'Set up rules to notify your team the instant performance issues occur',
-        'Connect directly to your data sources with Factory Flow Gateway'
+        <>
+          Connect directly to your data sources with{' '}
+          <a href="#gateway" onClick={scrollToGateway} className="font-medium text-accent hover:text-accent-hover">
+            Factory Flow Gateway
+          </a>
+        </>
       ],
       cta: {
         label: 'Get started',
@@ -67,7 +78,7 @@ export default function Pricing() {
   ];
 
   const usageTable = [
-    { label: 'Facilities',           basic: '1',          pro: '1',          enterprise: '3',        selfHosted: 'Unlimited*' },
+    { label: 'Facilities',           basic: '1',          pro: '2',          enterprise: '5',        selfHosted: 'Unlimited*' },
     { label: 'Machines',             basic: '5',          pro: '25',         enterprise: '200',      selfHosted: 'Unlimited*' },
     { label: 'Production lines',     basic: '1',          pro: '3',          enterprise: '15',       selfHosted: 'Unlimited*' },
     { label: 'Shifts',               basic: '3',          pro: '5',          enterprise: '10',       selfHosted: 'Unlimited*' },
@@ -80,170 +91,171 @@ export default function Pricing() {
     { label: 'Alert group members',  basic: '—',          pro: '5',          enterprise: '20',       selfHosted: 'Unlimited*' },
     { label: 'Alert history',        basic: '—',          pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
     { label: 'Audit logs',           basic: '100',        pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
-    { label: 'API tokens',           basic: '1',          pro: '5',          enterprise: '5',        selfHosted: 'Unlimited*' },
+    { label: 'API tokens',           basic: '1',          pro: '5',          enterprise: '10',        selfHosted: 'Unlimited*' },
     { label: 'Email alerts / month', basic: '50',         pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
     { label: 'Data retention',       basic: '3 months',   pro: '6 months',   enterprise: '1 year',   selfHosted: 'Unlimited*' },
   ];
 
+  const comingSoon = (
+    <span className="inline-flex items-center rounded-full bg-surface border border-line px-2 py-0.5 text-xs font-medium text-ink-3">
+      Coming soon
+    </span>
+  );
+
+  const compareLink = (
+    <a href="#plan-limits" onClick={scrollToLimits} className="mt-5 inline-block text-sm font-medium text-accent hover:text-accent-hover transition-colors">
+      Compare all features →
+    </a>
+  );
+
   return (
-    <section id="pricing" className="pt-12 pb-24 md:pt-16 md:pb-32 relative">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-8">
-        {/* Header */}
-        <div className="text-center max-w-[720px] mx-auto mb-16 md:mb-20">
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-4 text-white">
-            Pricing
-          </h2>
-          <p className="text-lg md:text-xl text-secondary">
-            Choose the plan that fits your operation
-          </p>
-        </div>
+    <Section id="pricing" tone="surface">
+      <SectionHeader eyebrow="Pricing" title="Choose the plan that fits your operation" lead="Simple monthly pricing. Cancel anytime." />
 
-        {/* Pricing cards */}
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {tiers.map((tier) => (
-            <div
-              key={tier.name}
-              className={`relative flex flex-col rounded-2xl p-8 border transition-all duration-300 bg-white/[0.02] ${tier.highlight
-                ? 'border-white/20 hover:border-white/30'
-                : 'card-border hover:card-border-hover'
-                }`}
-            >
-              {tier.highlight && (
-                <span className="absolute -top-3 left-6 rounded-full bg-white text-black text-xs font-semibold px-3 py-1 shadow-lg">
-                  Most popular
-                </span>
-              )}
+      {/* Pricing cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {tiers.map((tier) => (
+          <div
+            key={tier.name}
+            className={`relative flex flex-col rounded-2xl p-8 bg-canvas shadow-sm ${tier.highlight ? 'border-2 border-accent' : 'border border-line'}`}
+          >
+            {tier.highlight && (
+              <span className="absolute -top-3 left-8 rounded-full bg-accent text-white text-xs font-semibold px-3 py-1">
+                Most popular
+              </span>
+            )}
 
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-white">{tier.name}</h3>
-              </div>
+            <h3 className="text-lg font-semibold text-ink">{tier.name}</h3>
 
-              <div className="mt-6 flex items-end gap-2">
-                <span className="text-4xl font-semibold text-white">{tier.price}</span>
-                <span className="text-sm text-tertiary">{tier.cadence}</span>
-              </div>
-
-              <a
-                href={tier.cta.href}
-                className={`mt-6 inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-all ${tier.highlight
-                  ? 'bg-white text-black hover:bg-white/90'
-                  : 'bg-white/5 text-white border card-border hover:card-border-hover hover:bg-white/[0.08]'
-                  }`}
-              >
-                {tier.cta.label}
-              </a>
-
-              <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="text-xs uppercase tracking-[0.12em] text-tertiary mb-4">What you can do</p>
-                <ul className="space-y-3 text-secondary">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-[15px] leading-relaxed">
-                      <Check className="mt-1 h-4 w-4 flex-shrink-0 text-green-400" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a href="#plan-limits" onClick={scrollToLimits} className="mt-4 inline-block text-xs text-tertiary hover:text-white/60 transition-colors">
-                  Compare all features →
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Self-Hosted Tier */}
-        <div className="max-w-[1200px] mx-auto mt-6">
-          <div className="relative flex flex-col md:flex-row md:items-center gap-8 rounded-2xl p-8 border bg-white/[0.02] card-border hover:card-border-hover transition-all duration-300">
-            <div className="flex-shrink-0 flex items-center gap-4">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10">
-                <Server className="h-5 w-5 text-white/70" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-xl font-semibold text-white">Self-Hosted</h3>
-                  <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-2 py-0.5 text-[11px] font-medium text-white/60 tracking-wide">Coming Soon</span>
-                </div>
-                <p className="text-sm text-tertiary mt-0.5">On-premise deployment</p>
-              </div>
+            <div className="mt-4 flex items-baseline gap-2">
+              <span className="text-4xl font-semibold tracking-tight text-ink">{tier.price}</span>
+              <span className="text-sm text-ink-3">{tier.cadence}</span>
             </div>
 
-            <div className="flex-1">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
-                {selfHostedFeatures.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3 text-[15px] leading-relaxed text-secondary">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />
+            <a href={tier.cta.href} className={buttonClass(tier.highlight ? 'primary' : 'secondary', 'md', 'mt-6')}>
+              {tier.cta.label}
+            </a>
+
+            <div className="mt-8 border-t border-line pt-6 flex-1 flex flex-col">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-4">What you can do</p>
+              <ul className="space-y-3 flex-1">
+                {tier.features.map((feature, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-ink-2">
+                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" strokeWidth={2.5} />
                     <span>{feature}</span>
-                  </div>
+                  </li>
                 ))}
+              </ul>
+              {compareLink}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Self-Hosted Tier */}
+      <div className="mt-6 flex flex-col md:flex-row md:items-center gap-8 rounded-2xl p-8 border border-line bg-canvas shadow-sm">
+        <div className="flex-shrink-0 flex items-center gap-4">
+          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-accent-soft">
+            <Server className="h-5 w-5 text-accent" strokeWidth={1.75} />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-ink">Self-Hosted</h3>
+              {comingSoon}
+            </div>
+            <p className="text-sm text-ink-3 mt-0.5">On-premise deployment</p>
+          </div>
+        </div>
+
+        <div className="flex-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+            {selfHostedFeatures.map((feature) => (
+              <div key={feature} className="flex items-start gap-3 text-sm leading-relaxed text-ink-2">
+                <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" strokeWidth={2.5} />
+                <span>{feature}</span>
               </div>
-              <a href="#plan-limits" onClick={scrollToLimits} className="mt-4 inline-block text-xs text-tertiary hover:text-white/60 transition-colors">
-                Compare all features →
-              </a>
-            </div>
-
-            <div className="flex-shrink-0">
-              <a
-                href="mailto:sales@factoryflow.io"
-                className="inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium bg-white/5 text-white border card-border hover:card-border-hover hover:bg-white/[0.08] transition-all whitespace-nowrap"
-              >
-                Contact sales
-              </a>
-            </div>
+            ))}
           </div>
+          {compareLink}
         </div>
 
-        {/* Usage limits table */}
-        <div className="max-w-[1200px] mx-auto mt-16">
-          <h3 id="plan-limits" className="text-lg font-semibold text-white mb-6">Plan limits</h3>
-          <div className="rounded-2xl border card-border overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr className="border-b border-white/20">
-                  <th className="text-left px-6 py-4 text-xs uppercase tracking-[0.12em] text-tertiary font-medium w-1/3">Feature</th>
-                  <th className="px-6 py-4 text-center text-secondary font-medium">
-                    <div>Basic</div>
-                    <div className="text-xs text-tertiary font-normal mt-0.5">$199 CAD/mo</div>
-                  </th>
-                  <th className="px-6 py-4 text-center text-secondary font-medium">
-                    <div>Pro</div>
-                    <div className="text-xs text-tertiary font-normal mt-0.5">$499 CAD/mo</div>
-                  </th>
-                  <th className="px-6 py-4 text-center text-secondary font-medium">
-                    <div>Enterprise</div>
-                    <div className="text-xs text-tertiary font-normal mt-0.5">$1,499 CAD/mo</div>
-                  </th>
-                  <th className="px-6 py-4 text-center text-secondary font-medium">
-                    <div>Self-Hosted</div>
-                    <div className="flex justify-center mt-1">
-                      <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-2 py-0.5 text-[11px] font-medium text-white/60 tracking-wide">Coming Soon</span>
-                    </div>
-                    <div className="text-xs text-tertiary font-normal mt-0.5">Contact sales</div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {usageTable.map((row, i) => (
-                  <tr
-                    key={row.label}
-                    className={`border-b border-white/[0.1] last:border-0 ${i % 2 === 0 ? 'bg-white/[0.04]' : 'bg-white/[0.01]'}`}
-                  >
-                    <td className="px-6 py-3.5 text-secondary">{row.label}</td>
-                    <td className="px-6 py-3.5 text-center tabular-nums text-white/80">{row.basic}</td>
-                    <td className="px-6 py-3.5 text-center tabular-nums text-white/80">{row.pro}</td>
-                    <td className="px-6 py-3.5 text-center tabular-nums text-white/80">{row.enterprise}</td>
-                    <td className="px-6 py-3.5 text-center tabular-nums text-white/80">{row.selfHosted}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center gap-2">
-          <p className="text-tertiary text-sm">* Subject to your infrastructure capacity.</p>
-          <p className="text-tertiary text-sm">Cancel anytime.</p>
+        <div className="flex-shrink-0">
+          <a href="mailto:sales@factoryflow.io" className={buttonClass('secondary', 'md')}>
+            Contact sales
+          </a>
         </div>
       </div>
-    </section>
+
+      {/* Usage limits table */}
+      <div className="mt-20">
+        <h3 id="plan-limits" className="scroll-mt-24 text-2xl font-semibold tracking-tight text-ink mb-6">Plan limits</h3>
+        {/* Scroll wrapper has top padding so the Pro pill can straddle the border without being clipped */}
+        <div className="overflow-x-auto pt-3 -mt-3">
+          <div className="min-w-[640px] rounded-2xl border border-line bg-canvas shadow-sm">
+          {/* border-separate so cell corners can be rounded (the Pro column matches the "Most popular" card) */}
+          <table className="w-full text-sm border-separate border-spacing-0">
+            <thead>
+              <tr>
+                <th className="text-left px-6 py-4 text-xs font-semibold uppercase tracking-wider text-ink-3 w-1/3 bg-surface border-b border-line rounded-tl-2xl">
+                  Feature
+                </th>
+                {[
+                  { name: 'Basic', note: '$199 CAD/mo' },
+                  { name: 'Pro', note: '$499 CAD/mo' },
+                  { name: 'Enterprise', note: '$1,499 CAD/mo' },
+                ].map((col) => (
+                  <th
+                    key={col.name}
+                    className={`px-6 py-4 text-center font-semibold text-ink border-b border-line ${
+                      col.name === 'Pro'
+                        ? 'relative bg-accent-soft border-x-2 border-t-2 border-x-accent border-t-accent rounded-t-2xl'
+                        : 'bg-surface'
+                    }`}
+                  >
+                    {col.name === 'Pro' && (
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                        Most popular
+                      </span>
+                    )}
+                    <div>{col.name}</div>
+                    <div className="text-xs text-ink-3 font-normal mt-0.5">{col.note}</div>
+                  </th>
+                ))}
+                <th className="px-6 py-4 text-center font-semibold text-ink bg-surface border-b border-line rounded-tr-2xl">
+                  <div>Self-Hosted</div>
+                  <div className="flex justify-center mt-1">{comingSoon}</div>
+                  <div className="text-xs text-ink-3 font-normal mt-0.5">Contact sales</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {usageTable.map((row, i) => {
+                const first = i === 0;
+                const last = i === usageTable.length - 1;
+                const divider = first ? '' : 'border-t border-line';
+                const cell = `px-6 py-3.5 transition-colors group-hover:bg-surface/60 ${divider}`;
+                return (
+                  <tr key={row.label} className="group">
+                    <td className={`${cell} text-ink-2 ${last ? 'rounded-bl-2xl' : ''}`}>{row.label}</td>
+                    <td className={`${cell} text-center tabular-nums text-ink`}>{row.basic}</td>
+                    <td
+                      className={`px-6 py-3.5 text-center tabular-nums text-ink font-medium bg-accent-soft/40 border-x-2 border-x-accent ${divider} ${
+                        last ? 'border-b-2 border-b-accent rounded-b-2xl' : ''
+                      }`}
+                    >
+                      {row.pro}
+                    </td>
+                    <td className={`${cell} text-center tabular-nums text-ink`}>{row.enterprise}</td>
+                    <td className={`${cell} text-center tabular-nums text-ink ${last ? 'rounded-br-2xl' : ''}`}>{row.selfHosted}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-ink-3">* Subject to your infrastructure capacity.</p>
+      </div>
+    </Section>
   );
 }

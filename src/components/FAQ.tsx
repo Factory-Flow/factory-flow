@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Section, SectionHeader } from './ui';
 
 export default function FAQ() {
   const [expanded, setExpanded] = React.useState<string[]>([]);
@@ -11,14 +12,68 @@ export default function FAQ() {
 
   const faqs = [
     {
-      id: 'panel1',
-      question: 'How do I contact customer support if I have a question or issue?',
-      answer: 'You can reach our customer support team by emailing support@factoryflow.io.'
+      id: 'setup-time',
+      question: 'How long does setup take?',
+      answer: [
+        'Most teams have their first machines showing live data within a few days. Installing the Gateway and mapping data takes minutes — most of the time goes into getting network access and IT approval on site.',
+        'If you’d like help planning a rollout, email support@factoryflow.io.',
+      ],
+    },
+    {
+      id: 'data-needed',
+      question: 'What data do I need to get started?',
+      answer:
+        'Just a part counter. Factory Flow works out cycle time, production counts, downtime and OEE from a single count signal per machine. A running total counter from your PLC works best, but any count signal will do — including sensor pulses or MQTT messages through Factory Flow Gateway, or counts sent straight to the Factory Flow API. You can add more signals, like bad-part counts, whenever you’re ready.',
+    },
+    {
+      id: 'gateway-required',
+      question: 'Do I need Factory Flow Gateway?',
+      answer:
+        'No. The Gateway is the easiest way to connect machines and systems without writing code, and it’s included with the Pro and Enterprise plans. If you’d rather build your own integration, or already have systems collecting data, you can send data straight to the Factory Flow API — available on every plan.',
+    },
+    {
+      id: 'hardware',
+      question: 'Do I need to install new hardware or sensors?',
+      answer:
+        'Usually not. Factory Flow Gateway reads data from the PLCs, CNC controllers, brokers and databases you already have, and runs on an existing computer with macOS, Windows or Linux.',
+    },
+    {
+      id: 'read-only',
+      question: 'Can Factory Flow change anything on my machines?',
+      answer:
+        'No. Factory Flow Gateway is read-only — it never writes to your PLCs, controllers or machines, and database connections are read-only too. It can’t start, stop or change anything on the plant floor.',
+    },
+    {
+      id: 'firewall',
+      question: 'Do I need to open any firewall ports?',
+      answer:
+        'No. The Gateway only makes outbound connections, encrypted with TLS. Nothing connects in to your network, so you don’t need to open inbound ports — and the Gateway can run on an isolated machine network.',
+    },
+    {
+      id: 'outages',
+      question: 'What happens if our internet connection goes down?',
+      answer:
+        'The Gateway keeps collecting data and stores it locally. Once the connection is back, it sends everything it collected, so there are no gaps in your production history.',
+    },
+    {
+      id: 'machines',
+      question: 'What’s the difference between “machines” and “connected machines” in the plan limits?',
+      answer:
+        'Machines are all the machines you set up in Factory Flow. Connected machines are the ones receiving live data through Factory Flow Gateway or the API.',
     },
     {
       id: 'panel3',
       question: 'Can I cancel anytime?',
-      answer: 'Yes. You can cancel your Factory Flow subscription at any time with no penalty.'
+      answer: 'Yes. You can cancel your Factory Flow subscription at any time with no penalty. You keep access until the end of the billing period you’ve paid for.'
+    },
+    {
+      id: 'data-after-cancel',
+      question: 'What happens to my data if I cancel or delete my organization?',
+      answer: [
+        'If you cancel, your data is kept for 30 days after your subscription ends. Choose a plan in that time and everything is exactly as you left it. After that, your organization is scheduled for deletion and an admin can still restore it for another 30 days before it’s permanently erased. We email your admins before each step.',
+        'If an admin deletes your organization, it can be restored for 30 days. After that, your machines, production history and all other data are permanently erased.',
+        'Self-hosted installations keep your data on your own servers and are never deleted by us.'
+      ]
     },
     {
       id: 'panel4',
@@ -28,44 +83,37 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-32 relative">
-      <div className="max-w-3xl mx-auto px-8">
-        <h2 className="text-4xl md:text-5xl font-semibold text-center text-white mb-20 tracking-[-0.02em]">
-          FAQ
-        </h2>
+    <Section id="faq">
+      <SectionHeader eyebrow="FAQ" title="Frequently asked questions" />
 
-        <div className="space-y-3">
-          {faqs.map((faq) => (
-            <div
-              key={faq.id}
-              className="border card-border rounded-xl bg-white/[0.02] overflow-hidden transition-all duration-200 hover:card-border-hover"
-            >
+      <div className="max-w-3xl mx-auto divide-y divide-line border-y border-line">
+        {faqs.map((faq) => {
+          const open = expanded.includes(faq.id);
+          return (
+            <div key={faq.id}>
               <button
                 onClick={() => togglePanel(faq.id)}
-                className="w-full flex items-center justify-between p-5 text-left group cursor-pointer"
+                aria-expanded={open}
+                className="w-full flex items-center justify-between py-5 text-left cursor-pointer group"
               >
-                <span className="font-medium text-white text-[15px] group-hover:text-opacity-90 transition-opacity">{faq.question}</span>
-                <span className={`transform transition-transform duration-200 flex-shrink-0 ml-4 ${expanded.includes(faq.id) ? 'rotate-180' : ''}`}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-tertiary">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+                <span className="font-medium text-ink text-base group-hover:text-accent transition-colors">{faq.question}</span>
+                <svg
+                  width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                  className={`text-ink-3 flex-shrink-0 ml-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
               </button>
 
-              <div
-                className={`transition-all duration-200 ease-in-out ${expanded.includes(faq.id) ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-              >
-                <div className="px-5 pb-5 text-secondary text-[15px] leading-relaxed space-y-3">
-                  {Array.isArray(faq.answer)
-                    ? faq.answer.map((para, i) => <p key={i}>{para}</p>)
-                    : faq.answer}
+              <div className={`overflow-hidden transition-all duration-200 ease-in-out ${open ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'}`}>
+                <div className="pb-5 pr-10 text-ink-2 text-base leading-relaxed space-y-3">
+                  {Array.isArray(faq.answer) ? faq.answer.map((para, i) => <p key={i}>{para}</p>) : faq.answer}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Sitemark from './Logo';
+import PromoBanner from './PromoBanner';
 
 export default function AppAppBar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -57,11 +58,13 @@ export default function AppAppBar() {
         onClick={() => setMobileMenuOpen(false)}
       />
     )}
+    <div className="fixed top-0 left-0 right-0 z-50">
+    <PromoBanner />
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${isScrolled ? 'glass py-3' : 'bg-transparent border-transparent py-4'
+      className={`relative transition-all duration-200 border-b ${isScrolled ? 'bg-canvas/85 backdrop-blur-lg border-line py-3' : 'bg-canvas border-transparent py-4'
         }`}
     >
-      <div className="max-w-[1280px] mx-auto px-8 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         <div
           onClick={() => scrollToSection("hero")}
           className="cursor-pointer flex items-center gap-2 hover:opacity-80 transition-opacity"
@@ -73,25 +76,25 @@ export default function AppAppBar() {
         <div className="hidden md:flex items-center gap-1">
           <button
             onClick={() => scrollToSection("features")}
-            className="text-sm text-secondary hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 cursor-pointer"
+            className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer"
           >
             Features
           </button>
           <button
             onClick={() => scrollToSection("gateway")}
-            className="text-sm text-secondary hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 cursor-pointer"
+            className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer"
           >
             Gateway
           </button>
           <button
             onClick={() => scrollToSection("pricing")}
-            className="text-sm text-secondary hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 cursor-pointer"
+            className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer"
           >
             Pricing
           </button>
           <button
             onClick={() => scrollToSection("faq")}
-            className="text-sm text-secondary hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 cursor-pointer"
+            className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer"
           >
             FAQ
           </button>
@@ -109,27 +112,27 @@ export default function AppAppBar() {
                 setSupportDropdownPinned(!supportDropdownPinned);
                 setSupportDropdownOpen(true);
               }}
-              className="text-sm text-secondary hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 cursor-pointer flex items-center gap-1"
+              className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer flex items-center gap-1"
             >
               Support
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform ${supportDropdownOpen ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             {supportDropdownOpen && (
               <div className="absolute top-full left-0 pt-2 w-52">
-                <div className="bg-[#0d0e10]/95 backdrop-blur-xl border card-border rounded-lg overflow-hidden shadow-xl">
-                  <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-4 py-2.5 transition-colors">
+                <div className="bg-canvas border border-line rounded-lg overflow-hidden shadow-lg">
+                  <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     Contact
                   </a>
-                  <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-4 py-2.5 transition-colors">
+                  <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                     Documentation
                   </a>
-                  <a href="https://docs.factoryflow.io/api" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-4 py-2.5 transition-colors">
+                  <a href="https://docs.factoryflow.io/api" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                     API Documentation
                   </a>
-                  <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-4 py-2.5 transition-colors">
+                  <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                     Status
                   </a>
@@ -137,12 +140,12 @@ export default function AppAppBar() {
               </div>
             )}
           </div>
-          <div className="w-px h-4 bg-white/10 mx-2" />
+          <div className="w-px h-4 bg-line mx-2" />
           <a
             href="https://demo.factoryflow.io"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-secondary border card-border px-4 py-1.5 rounded-md font-medium hover:text-white hover:border-white/20 transition-all ml-1"
+            className="text-sm text-ink border border-line-strong px-3.5 py-1.5 rounded-lg font-medium hover:bg-surface transition-colors ml-1"
           >
             Try Demo
           </a>
@@ -150,7 +153,7 @@ export default function AppAppBar() {
             href="https://app.factoryflow.io/register"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm bg-white text-black px-4 py-1.5 rounded-md font-medium hover:bg-white/90 transition-all ml-1"
+            className="text-sm bg-accent text-white px-3.5 py-1.5 rounded-lg font-medium hover:bg-accent-hover transition-colors shadow-sm ml-1"
           >
             Get started
           </a>
@@ -158,7 +161,7 @@ export default function AppAppBar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-white p-2 hover:bg-white/5 rounded-md transition-colors"
+          className="md:hidden text-ink p-2 hover:bg-surface rounded-md transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -172,66 +175,66 @@ export default function AppAppBar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-[#0d0e10]/95 backdrop-blur-xl border-b card-border p-5 md:hidden flex flex-col gap-1">
+        <div className="absolute top-full left-0 right-0 bg-canvas border-b border-line shadow-lg p-5 md:hidden flex flex-col gap-1">
           <button
             onClick={() => scrollToSection("features")}
-            className="text-left text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors cursor-pointer"
+            className="text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer"
           >
             Features
           </button>
           <button
             onClick={() => scrollToSection("gateway")}
-            className="text-left text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors cursor-pointer"
+            className="text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer"
           >
             Gateway
           </button>
           <button
             onClick={() => scrollToSection("pricing")}
-            className="text-left text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors cursor-pointer"
+            className="text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer"
           >
             Pricing
           </button>
           <button
             onClick={() => scrollToSection("faq")}
-            className="text-left text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors cursor-pointer"
+            className="text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer"
           >
             FAQ
           </button>
           <div className="support-dropdown-container">
             <button
               onClick={() => setSupportDropdownOpen(!supportDropdownOpen)}
-              className="w-full text-left text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors cursor-pointer flex items-center justify-between"
+              className="w-full text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer flex items-center justify-between"
             >
               Support
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform ${supportDropdownOpen ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             {supportDropdownOpen && (
               <div className="mt-1 ml-3 flex flex-col gap-1">
-                <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors">
+                <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                   Contact
                 </a>
-                <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors">
+                <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                   Documentation
                 </a>
-                <a href="https://docs.factoryflow.io/api" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors">
+                <a href="https://docs.factoryflow.io/api" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                   API Documentation
                 </a>
-                <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-secondary hover:text-white hover:bg-white/5 px-3 py-2 rounded-md transition-colors">
+                <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                   Status
                 </a>
               </div>
             )}
           </div>
-          <div className="h-px bg-white/10 my-2" />
+          <div className="h-px bg-line my-2" />
           <a
             href="https://demo.factoryflow.io"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-secondary border card-border px-4 py-2 rounded-md font-medium text-center hover:text-white hover:border-white/20 transition-colors"
+            className="text-ink border border-line-strong px-4 py-2 rounded-lg font-medium text-center hover:bg-surface transition-colors"
           >
             Try Demo
           </a>
@@ -239,13 +242,14 @@ export default function AppAppBar() {
             href="https://app.factoryflow.io/register"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white text-black px-4 py-2 rounded-md font-medium text-center hover:bg-white/90 transition-colors"
+            className="bg-accent text-white px-4 py-2 rounded-lg font-medium text-center hover:bg-accent-hover transition-colors"
           >
             Get started
           </a>
         </div>
       )}
     </nav>
+    </div>
     </>
   );
 }

@@ -41,7 +41,7 @@ export default function Lightbox({ src, alt, children, wrapperClassName = 'w-ful
         onClick={handleOpen}
       >
         {children}
-        <div className="absolute inset-0 bg-black/0 group-hover/lb:bg-black/40 transition-colors duration-200 flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 bg-black/0 group-hover/lb:bg-black/30 transition-colors duration-200 flex items-center justify-center pointer-events-none">
           <div className="opacity-0 group-hover/lb:opacity-100 transition-opacity duration-200 w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8" />
@@ -56,7 +56,7 @@ export default function Lightbox({ src, alt, children, wrapperClassName = 'w-ful
       {open &&
         createPortal(
           <div
-            className={`fixed inset-0 z-50 flex items-center justify-center p-6 cursor-pointer transition-all duration-200 ${visible ? 'bg-black/85 backdrop-blur-sm' : 'bg-transparent backdrop-blur-none'}`}
+            className={`fixed inset-0 z-50 flex items-center justify-center p-6 cursor-pointer transition-all duration-200 ${visible ? 'bg-ink/80 backdrop-blur-sm' : 'bg-transparent backdrop-blur-none'}`}
             onClick={handleClose}
           >
             <img
