@@ -41,6 +41,7 @@ import { Link } from 'react-router-dom';
 import AppAppBar from '../AppAppBar';
 import Footer from '../Footer';
 import { Container, buttonClass } from '../ui';
+import { trackSignupClick } from '../../analytics';
 import FactoryFlowMark from './FactoryFlowMark';
 import MatchupBadge from './MatchupBadge';
 import ToolTile from './ToolTile';
@@ -236,7 +237,7 @@ export default function ComparisonPage({
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Get started today</h2>
             <p className="mt-3 text-ink-2">See your machines live in Factory Flow without months of integration work.</p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
+              <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('compare')} className={buttonClass('primary', 'lg')}>
                 Get started
               </a>
               <a href="https://demo.factoryflow.io" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>

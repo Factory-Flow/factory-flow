@@ -1,4 +1,5 @@
 import { Container, buttonClass } from './ui';
+import { trackSignupClick } from '../analytics';
 
 /** Closing call to action between the FAQ and the footer. */
 export default function FinalCta() {
@@ -13,7 +14,7 @@ export default function FinalCta() {
             Start with one machine and a part counter — most teams are live within days.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
+            <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('final_cta')} className={buttonClass('primary', 'lg')}>
               Get started
             </a>
             <a href="https://demo.factoryflow.io" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>

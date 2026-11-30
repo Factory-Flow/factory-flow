@@ -1,5 +1,6 @@
 import Lightbox from './Lightbox';
 import { Container, buttonClass } from './ui';
+import { trackSignupClick } from '../analytics';
 
 function HeroScreenshot({ className }: { className: string }) {
   return (
@@ -45,6 +46,7 @@ export default function Hero() {
               href="https://app.factoryflow.io/register"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSignupClick('hero')}
               className={buttonClass('primary', 'lg')}
             >
               Get started

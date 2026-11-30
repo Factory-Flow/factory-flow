@@ -1,5 +1,6 @@
 import { Check, Server } from 'lucide-react';
 import { Section, SectionHeader, buttonClass } from './ui';
+import { trackSignupClick, type SignupLocation } from '../analytics';
 
 export default function Pricing() {
   const scrollToGateway = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -27,6 +28,7 @@ export default function Pricing() {
       cta: {
         label: 'Get started',
         href: 'https://app.factoryflow.io/register',
+        location: 'pricing_basic' as SignupLocation,
       },
     },
     {
@@ -48,6 +50,7 @@ export default function Pricing() {
       cta: {
         label: 'Get started',
         href: 'https://app.factoryflow.io/register',
+        location: 'pricing_pro' as SignupLocation,
       },
       highlight: true,
     },
@@ -64,6 +67,7 @@ export default function Pricing() {
       cta: {
         label: 'Get started',
         href: 'https://app.factoryflow.io/register',
+        location: 'pricing_enterprise' as SignupLocation,
       },
     },
   ];
@@ -132,7 +136,7 @@ export default function Pricing() {
               <span className="text-sm text-ink-3">{tier.cadence}</span>
             </div>
 
-            <a href={tier.cta.href} className={buttonClass(tier.highlight ? 'primary' : 'secondary', 'md', 'mt-6')}>
+            <a href={tier.cta.href} onClick={() => trackSignupClick(tier.cta.location)} className={buttonClass(tier.highlight ? 'primary' : 'secondary', 'md', 'mt-6')}>
               {tier.cta.label}
             </a>
 

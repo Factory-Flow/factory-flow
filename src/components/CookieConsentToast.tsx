@@ -1,36 +1,28 @@
 import { useEffect, useState } from 'react';
-
-const STORAGE_KEY = 'factory-flow-cookie-consent';
-
-function readConsent() {
-  if (typeof window === 'undefined') return true;
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'accepted';
-  } catch {
-    return true;
-  }
-}
-
-function storeConsent() {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, 'accepted');
-  } catch {
-    // Ignore
-  }
-}
+import { useLocation } from 'react-router-dom';
+import { initAnalytics, readConsent, storeConsent, trackPageview } from '../analytics';
 
 export default function CookieConsentToast() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    if (!readConsent()) {
+    if (readConsent() === null) {
       setOpen(true);
     }
   }, []);
 
   const handleAccept = () => {
-    storeConsent();
+    storeConsent('accepted');
+    setOpen(false);
+    // Analytics was held back until now, so record the page the visitor is on.
+    if (initAnalytics()) {
+      trackPageview(location.pathname + location.search);
+    }
+  };
+
+  const handleDecline = () => {
+    storeConsent('declined');
     setOpen(false);
   };
 
@@ -42,16 +34,24 @@ export default function CookieConsentToast() {
         <div className="flex-1 text-sm">
           <p className="font-semibold text-ink mb-1">We use cookies</p>
           <p className="text-ink-2 text-sm leading-relaxed">
-            We use cookies to improve your experience. By clicking accept, you agree to our{' '}
-            <a href="/privacy" className="text-accent hover:text-accent-hover underline underline-offset-2 transition-colors">privacy policy</a>.
+            We use analytics cookies to understand how the site is used. See our{' '}
+            <a href="/cookies" className="text-accent hover:text-accent-hover underline underline-offset-2 transition-colors">cookie policy</a>.
           </p>
         </div>
-        <button
-          onClick={handleAccept}
-          className="px-5 py-2 bg-accent text-white font-medium rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap text-sm cursor-pointer"
-        >
-          Accept
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={handleDecline}
+            className="px-4 py-2 border border-line-strong text-ink font-medium rounded-lg hover:bg-surface transition-colors whitespace-nowrap text-sm cursor-pointer"
+          >
+            Decline
+          </button>
+          <button
+            onClick={handleAccept}
+            className="px-5 py-2 bg-accent text-white font-medium rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap text-sm cursor-pointer"
+          >
+            Accept
+          </button>
+        </div>
       </div>
     </div>
   );

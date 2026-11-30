@@ -8,23 +8,16 @@ import {
   useLocation,
   useParams,
 } from "react-router-dom";
-import ReactGA from "react-ga4";
 
 import "./index.css";
 import MarketingPage from "./MarketingPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
 import CookiesPage from "./CookiesPage.tsx";
+import { initAnalytics, trackPageview } from "./analytics.ts";
 
-const gaMeasurementId = "G-MBRSNLKTMD";
-const isAnalyticsEnabled = import.meta.env.PROD && Boolean(gaMeasurementId);
-
-if (isAnalyticsEnabled) {
-  ReactGA.initialize(gaMeasurementId);
-} else if (import.meta.env.DEV) {
-  // eslint-disable-next-line no-console -- surface missing configuration during development
-  console.warn("Google Analytics measurement ID is not configured.");
-}
+// Returning visitors who already accepted cookies get analytics straight away.
+initAnalytics();
 
 function ScrollToTop() {
   const location = useLocation();
@@ -44,15 +37,8 @@ function AnalyticsTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    if (!isAnalyticsEnabled) {
-      return;
-    }
-
-    ReactGA.send({
-      hitType: "pageview",
-      page: location.pathname + location.search,
-    });
-  }, [isAnalyticsEnabled, location.pathname, location.search]);
+    trackPageview(location.pathname + location.search);
+  }, [location.pathname, location.search]);
 
   return null;
 }

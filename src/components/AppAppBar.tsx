@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Sitemark from './Logo';
 import PromoBanner from './PromoBanner';
+import { trackSignupClick } from '../analytics';
 
 export default function AppAppBar() {
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -153,6 +154,7 @@ export default function AppAppBar() {
             href="https://app.factoryflow.io/register"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSignupClick('navbar')}
             className="text-sm bg-accent text-white px-3.5 py-1.5 rounded-lg font-medium hover:bg-accent-hover transition-colors shadow-sm ml-1"
           >
             Get started
@@ -242,6 +244,7 @@ export default function AppAppBar() {
             href="https://app.factoryflow.io/register"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSignupClick('navbar_mobile')}
             className="bg-accent text-white px-4 py-2 rounded-lg font-medium text-center hover:bg-accent-hover transition-colors"
           >
             Get started

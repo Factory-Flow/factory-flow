@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { trackSignupClick } from '../analytics';
 
 const STORAGE_KEY = 'ff-promo-dismissed';
 
@@ -36,6 +37,7 @@ export default function PromoBanner() {
           href="https://app.factoryflow.io/register"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackSignupClick('promo_banner')}
           className="font-semibold underline underline-offset-2 decoration-white/50 hover:decoration-white whitespace-nowrap"
         >
           Claim your discount →

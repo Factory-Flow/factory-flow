@@ -154,9 +154,9 @@ export default function CookiesPage() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">ff_cookie_consent</td>
+                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">factory-flow-cookie-consent</td>
                     <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Records whether you have accepted the cookie banner.</td>
+                    <td className="py-3 text-ink-2 align-top">Records whether you accepted or declined analytics cookies.</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 text-ink font-mono text-xs align-top">appearance</td>
@@ -246,7 +246,7 @@ export default function CookiesPage() {
                 visit you will see a cookie consent banner. Declining it prevents Google Analytics
                 from loading. You can revisit this choice by clearing your browser's site data for
                 factoryflow.io, which will reset the{' '}
-                <span className="text-ink font-mono text-xs">ff_cookie_consent</span>{' '}
+                <span className="text-ink font-mono text-xs">factory-flow-cookie-consent</span>{' '}
                 localStorage key.
               </li>
               <li>
