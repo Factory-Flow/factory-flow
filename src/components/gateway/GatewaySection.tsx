@@ -1,12 +1,12 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowLeftRight, ArrowRight, Code2, Zap, ShieldCheck, Download, RefreshCw, Plug, SlidersHorizontal, ListChecks, ScrollText } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Code2, Zap, ShieldCheck, Download, RefreshCw, Plug, SlidersHorizontal, ListChecks, ScrollText, Network } from 'lucide-react';
 import Lightbox from '../Lightbox';
 import { Section, SectionHeader, buttonClass } from '../ui';
 import Showcase, { type ShowcaseItem } from '../Showcase';
 import ConnectionPill from './ConnectionPill';
 import { useRevealOnScroll } from './useRevealOnScroll';
 import { AppleIcon, WindowsIcon, LinuxIcon } from './PlatformIcons';
-import { ConversionExample, ChecksExample, SendExample, ActivityLogExample } from './StepVisuals';
+import { MappingExample, ConversionExample, ChecksExample, SendExample, ActivityLogExample } from './StepVisuals';
 import DownloadModal, { type Platform } from './DownloadModal';
 
 const SHOW_DOWNLOAD_BUTTON = import.meta.env.VITE_SHOW_GATEWAY_DOWNLOAD === 'true';
@@ -60,8 +60,16 @@ const gatewayTabs: ShowcaseItem[] = [
     icon: Plug,
     title: 'Connect to any source',
     description:
-      'Use the equipment you already have. Read PLCs and CNCs directly, or tap into the brokers, APIs and databases already collecting data — and map hundreds of tags in minutes.',
+      'Use the equipment you already have. Read PLCs and CNCs directly, or tap into the brokers, APIs and databases already collecting data.',
     visual: <SourcesCard />,
+  },
+  {
+    id: 'map',
+    icon: Network,
+    title: 'Map data to your machines',
+    description:
+      'Set up mapping without writing code or editing config files. Link each tag to a machine\'s data point in Factory Flow. Map hundreds of tags in minutes.',
+    visual: <MappingExample />,
   },
   {
     id: 'convert',

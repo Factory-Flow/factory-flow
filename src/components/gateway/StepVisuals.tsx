@@ -1,5 +1,5 @@
 import { ArrowRight, CircleCheck, Check, Lock, Unplug, Ban, Hash, Link2, Calculator, Type, GripVertical, ChevronDown, ChevronRight, ChevronsDownUp, ArrowUp, ArrowDown, Copy, Trash2, Plus, Plug, Download as DownloadIcon } from 'lucide-react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import FactoryFlowMark from '../compare/FactoryFlowMark';
 
 /* ---------------------------------------------------------------------------
@@ -297,6 +297,172 @@ export function ConversionExample() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* Mapping mockup — mirrors the in-app mapping view: one connection fanning out
+ * to data points, each sent to Factory Flow. Interactive: toggle a data point
+ * to stop sending it; enabled values tick live. Fixed geometry so the SVG lines
+ * meet each box. */
+
+const dataPoints = [
+  { id: 'good', name: 'Part Count Good', machine: 'Press 1', field: 'part_count_good' },
+  { id: 'bad', name: 'Part Count Bad', machine: 'Press 1', field: 'part_count_scrap' },
+  { id: 'total', name: 'Part Count Total', machine: 'Press 1', field: 'part_count_total' },
+] as const;
+
+const START_COUNTS = { good: 1182, bad: 14 };
+const ALL_ON = dataPoints.map(() => true);
+
+const DP_H = 58;
+const DP_GAP = 10;
+const DP_STACK_H = dataPoints.length * DP_H + (dataPoints.length - 1) * DP_GAP;
+const dpCentre = (i: number) => i * (DP_H + DP_GAP) + DP_H / 2;
+const MAP_LINK_W = 40;
+
+function MapLinks({ fanOut, enabled }: { fanOut: boolean; enabled: boolean[] }) {
+  const mid = DP_STACK_H / 2;
+  const w = MAP_LINK_W;
+  return (
+    <svg aria-hidden width={w} height={DP_STACK_H} viewBox={`0 0 ${w} ${DP_STACK_H}`} fill="none" className="hidden sm:block flex-shrink-0">
+      {dataPoints.map((_, i) => {
+        const y = dpCentre(i);
+        const [y0, y1] = fanOut ? [mid, y] : [y, mid];
+        const d = `M0 ${y0} C${w / 2} ${y0} ${w / 2} ${y1} ${w} ${y1}`;
+        const on = enabled[i];
+        return (
+          <path
+            key={i}
+            d={d}
+            className="transition-opacity duration-300"
+            style={{ opacity: on ? 1 : 0.4 }}
+            stroke={on ? 'var(--color-accent)' : 'var(--color-line-strong)'}
+            strokeOpacity={on ? 0.45 : 1}
+            strokeWidth="1.5"
+            strokeDasharray={on ? undefined : '3 3'}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onChange}
+      className={`w-8 h-[18px] rounded-full p-0.5 flex flex-shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${on ? 'bg-accent justify-end' : 'bg-line-strong justify-start'}`}
+    >
+      <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
+    </button>
+  );
+}
+
+export function MappingExample() {
+  const [enabled, setEnabled] = useState<boolean[]>(ALL_ON);
+  const [counts, setCounts] = useState(START_COUNTS);
+
+  // Simulate the press producing parts.
+  useEffect(() => {
+    const t = setInterval(() => {
+      setCounts((c) => ({ good: c.good + 1 + Math.floor(Math.random() * 2), bad: c.bad + (Math.random() < 0.15 ? 1 : 0) }));
+    }, 2000);
+    return () => clearInterval(t);
+  }, []);
+
+  const values: Record<(typeof dataPoints)[number]['id'], number> = { good: counts.good, bad: counts.bad, total: counts.good + counts.bad };
+  const sending = enabled.filter(Boolean).length;
+  const dirty = enabled.some((on) => !on);
+  const toggle = (i: number) => setEnabled((prev) => prev.map((on, j) => (j === i ? !on : on)));
+
+  return (
+    <div className="rounded-2xl border border-line bg-canvas shadow-sm p-5 md:p-6" aria-label="Example data mapping">
+      <div className="hidden sm:flex mb-3">
+        <div className="flex-1"><CardLabel>Connection</CardLabel></div>
+        <div style={{ width: MAP_LINK_W }} />
+        <div className="flex-[1.6] flex items-center justify-between gap-2">
+          <CardLabel>Data points</CardLabel>
+          {dirty && (
+            <button type="button" onClick={() => setEnabled(ALL_ON)} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
+              Reset example
+            </button>
+          )}
+        </div>
+        <div style={{ width: MAP_LINK_W }} />
+        <div className="w-28"><CardLabel>Destination</CardLabel></div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0">
+        {/* Connection */}
+        <div className="flex-1 min-w-0 rounded-xl border border-line bg-canvas shadow-sm px-3 py-2.5 flex items-center gap-2.5">
+          <img src="/influxdb-logo.svg" alt="InfluxDB" className="w-7 h-7 flex-shrink-0" loading="lazy" />
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+              <span className="truncate">InfluxDB</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-run flex-shrink-0" title="Connected" />
+            </p>
+            <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-ink-3">
+              <Lock className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
+              <span className="truncate">10.0.4.12:8086</span>
+            </p>
+          </div>
+        </div>
+
+        <MapLinks fanOut enabled={enabled} />
+
+        {/* Data points */}
+        <div className="flex-[1.6] min-w-0 flex flex-col" style={{ gap: DP_GAP }}>
+          {dataPoints.map((d, i) => {
+            const on = enabled[i];
+            return (
+              <div key={d.id} className="rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-3" style={{ height: DP_H }}>
+                <Toggle on={on} onChange={() => toggle(i)} label={`Send ${d.name}`} />
+                <div className={`min-w-0 flex-1 transition-opacity ${on ? '' : 'opacity-50'}`}>
+                  <p className="text-sm font-semibold text-ink truncate">{d.name}</p>
+                  <p className="font-mono text-xs text-ink-3 truncate">
+                    {d.machine} › {d.field}
+                  </p>
+                </div>
+                {on ? (
+                  <span key={values[d.id]} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums flex-shrink-0">
+                    {values[d.id].toLocaleString('en-US')}
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-dashed border-line-strong px-2 py-0.5 text-xs text-ink-3 flex-shrink-0">Off</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <MapLinks fanOut={false} enabled={enabled} />
+
+        {/* Destination */}
+        <div className="sm:w-28 flex-shrink-0 rounded-xl border border-line bg-canvas shadow-sm px-3 py-3 flex sm:flex-col items-center gap-2 sm:gap-1.5 sm:text-center">
+          <FactoryFlowMark className="w-6 h-6 text-ink" />
+          <p className="text-sm font-semibold text-ink leading-tight">Factory Flow</p>
+          <p className="flex items-center gap-1.5 text-xs text-ink-2">
+            <span className={`w-1.5 h-1.5 rounded-full ${sending ? 'bg-run' : 'bg-idle'}`} />
+            {sending ? 'Online' : 'Not sending'}
+          </p>
+          <p className="text-xs text-ink-3 tabular-nums">
+            {sending} of {dataPoints.length} sending
+          </p>
+        </div>
+      </div>
+
+      {dirty && (
+        <div className="sm:hidden mt-3 text-center">
+          <button type="button" onClick={() => setEnabled(ALL_ON)} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
+            Reset example
+          </button>
+        </div>
+      )}
     </div>
   );
 }
