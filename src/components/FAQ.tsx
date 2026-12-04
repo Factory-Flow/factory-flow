@@ -105,9 +105,12 @@ export default function FAQ() {
                 </svg>
               </button>
 
-              <div className={`overflow-hidden transition-all duration-200 ease-in-out ${open ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'}`}>
-                <div className="pb-5 pr-10 text-ink-2 text-base leading-relaxed space-y-3">
-                  {Array.isArray(faq.answer) ? faq.answer.map((para, i) => <p key={i}>{para}</p>) : faq.answer}
+              {/* grid-rows animates to the answer's real height, so long answers never get clipped */}
+              <div className={`grid transition-all duration-200 ease-in-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                <div className="overflow-hidden">
+                  <div className="pb-5 pr-4 sm:pr-10 text-ink-2 text-base leading-relaxed space-y-3">
+                    {Array.isArray(faq.answer) ? faq.answer.map((para, i) => <p key={i}>{para}</p>) : faq.answer}
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,6 +1,35 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import AppAppBar from './components/AppAppBar';
 import Footer from './components/Footer';
+
+const SUPPORT_EMAIL = 'support@factoryflow.io';
+
+function SupportEmail() {
+  return (
+    <a href={`mailto:${SUPPORT_EMAIL}`} className="text-accent hover:text-accent-hover">
+      {SUPPORT_EMAIL}
+    </a>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-xl font-semibold text-ink mb-3">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+function Item({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="text-ink font-medium mb-1">{title}</p>
+      <p>{children}</p>
+    </div>
+  );
+}
 
 export default function TermsPage() {
   return (
@@ -12,6 +41,8 @@ export default function TermsPage() {
 
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Terms of Service</h2>
 
+          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
+
           <Link
             to="/"
             className="text-accent hover:text-accent-hover text-sm"
@@ -22,267 +53,186 @@ export default function TermsPage() {
 
         <div className="space-y-8 leading-relaxed">
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">1. Acceptance of Terms</h3>
-            <p>By creating an account or using Factory Flow, you agree to these Terms of Service. If you are using Factory Flow on behalf of an organization, you represent that you have authority to bind that organization to these terms.</p>
-          </div>
+          <Section title="1. Acceptance of Terms">
+            <p>By creating an account or using Factory Flow, you agree to these Terms of Service. If you use Factory Flow on behalf of an organization, you represent that you have authority to bind that organization, and "you" refers to that organization. If you have a signed order form or agreement with us, its terms take precedence where they conflict with these terms.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">2. Description of Service</h3>
-            <p>Factory Flow is a manufacturing operations platform that enables teams to monitor machines, track production performance, and analyze operational data. The platform is available as a cloud-hosted service and as a self-hosted deployment. Factory Flow Gateway is a companion desktop application that connects to industrial data sources — including OPC UA servers, MQTT brokers, and Modbus devices — and forwards machine data to the Factory Flow platform.</p>
-          </div>
+          <Section title="2. The Service">
+            <p>Factory Flow is a manufacturing operations platform for monitoring machines, tracking production, and analyzing operational data. It is available as a cloud-hosted service and as a self-hosted deployment. Factory Flow Gateway is companion software that connects to industrial equipment and data sources and sends machine data to the platform. Together with our documentation, these are the "Service". We may update and improve the Service over time.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">3. Accounts and Organizations</h3>
+          <Section title="3. Accounts and Organizations">
+            <p className="mb-3">You must provide accurate information when creating an account and keep your credentials secure. You are responsible for activity that occurs under your account.</p>
+            <p>Resources and data in Factory Flow belong to an organization rather than to individual users. Organization administrators control who has access and what each member can do, and the organization is responsible for its members' use of the Service.</p>
+          </Section>
+
+          <Section title="4. Subscriptions and Billing">
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Registration</p>
-                <p>You must provide accurate information when creating an account. You are responsible for maintaining the security of your credentials and for all activity that occurs under your account.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Organizations</p>
-                <p>Factory Flow is organized around teams called organizations. All resources — machines, facilities, data, and settings — belong to the organization, not to any individual user.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Roles</p>
-                <p className="mb-2">Each member of an organization is assigned one of three roles:</p>
-                <ul className="list-disc list-inside space-y-1 pl-2">
-                  <li><span className="text-ink font-medium">Admin</span> — Full access, including member management, billing, and organization settings</li>
-                  <li><span className="text-ink font-medium">Editor</span> — Can create and modify resources such as machines, lines, and alerts</li>
-                  <li><span className="text-ink font-medium">Viewer</span> — Read-only access to all organization data and analytics</li>
-                </ul>
-                <p className="mt-2">Admins can invite members, assign roles, and remove members at any time. There is no single designated owner; any admin can perform administrative actions.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Email verification</p>
-                <p>Cloud accounts must verify their email address before accessing the platform.</p>
-              </div>
+              <Item title="Plans and limits">
+                Each subscription plan includes the features and usage limits described on our website or in your order. If your usage exceeds your plan's limits — for example after a downgrade — resources over the limit may be restricted until usage is reduced or you upgrade. Restricting resources does not delete your data.
+              </Item>
+              <Item title="Payment and renewal">
+                Subscriptions are billed in advance through our payment processor, Stripe, and renew automatically at the end of each billing period until cancelled. By subscribing, you authorize us to charge your payment method on a recurring basis.
+              </Item>
+              <Item title="Taxes">
+                Prices exclude applicable taxes unless stated otherwise. You are responsible for taxes associated with your subscription, which we may collect where required by law.
+              </Item>
+              <Item title="Price changes">
+                We may change our prices. We will give you at least 30 days' notice before a price change applies to your subscription, and it will take effect at your next renewal.
+              </Item>
+              <Item title="Failed payments">
+                If a payment cannot be collected, we may suspend access to the Service until the outstanding balance is paid.
+              </Item>
+              <Item title="Cancellation and refunds">
+                You may cancel at any time. Cancellation takes effect at the end of the current billing period, and you keep access until then. Fees are non-refundable except where required by law or stated in these terms.
+              </Item>
+              <Item title="Trials and beta features">
+                We may offer free trials or features labeled as beta or preview. These are provided as-is, may change or be discontinued, and may be subject to additional limits.
+              </Item>
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">4. Subscriptions and Billing (Cloud)</h3>
+          <Section title="5. Software Licence">
+            <p className="mb-3">For self-hosted deployments and Factory Flow Gateway, we grant you a limited, non-exclusive, non-transferable licence to install and use the software for your internal business purposes during your subscription or licence term, in accordance with these terms and your licence key. Licence keys are issued per installation, may not be shared or transferred, and may include an expiry date. Use beyond your licence terms is not permitted.</p>
+            <p>The software includes open-source components that are licensed under their own terms, which are listed within the software.</p>
+          </Section>
+
+          <Section title="6. Factory Flow Gateway">
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Plans</p>
-                <p>Factory Flow offers three subscription plans — Basic, Pro, and Enterprise — each with different limits on the number of machines, members, facilities, alert rules, API tokens, and other resources. Current plan details and pricing are available on our website.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Billing</p>
-                <p>Subscriptions are billed through Stripe. By subscribing, you authorize us to charge your payment method on a recurring basis. All fees are non-refundable except where required by law.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Downgrades</p>
-                <p>If you downgrade to a plan with lower limits and your current usage exceeds those limits, you will have a 3-day grace period to reduce your usage. After the grace period, resources that exceed your plan limits will become inaccessible until usage is brought within the limits. No data is deleted during this process.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Payment failure</p>
-                <p>If a payment fails, Stripe will retry the charge. Your access remains active during the retry period. If payment cannot be collected after all retries, access to the platform will be suspended until the outstanding balance is resolved.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Cancellation</p>
-                <p>You may cancel your subscription at any time. Cancellation takes effect at the end of the current billing period, after which your organization will be scheduled for deletion. You will retain access to the platform until the billing period ends.</p>
-              </div>
+              <Item title="Your environment">
+                Gateway runs on hardware and operating systems you provide and control. You are responsible for that computer, its network configuration, and its security. We do not guarantee that Gateway will be compatible with every hardware, operating system, or network environment.
+              </Item>
+              <Item title="Network connections and scanning">
+                Gateway connects to industrial servers, controllers, and devices on your network, and can scan local network ranges to discover them. You are responsible for ensuring you are authorized to connect to and scan those networks and devices, and that the connections are correctly configured and secured.
+              </Item>
+              <Item title="Data conversions">
+                Gateway can apply conversions you configure — such as scaling, unit conversion, value mapping, and rounding — before sending data to the platform. You are responsible for configuring these conversions and for verifying that the resulting values are correct.
+              </Item>
+              <Item title="Connectivity">
+                Gateway needs a network connection to the platform to send data. Interruptions in your network, your internet connection, or the platform may cause gaps in reported data.
+              </Item>
+              <Item title="Read-only">
+                Gateway reads data from your equipment. It does not send commands to, configure, or control connected equipment, and responsibility for operating your equipment remains with you.
+              </Item>
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">5. Self-Hosted Licensing</h3>
-            <p>Self-hosted deployments require a valid license key issued by Factory Flow. License keys are non-transferable and are issued per installation. Your license key specifies the products covered and, where applicable, an expiration date. Using a self-hosted deployment beyond your license expiry date is not permitted. We will send reminders before your license expires.</p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">6. Factory Flow Gateway</h3>
+          <Section title="7. Your Data">
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Installation and environment</p>
-                <p>Factory Flow Gateway is installed and run on your own hardware and operating system. You are responsible for the machine it runs on, including its operating system, network configuration, available resources, and security. We do not warrant that Gateway will be compatible with all hardware, operating systems, or network environments.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Industrial network connections</p>
-                <p>Gateway connects to industrial servers and devices — such as OPC UA servers, MQTT brokers, and Modbus devices — on your local network. You are responsible for ensuring that these connections are authorized, correctly configured, and appropriately secured. Factory Flow is not liable for any consequence arising from Gateway's connection to, or interaction with, your industrial network or the devices on it.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Data relay</p>
-                <p>Gateway forwards data as received from connected sources without modification. We are not responsible for the accuracy, completeness, or integrity of data originating from your industrial servers or devices. If a source reports incorrect, missing, or malformed data, Gateway will forward that data as-is to the platform.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Connectivity and data gaps</p>
-                <p>When used with the cloud-hosted platform, Gateway requires an active internet connection to transmit data. When used with a self-hosted deployment, Gateway communicates over your local network and does not require internet access. In either case, interruptions in connectivity — whether on your local network, your internet connection, or the platform — will result in gaps in reported data. We are not liable for data loss or gaps in production records caused by connectivity interruptions.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">No equipment control</p>
-                <p>Gateway reads data from industrial servers and devices only. It does not write commands to, configure, or control any connected equipment. Factory Flow and Gateway are monitoring tools — responsibility for equipment operation remains entirely with you.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Licensing</p>
-                <p>Use of Factory Flow Gateway may require a valid license key. License keys are non-transferable and are issued per installation. Using Gateway beyond your license terms is not permitted.</p>
-              </div>
+              <Item title="Ownership">
+                You own the data you and your organization submit to the Service, including machine and production data ("Customer Data").
+              </Item>
+              <Item title="Our use of your data">
+                You grant us a limited licence to host, process, and display Customer Data only as needed to provide, secure, and support the Service and as described in our{' '}
+                <Link to="/privacy" className="text-accent hover:text-accent-hover">Privacy Policy</Link>.
+              </Item>
+              <Item title="Export">
+                You can export your analytics data from within the platform at any time while your subscription is active.
+              </Item>
+              <Item title="Retention and deletion">
+                Production data is kept for your plan's data retention period. After a subscription ends or an organization is deleted, Customer Data is permanently deleted as described in our Privacy Policy. Deleted data cannot be recovered.
+              </Item>
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">7. Plan Limits and Fair Use</h3>
-            <p>Your subscription plan sets limits on resources including machines, members, facilities, API tokens, alert rules, and monthly emails. These limits are enforced within the platform. API requests are subject to rate limits to ensure platform stability for all users.</p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">8. Your Data</h3>
-            <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Ownership</p>
-                <p>You own the data you and your organization submit to Factory Flow, including machine configurations and production data.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Export</p>
-                <p>You can export your analytics data at any time from within the platform.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Retention</p>
-                <p>Time-series production data (part counts, cycle times, downtime records) is automatically deleted after 1 year. Other data is retained for as long as your organization is active. See our Privacy Policy for full retention details.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Deletion</p>
-                <p>When an organization is permanently deleted, all associated data is irreversibly removed. This cannot be undone.</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">9. Acceptable Use</h3>
-            <p className="mb-3">You agree not to:</p>
+          <Section title="8. Acceptable Use">
+            <p className="mb-2">You agree not to:</p>
             <ul className="list-disc list-inside space-y-1 pl-2">
-              <li>Use the platform to store or transmit unlawful, harmful, or abusive content</li>
-              <li>Attempt to gain unauthorized access to any part of the platform, another organization's data, or any account not your own</li>
-              <li>Probe, scan, or test the vulnerability of the platform or its underlying servers, networks, or infrastructure, except as expressly permitted under Section 10 (Security Research and Responsible Disclosure)</li>
-              <li>Attempt to access, extract, or exfiltrate credentials, API keys, access tokens, environment variables, source code, or database contents other than your own</li>
-              <li>Interfere with or degrade the performance of the platform for other users</li>
-              <li>Reverse-engineer, decompile, or attempt to extract the source code of the platform</li>
-              <li>Resell or sublicense access to the platform without our written consent</li>
-              <li>Use automated tools to scrape or extract data beyond what is permitted by your plan and our API</li>
+              <li>Use the Service to store or transmit unlawful, harmful, or abusive content</li>
+              <li>Attempt to gain unauthorized access to the Service, another organization's data, or any account not your own</li>
+              <li>Probe, scan, or test the vulnerability of the Service or its infrastructure, except as permitted under Section 9</li>
+              <li>Attempt to access or extract credentials, API keys, tokens, source code, or database contents other than your own</li>
+              <li>Interfere with or degrade the performance of the Service for other users</li>
+              <li>Reverse-engineer, decompile, or attempt to extract the source code of the Service, except where the law expressly allows it</li>
+              <li>Resell or sublicense access to the Service without our written consent</li>
+              <li>Scrape or extract data by automated means beyond what our API and your plan allow</li>
             </ul>
-          </div>
+            <p className="mt-3">API requests are subject to rate limits to keep the Service stable for everyone.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">10. Security Research and Responsible Disclosure</h3>
-            <p className="mb-3">We welcome good-faith security research aimed at improving the security of Factory Flow. If you believe you have found a vulnerability, please report it to{' '}
-              <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                support@factoryflow.io
-              </a>{' '}
-              before disclosing it publicly or to any third party.
-            </p>
-            <p className="mb-3">Good-faith research means:</p>
+          <Section title="9. Security Research and Responsible Disclosure">
+            <p className="mb-3">We welcome good-faith security research. If you find a vulnerability, please report it to <SupportEmail /> before disclosing it publicly or to anyone else. Good-faith research means:</p>
             <ul className="list-disc list-inside space-y-1 pl-2 mb-3">
-              <li>Testing only against your own account, organization, and infrastructure — not another organization's data or deployment</li>
-              <li>Avoiding service degradation, data destruction, or access to data beyond what is necessary to demonstrate the issue</li>
-              <li>Not exploiting a vulnerability beyond what is necessary to confirm it exists, and reporting it promptly rather than retaining access</li>
+              <li>Testing only against your own account, organization, and infrastructure</li>
+              <li>Avoiding service degradation, data destruction, or access to data beyond what is needed to demonstrate the issue</li>
+              <li>Reporting promptly and not exploiting the issue beyond confirming it exists</li>
             </ul>
-            <p>Provided your research complies with this policy, we will not pursue legal action against you for it, and we will work with you to investigate and resolve the issue. This policy does not authorize testing against third-party services we integrate with (such as Stripe or OAuth providers), testing that violates applicable law, or conduct otherwise prohibited under Section 9 (Acceptable Use).</p>
-          </div>
+            <p>If your research follows this section, we will not pursue legal action against you for it and will work with you to resolve the issue. This does not authorize testing third-party services we use (such as Stripe or sign-in providers) or anything that breaks the law.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">11. Integrations and Third-Party Services</h3>
-            <p className="mb-3">Factory Flow integrates with third-party services including Stripe for billing and OAuth providers (Google, GitHub, Microsoft) for authentication. Your use of those services is governed by their respective terms.</p>
-            <p>We are not responsible for the availability, reliability, or conduct of third-party services. Outages or failures affecting Stripe, OAuth providers, cloud infrastructure, or other upstream services may impact your ability to access billing functions, sign in, or use the platform. We are not liable for any loss or disruption resulting from the unavailability of third-party services.</p>
-          </div>
+          <Section title="10. Third-Party Services">
+            <p>The Service works with third-party services such as Stripe for billing and Google, GitHub, and Microsoft for sign-in. Your use of those services is governed by their own terms. We are not responsible for third-party services, and their outages may affect your ability to sign in, pay, or use the Service.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">12. Intellectual Property</h3>
-            <p>Factory Flow and its underlying software, design, and trademarks are owned by us. These terms do not grant you any right to use our name, logo, or trademarks. You retain all intellectual property rights in the data you submit to the platform.</p>
-          </div>
+          <Section title="11. Confidentiality">
+            <p>Each party will protect the other's non-public information that it receives in connection with the Service using reasonable care, and will use it only to perform under these terms. This does not apply to information that is public, already known, independently developed, or required to be disclosed by law.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">13. Termination</h3>
+          <Section title="12. Intellectual Property and Feedback">
+            <p className="mb-3">We own the Service, including its software, design, and trademarks. These terms do not grant you any rights in them except the limited rights expressly stated, and do not let you use our name or logo.</p>
+            <p>If you send us feedback or suggestions, we may use them without obligation to you.</p>
+          </Section>
+
+          <Section title="13. Termination">
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">By you</p>
-                <p>
-                  You may stop using the platform and request deletion of your account or organization at any time by contacting{' '}
-                  <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                    support@factoryflow.io
-                  </a>{' '}
-                  or using the deletion option in your organization settings.
-                </p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">By us — for cause</p>
-                <p>We may suspend or terminate your access if you violate these terms, if your subscription lapses, or if your license key expires. For self-hosted deployments, we may revoke a license key if it is being used in breach of these terms.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">At-will suspension</p>
-                <p>We reserve the right to suspend or terminate access to the platform at any time, with or without cause, with or without notice, at our sole discretion. Where reasonably practicable, we will provide advance notice and an opportunity to export your data before termination takes effect.</p>
-              </div>
-              <p>Upon termination, your right to access the platform ceases. Data deletion timelines follow the schedule described in our Privacy Policy.</p>
+              <Item title="By you">
+                You may stop using the Service at any time, cancel your subscription, or delete your organization from its settings or by contacting <SupportEmail />.
+              </Item>
+              <Item title="By us">
+                We may suspend or terminate your access if you materially breach these terms, if your subscription lapses or licence expires, or where needed to protect the Service, other customers, or comply with law. We may also discontinue the Service or terminate your subscription for any other reason with at least 30 days' notice, in which case we will refund any prepaid fees for the unused period.
+              </Item>
+              <Item title="Effect of termination">
+                When access ends, your right to use the Service stops. Where reasonably practicable, we will give you an opportunity to export your data first. Data is then deleted as described in our Privacy Policy. Sections that by their nature should survive termination — including Your Data, Confidentiality, Disclaimers, Limitation of Liability, and Indemnification — will survive.
+              </Item>
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">14. Disclaimers</h3>
+          <Section title="14. Disclaimers">
+            <p className="mb-4">The Service is provided "as is" and "as available". To the extent permitted by law, we disclaim all implied warranties, including merchantability, fitness for a particular purpose, and non-infringement, and we do not warrant that the Service will be uninterrupted or error-free.</p>
             <div className="space-y-4">
-              <p>The platform is provided "as is" and "as available." We do not warrant that the platform will be uninterrupted, error-free, or suitable for any particular purpose.</p>
-              <div>
-                <p className="text-ink font-medium mb-1">Operational decisions</p>
-                <p>Factory Flow is a monitoring and analytics tool. It displays data reported by your machines and integrations — it does not control equipment or direct production processes. All operational decisions, including decisions affecting equipment operation, worker safety, production output, and business continuity, remain solely your responsibility. We are not liable for production losses, equipment damage, safety incidents, regulatory consequences, or any other outcome arising from decisions made on the basis of platform data, including data that is delayed, inaccurate, incomplete, or interrupted.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Data accuracy</p>
-                <p>We are not responsible for the accuracy, completeness, or timeliness of data submitted by you, your organization, or your connected machines and integrations — including data collected and forwarded by Factory Flow Gateway from OPC UA servers, MQTT brokers, Modbus devices, or any other industrial source. If a sensor, device, server, or integration reports incorrect, missing, or malformed data, Factory Flow will display that data as received. Verification of data accuracy is your responsibility.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Backups</p>
-                <p>We provide data export tools so you can retrieve your organization's analytics data at any time. We do not guarantee backup, recovery, or restoration of your data in the event of accidental deletion, corruption, or account termination. You are responsible for exporting and maintaining your own copies of any data that is important to your operations.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Security of your systems</p>
-                <p>We are not responsible for unauthorized access to your Factory Flow account or data resulting from compromised credentials, insecure networks or devices on your side, misconfigured self-hosted deployments, or misconfigured Factory Flow Gateway installations. You are responsible for securing access to your account, your industrial network and the servers Gateway connects to, the machine Gateway is installed on, and any self-hosted installation.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Analytics and computed metrics</p>
-                <p>Factory Flow computes analytics, aggregations, and performance metrics — including OEE, cycle time averages, downtime summaries, and similar calculations — from data reported by your machines and integrations. These figures are provided for informational purposes only. We do not warrant the accuracy or completeness of any computed metric, and we are not liable for decisions made in reliance on analytics displayed within the platform. You are responsible for independently verifying any metric before acting on it.</p>
-              </div>
+              <Item title="Monitoring tool only">
+                Factory Flow displays and analyzes data — it does not control equipment or direct production. All operational decisions, including those affecting equipment, worker safety, production, and compliance, remain your responsibility.
+              </Item>
+              <Item title="Data and metrics">
+                Data in the Service comes from your equipment, integrations, and Gateway configuration, and metrics such as OEE, cycle times, and downtime are calculated from it. We do not guarantee the accuracy, completeness, or timeliness of that data or of any calculated metric, including where data is delayed, missing, or incorrectly reported or converted. You should verify important figures before relying on them.
+              </Item>
+              <Item title="Backups">
+                You are responsible for exporting and keeping copies of any data that is important to your operations. We do not guarantee recovery of data that is deleted, corrupted, or lost.
+              </Item>
+              <Item title="Your systems">
+                You are responsible for securing your accounts, devices, networks, the computer running Gateway, and any self-hosted installation. We are not responsible for incidents caused by compromised credentials or insecure or misconfigured systems on your side.
+              </Item>
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">15. Limitation of Liability</h3>
-            <p>To the maximum extent permitted by applicable law, Factory Flow's total liability for any claim arising out of or related to these terms or the platform shall not exceed the amount you paid us in the 12 months preceding the claim. We are not liable for indirect, incidental, consequential, or punitive damages.</p>
-          </div>
+          <Section title="15. Limitation of Liability">
+            <p>To the maximum extent permitted by law, our total liability for any claim arising out of or relating to these terms or the Service will not exceed the amounts you paid us in the 12 months before the claim. Neither party is liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, revenue, production, or data. Nothing in these terms limits liability that cannot be limited by law.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">16. Indemnification</h3>
-            <p>You agree to defend, indemnify, and hold harmless Factory Flow and its officers, directors, employees, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising out of or related to: (a) your use of the platform; (b) data you or your organization submit to the platform; (c) your violation of these terms; or (d) your violation of any applicable law or the rights of any third party.</p>
-          </div>
+          <Section title="16. Indemnification">
+            <p>You agree to defend, indemnify, and hold harmless Factory Flow and its officers, directors, employees, and agents from claims, damages, losses, and expenses (including reasonable legal fees) arising out of: (a) your use of the Service; (b) Customer Data; (c) your breach of these terms; or (d) your violation of any law or third-party right.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">17. Force Majeure</h3>
-            <p>We are not liable for any failure or delay in performing our obligations under these terms where such failure or delay results from circumstances beyond our reasonable control, including but not limited to failures of cloud infrastructure or internet backbone providers, natural disasters, power outages, cyberattacks on upstream services, pandemics, or actions of governmental authorities. We will resume performance as soon as reasonably practicable following the cessation of such circumstances.</p>
-          </div>
+          <Section title="17. Force Majeure">
+            <p>Neither party is liable for delays or failures caused by circumstances beyond its reasonable control, such as failures of infrastructure or internet providers, natural disasters, power outages, cyberattacks, pandemics, or government action. Payment obligations are not excused.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">18. Changes to These Terms</h3>
-            <p>We may update these terms from time to time. We will notify you of material changes by updating the date at the top of this page or by email. Continued use of the platform after changes take effect constitutes acceptance of the revised terms.</p>
-          </div>
+          <Section title="18. Changes to These Terms">
+            <p>We may update these terms from time to time. For material changes, we will notify account holders by email or in the platform at least 30 days before they take effect. Continuing to use the Service after changes take effect means you accept them.</p>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">19. Governing Law</h3>
+          <Section title="19. Governing Law">
             <p>These terms are governed by the laws of the jurisdiction in which Factory Flow operates, without regard to conflict of law principles.</p>
-          </div>
+          </Section>
 
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">20. Contact</h3>
-            <p>
-              For questions about these terms, contact{' '}
-              <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                support@factoryflow.io
-              </a>
-              .
-            </p>
-          </div>
+          <Section title="20. General">
+            <p>These terms, together with our Privacy Policy and any order form, are the entire agreement between you and us about the Service. If any provision is found unenforceable, the rest remain in effect. Failing to enforce a provision is not a waiver. You may not assign these terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets. You agree to comply with applicable export control and sanctions laws. We may send notices to the email address on your account.</p>
+          </Section>
 
-        </div>
+          <Section title="21. Contact">
+            <p>For questions about these terms, contact <SupportEmail />.</p>
+          </Section>
 
-        <div className="mt-16 pt-8 border-t border-line text-sm text-ink-3">
-          Last updated November 5, 2026.
         </div>
       </main>
       <Footer />

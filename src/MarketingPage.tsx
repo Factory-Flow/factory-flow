@@ -6,7 +6,6 @@ import Pricing from './components/Pricing';
 import FAQ from './components/FAQ';
 import FinalCta from './components/FinalCta';
 import Footer from './components/Footer';
-import CookieConsentToast from './components/CookieConsentToast';
 
 export default function MarketingPage() {
   const structuredData = [
@@ -95,7 +94,6 @@ export default function MarketingPage() {
         <FinalCta />
       </main>
       <Footer />
-      <CookieConsentToast />
     </div>
   );
 }

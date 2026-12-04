@@ -32,7 +32,7 @@ export function Section({
 }) {
   const bg = tone === 'surface' ? 'bg-surface border-y border-line' : 'bg-canvas';
   return (
-    <section id={id} className={`py-20 md:py-28 scroll-mt-16 ${bg} ${className}`}>
+    <section id={id} className={`py-20 md:py-28 scroll-mt-24 ${bg} ${className}`}>
       <Container>{children}</Container>
     </section>
   );

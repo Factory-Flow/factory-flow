@@ -240,7 +240,7 @@ export default function ComparisonPage({
               <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('compare')} className={buttonClass('primary', 'lg')}>
                 Get started
               </a>
-              <a href="https://demo.factoryflow.io" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>
+              <a href="https://demo.factoryflow.io/login?demo=1" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>
                 Try demo
               </a>
             </div>

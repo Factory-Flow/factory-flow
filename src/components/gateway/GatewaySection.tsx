@@ -19,7 +19,7 @@ function detectPlatform(): Platform {
 }
 
 function logo(src: string, alt: string) {
-  return <img src={src} alt={alt} className="h-full w-auto max-w-full object-contain" loading="lazy" />;
+  return <img src={src} alt={alt} draggable={false} className="h-full w-auto max-w-full object-contain" loading="lazy" />;
 }
 
 const connectors: { label: string; description: string; url: string; icon: ReactNode; showLabel?: boolean; badge?: string }[] = [

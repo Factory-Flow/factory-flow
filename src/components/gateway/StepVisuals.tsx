@@ -415,12 +415,17 @@ export function MappingExample() {
 
         <MapLinks fanOut enabled={enabled} />
 
-        {/* Data points */}
-        <div className="flex-[1.6] min-w-0 flex flex-col" style={{ gap: DP_GAP }}>
+        {/* Data points. Phones: a rail runs from the connection down to Factory Flow, branching into each point. */}
+        <div className="relative pl-9 sm:pl-0 flex-[1.6] min-w-0 flex flex-col" style={{ gap: DP_GAP }}>
+          <span aria-hidden className={`sm:hidden absolute left-5 -top-3 -bottom-3 border-l-[1.5px] ${sending ? 'border-accent/45' : 'border-dashed border-line-strong'}`} />
           {dataPoints.map((d, i) => {
             const on = enabled[i];
             return (
-              <div key={d.id} className="rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-3" style={{ height: DP_H }}>
+              <div key={d.id} className="relative rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-3" style={{ height: DP_H }}>
+                <span
+                  aria-hidden
+                  className={`sm:hidden absolute -left-[17px] top-1/2 w-4 border-t-[1.5px] transition-colors ${on ? 'border-accent/45' : 'border-dashed border-line-strong'}`}
+                />
                 <Toggle on={on} onChange={() => toggle(i)} label={`Send ${d.name}`} />
                 <div className={`min-w-0 flex-1 transition-opacity ${on ? '' : 'opacity-50'}`}>
                   <p className="text-sm font-semibold text-ink truncate">{d.name}</p>
@@ -682,10 +687,14 @@ export function SendExample() {
   return (
     <div className="rounded-2xl border border-line bg-canvas shadow-sm p-5 md:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center">
-        {/* Isolated segments */}
-        <div className="flex flex-col flex-1 min-w-0" style={{ gap: ROW_GAP }}>
+        {/* Isolated segments. Phones: a rail joins them on the left and runs down into the encrypted link. */}
+        <div className="relative pl-9 sm:pl-0 flex flex-col flex-1 min-w-0" style={{ gap: ROW_GAP }}>
+          <span aria-hidden className="sm:hidden absolute left-[19.25px] bottom-0 border-l-[1.5px] border-line-strong" style={{ top: ROW_H / 2 }} />
           {segments.map((n) => (
-            <SegmentBox key={n} network={n} />
+            <div key={n} className="relative">
+              <span aria-hidden className="sm:hidden absolute -left-4 top-1/2 w-4 border-t-[1.5px] border-line-strong" />
+              <SegmentBox network={n} />
+            </div>
           ))}
         </div>
 
@@ -710,11 +719,11 @@ export function SendExample() {
           ))}
         </div>
 
-        {/* Encrypted link (mobile) */}
-        <div className="sm:hidden flex flex-col items-center py-1">
-          <span className="w-px h-4 bg-line-strong" />
+        {/* Encrypted link (mobile) — continues the rail at the same x */}
+        <div className="sm:hidden ml-2 w-6 flex flex-col items-center">
+          <span className="w-[1.5px] h-4 bg-line-strong" />
           <LockBadge />
-          <span className="w-px h-4 bg-line-strong" />
+          <span className="w-[1.5px] h-4 bg-line-strong" />
         </div>
 
         <ServerNode />

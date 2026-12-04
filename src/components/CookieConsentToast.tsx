@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { initAnalytics, readConsent, storeConsent, trackPageview } from '../analytics';
+import { COOKIE_SETTINGS_OPEN_EVENT, initAnalytics, readConsent, storeConsent, trackPageview } from '../analytics';
 
 export default function CookieConsentToast() {
   const [open, setOpen] = useState(false);
@@ -10,6 +10,9 @@ export default function CookieConsentToast() {
     if (readConsent() === null) {
       setOpen(true);
     }
+    const reopen = () => setOpen(true);
+    window.addEventListener(COOKIE_SETTINGS_OPEN_EVENT, reopen);
+    return () => window.removeEventListener(COOKIE_SETTINGS_OPEN_EVENT, reopen);
   }, []);
 
   const handleAccept = () => {

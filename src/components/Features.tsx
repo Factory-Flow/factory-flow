@@ -1,7 +1,7 @@
-import { Layers, Gauge, Timer, PauseCircle, PackageCheck, Bell, Box, ShieldCheck, ShieldAlert, Users, Code2, ScrollText, Building2, Lock, Eye, Network, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { Layers, Gauge, TrendingDown, CalendarRange, Timer, PauseCircle, PackageCheck, Bell, Box, ShieldCheck, ShieldAlert, KeyRound, Users, Code2, ScrollText, Building2, Lock, Eye, Network, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
 import Lightbox from './Lightbox';
-import { Section, SectionHeader } from './ui';
+import { Section, SectionHeader, IconTile } from './ui';
 import Showcase from './Showcase';
 import CycleTimeMockup from './feature-mockups/CycleTimeMockup';
 import OeeMockup from './feature-mockups/OeeMockup';
@@ -9,6 +9,8 @@ import ProductionMockup from './feature-mockups/ProductionMockup';
 import DowntimeMockup from './feature-mockups/DowntimeMockup';
 import LineViewMockup from './feature-mockups/LineViewMockup';
 import AlertsMockup from './feature-mockups/AlertsMockup';
+import LossesMockup from './feature-mockups/LossesMockup';
+import PatternsMockup from './feature-mockups/PatternsMockup';
 
 /* ---------------------------------------------------------------------------
  * Product visuals — coded, interactive mockups (see ./feature-mockups).
@@ -37,7 +39,6 @@ const layoutViews = [
 
 function LayoutViewMockup() {
   const [index, setIndex] = useState(0);
-  const swipeStart = useRef<number | null>(null);
   const count = layoutViews.length;
   const go = (d: number) => setIndex((i) => (i + d + count) % count);
 
@@ -54,16 +55,8 @@ function LayoutViewMockup() {
         if (e.key === 'ArrowRight') go(1);
         if (e.key === 'ArrowLeft') go(-1);
       }}
-      onPointerDown={(e) => {
-        if (e.pointerType !== 'mouse') swipeStart.current = e.clientX;
-      }}
-      onPointerUp={(e) => {
-        if (swipeStart.current === null) return;
-        const dx = e.clientX - swipeStart.current;
-        swipeStart.current = null;
-        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-      }}
-      className="relative w-full bg-canvas touch-pan-y focus-visible:outline-none"
+      // Drags move the features carousel like every other panel; the arrows and dots switch images.
+      className="relative w-full bg-canvas focus-visible:outline-none"
     >
       {layoutViews.map((v, i) => (
         <div
@@ -76,7 +69,7 @@ function LayoutViewMockup() {
           className={`transition-opacity duration-300 ${index === i ? 'relative opacity-100' : 'absolute inset-x-0 top-0 opacity-0 pointer-events-none'}`}
         >
           <Lightbox src={v.src} alt={v.alt} wrapperClassName="block">
-            <img src={v.src} alt={v.alt} width={v.width} height={v.height} className="block w-full h-auto" loading="lazy" />
+            <img src={v.src} alt={v.alt} width={v.width} height={v.height} draggable={false} className="block w-full h-auto select-none" loading="lazy" />
           </Lightbox>
         </div>
       ))}
@@ -114,29 +107,44 @@ const features = [
     id: 'cycle-time',
     icon: Timer,
     title: 'Cycle Time Monitoring',
-    description: 'Compare actual cycle times against targets, per station, in real time. Catch drift and bottlenecks before they back up the line.',
+    description: 'Every cycle compared against the expected time, live. See the average, the range, and how consistent the machine really is, so you catch drift before it backs up the line.',
     Visual: CycleTimeMockup,
   },
   {
     id: 'oee',
     icon: Gauge,
     title: 'OEE Tracking',
-    description: 'Overall Equipment Effectiveness calculated live and broken down into Availability, Performance, and Quality — so you know exactly where efficiency is being lost.',
+    description: 'Overall Equipment Effectiveness calculated live and broken down into Availability, Performance, and Quality, so you know exactly where efficiency is being lost.',
     Visual: OeeMockup,
   },
   {
     id: 'production',
     icon: PackageCheck,
-    title: 'Production Counts',
-    description: 'Live part counts tracked against shift targets. See good parts, bad parts, and scrap rates per machine so operators and managers are always on the same page.',
+    title: 'Production & Pace',
+    description: 'Live part counts against the shift target, with a projection to end of shift and the rate needed to catch up. Scrap rate tracked alongside.',
     Visual: ProductionMockup,
   },
   {
     id: 'downtime',
     icon: PauseCircle,
-    title: 'Downtime Logging',
-    description: 'Every stop is captured automatically — no manual logging. Categorize causes, review trends by shift or machine, and eliminate repeat failures.',
+    title: 'Downtime & Stops',
+    description: 'Every stop is captured and categorized automatically, with no manual logging. See parts missed per cause, plus MTBF, MTTR and your longest run.',
     Visual: DowntimeMockup,
+    bare: true,
+  },
+  {
+    id: 'losses',
+    icon: TrendingDown,
+    title: 'Loss Breakdown',
+    description: 'From planned to good parts in one view. Every missing part is traced to downtime, slow cycles or scrap, so you know which fix pays back most.',
+    Visual: LossesMockup,
+  },
+  {
+    id: 'patterns',
+    icon: CalendarRange,
+    title: 'Shift & Weekly Patterns',
+    description: 'Compare shifts side by side and see which hours and weekdays each machine runs best, built up automatically from weeks of data.',
+    Visual: PatternsMockup,
   },
   {
     id: 'lines',
@@ -166,10 +174,10 @@ const security = [
   { icon: Eye,         title: 'Read-only on the plant floor', description: 'The Gateway never writes to your PLCs, controllers or machines, and database connections are read-only too.' },
   { icon: Network,     title: 'No inbound ports',             description: 'The Gateway only connects outbound, so it can run on an isolated network without opening your firewall.' },
   { icon: Lock,        title: 'Encrypted end to end',         description: 'TLS between your browser, the Gateway and Factory Flow. Credentials and secrets are encrypted at rest.' },
-  { icon: ShieldCheck, title: 'Single sign-on & 2FA',         description: 'Sign in with your identity provider, or add two-factor authentication to your account.' },
+  { icon: KeyRound,    title: 'Single sign-on & 2FA',         description: 'Sign in with your identity provider, or add two-factor authentication to your account.' },
   { icon: Users,       title: 'Role-based access',            description: 'Admin, Editor or Viewer — control what each person can see and change.' },
   { icon: ScrollText,  title: 'Full audit trail',             description: 'Every change is recorded with who made it and when.' },
-  { icon: Building2,   title: 'Isolated customer data',       description: 'Each organization’s data is kept separate from every other customer’s.' },
+  { icon: Building2,   title: 'Private by design',            description: 'Every organization gets its own isolated workspace. No shared dashboards, no cross-customer access, no exceptions.' },
   { icon: Code2,       title: 'Scoped API keys',              description: 'Give each integration only the access it needs, and revoke keys at any time.' },
   { icon: ShieldAlert, title: 'Attack protection',            description: 'Cloudflare shields Factory Flow from bots and malicious traffic.' },
 ];
@@ -187,18 +195,21 @@ export default function Features() {
       <SectionHeader
         eyebrow="Features"
         title="One view. Every machine you run."
-        lead="Cycle time, OEE, production counts and downtime — all from a single part counter."
+        lead="Cycle time, OEE, production, downtime and losses, all from a single part counter."
       />
 
       <Showcase
         id="feature"
         label="Features"
-        items={features.map((f) => ({ id: f.id, icon: f.icon, title: f.title, description: f.description, visual: <f.Visual />, natural: f.natural }))}
+        items={features.map((f) => ({ id: f.id, icon: f.icon, title: f.title, description: f.description, visual: <f.Visual />, natural: f.natural, bare: f.bare }))}
       />
 
       {/* Security & access */}
       <div className="mt-24 md:mt-32 pt-16 md:pt-20 border-t border-line grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16">
         <div className="lg:sticky lg:top-28 self-start">
+          <div className="mb-5">
+            <IconTile icon={ShieldCheck} />
+          </div>
           <p className="text-sm font-semibold text-accent mb-3">Security</p>
           <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink text-balance">
             Security your IT team can sign off on

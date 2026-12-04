@@ -4,14 +4,14 @@ import { trackSignupClick } from '../analytics';
 
 function HeroScreenshot({ className }: { className: string }) {
   return (
-    <div className={`relative border border-line-strong bg-product shadow-xl shadow-ink/10 overflow-hidden ${className}`}>
-      <Lightbox src="/line-view-example.png" alt="Factory Flow line view" wrapperClassName="block">
+    <div className={`relative border border-line-strong bg-canvas shadow-xl shadow-ink/10 overflow-hidden ${className}`}>
+      <Lightbox src="/machine-view-example.webp" alt="Factory Flow machine analytics view" wrapperClassName="block">
         <img
-          src="/line-view-example.png"
-          alt="Factory Flow line view"
+          src="/machine-view-example.webp"
+          alt="Factory Flow machine analytics view"
           className="w-full h-auto block"
-          width={3024}
-          height={1526}
+          width={2000}
+          height={1276}
           fetchPriority="high"
         />
       </Lightbox>
@@ -23,10 +23,10 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative bg-canvas pt-32 pb-20 md:pt-40 md:pb-28 xl:min-h-[680px] xl:flex xl:items-center overflow-hidden"
+      className="relative bg-canvas pt-44 pb-20 md:pt-48 md:pb-28 xl:pt-40 xl:min-h-[680px] xl:flex xl:items-center overflow-hidden"
     >
       {/* Product visual — bleeds off the right edge on large screens */}
-      <div className="hidden xl:block absolute top-1/2 -translate-y-1/2 right-[-6vw] w-[50vw] max-w-[900px]">
+      <div className="hidden xl:block absolute top-1/2 -translate-y-1/2 right-[-6vw] w-[42vw] max-w-[760px]">
         <HeroScreenshot className="rounded-l-2xl border-r-0" />
       </div>
 
@@ -52,7 +52,7 @@ export default function Hero() {
               Get started
             </a>
             <a
-              href="https://demo.factoryflow.io"
+              href="https://demo.factoryflow.io/login?demo=1"
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClass('secondary', 'lg')}

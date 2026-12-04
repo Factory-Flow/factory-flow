@@ -1,6 +1,26 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import AppAppBar from './components/AppAppBar';
 import Footer from './components/Footer';
+
+const SUPPORT_EMAIL = 'support@factoryflow.io';
+
+function SupportEmail() {
+  return (
+    <a href={`mailto:${SUPPORT_EMAIL}`} className="text-accent hover:text-accent-hover">
+      {SUPPORT_EMAIL}
+    </a>
+  );
+}
+
+function Item({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="text-ink font-medium mb-1">{title}</p>
+      <p>{children}</p>
+    </div>
+  );
+}
 
 export default function PrivacyPage() {
   return (
@@ -11,6 +31,8 @@ export default function PrivacyPage() {
           <h1 className="text-2xl font-semibold text-ink mb-6">Factory Flow</h1>
 
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Privacy Policy</h2>
+
+          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
 
           <Link
             to="/"
@@ -23,182 +45,139 @@ export default function PrivacyPage() {
         <div className="space-y-8 leading-relaxed">
 
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Who We Are</h3>
+            <h3 className="text-xl font-semibold text-ink mb-3">Who We Are and What This Covers</h3>
             <p>
-              Factory Flow is a manufacturing operations platform. For privacy inquiries, contact{' '}
-              <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                support@factoryflow.io
-              </a>
-              .
+              Factory Flow provides a manufacturing operations platform. This policy explains how we handle personal information when you visit our website, use the cloud-hosted Factory Flow platform, or use Factory Flow Gateway. For privacy questions, contact <SupportEmail />.
+            </p>
+            <p className="mt-3">
+              If your organization runs a self-hosted deployment of Factory Flow, the data in that deployment stays on your organization's infrastructure and is not sent to us. Your organization is responsible for how that data is handled.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold text-ink mb-3">Our Role</h3>
+            <p>
+              We are responsible (as the "controller") for account, billing, website, and security information. For the data your organization puts into Factory Flow — such as machine and production data and information about its members — we act on your organization's behalf and under its instructions (as a "processor"). If you are a member of an organization, questions about that data may be best directed to your organization's administrator. A Data Processing Agreement is available to customers on request.
             </p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Information We Collect</h3>
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Account information</p>
-                <p>When you register, we collect your name, email address, and password. Passwords are stored using one-way hashing and are never readable by us.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Single sign-on</p>
-                <p>If you authenticate via Google, GitHub, or Microsoft, we receive your name, email address, and a unique identifier from that provider to create and link your account.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Organization and team data</p>
-                <p>We store your organization name, your role within it, and the date you joined.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Machine and production data</p>
-                <p>Factory Flow stores the machine configurations, alert settings, and operational data your connected equipment reports — including part counts, cycle times, downtime records, and performance metrics.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Activity logs</p>
-                <p>We maintain an audit trail of significant actions taken within your organization (such as creating or modifying machines, users, and settings). Each record captures who performed the action, what changed, when, and from which IP address and device.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Session and device information</p>
-                <p>When you are signed in, we store your IP address and browser information alongside your session state. Sessions expire after a period of inactivity.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Billing information</p>
-                <p>Billing is handled by Stripe. We store only a summary of your payment method (card type and last four digits) and your Stripe customer identifier. Full card details are processed and held exclusively by Stripe.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Usage data</p>
-                <p>With your consent, we collect anonymized usage data via Google Analytics to understand how the platform is used in aggregate. See our Cookie Policy for details.</p>
-              </div>
+              <Item title="Account information">
+                Your name, email address, and password when you register. Passwords are stored using one-way hashing and cannot be read by us. If you enable two-factor authentication, we store the information needed to verify your codes.
+              </Item>
+              <Item title="Single sign-on">
+                If you sign in with Google, GitHub, or Microsoft, we receive your name, email address, and an account identifier from that provider.
+              </Item>
+              <Item title="Organization data">
+                Your organization's name, its members and their roles, and the machines, facilities, settings, and other resources your organization creates.
+              </Item>
+              <Item title="Machine and production data">
+                Operational data reported by your equipment, such as part counts, cycle times, machine states, downtime, and performance metrics.
+              </Item>
+              <Item title="Factory Flow Gateway">
+                When Gateway connects to the platform, we receive the gateway's name, software version, a device identifier, and the IP address it connects from. Connection settings and credentials for your industrial equipment are stored, encrypted, on the computer running Gateway and are not sent to us.
+              </Item>
+              <Item title="Security and activity information">
+                IP addresses, browser and device information, an approximate location derived from your IP address, sign-in events, and an audit log of significant actions within your organization (who did what, and when). We use this to keep accounts secure and to let your organization review activity.
+              </Item>
+              <Item title="Billing information">
+                Payments are processed by Stripe. We store your Stripe customer identifier and a summary of your payment method (such as card brand and last four digits), but never full card details.
+              </Item>
+              <Item title="Communications">
+                The content of messages you send to us, such as support requests.
+              </Item>
+              <Item title="Website and product analytics">
+                With your consent, we use Google Analytics to understand how our website and platform are used, such as pages visited and features used. See our{' '}
+                <Link to="/cookies" className="text-accent hover:text-accent-hover">Cookie Policy</Link>.
+              </Item>
             </div>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">How We Use Your Information</h3>
-            <p className="mb-3">We use the information we collect to:</p>
+            <h3 className="text-xl font-semibold text-ink mb-3">How We Use Information</h3>
             <ul className="list-disc list-inside space-y-1 pl-2">
-              <li>Authenticate you and maintain your session</li>
-              <li>Deliver and improve the platform's features</li>
-              <li>Send transactional emails such as verification codes, invitations, machine alerts, and billing notices</li>
-              <li>Process subscription payments</li>
-              <li>Maintain an audit trail for security and accountability within your organization</li>
-              <li>Provide customer support</li>
-              <li>Understand aggregate usage patterns (with your consent)</li>
+              <li>To provide, maintain, and support the platform (to perform our contract with you)</li>
+              <li>To process payments and manage subscriptions (to perform our contract with you)</li>
+              <li>To send service emails such as verification codes, invitations, alerts, and billing notices (to perform our contract with you)</li>
+              <li>To secure the platform, prevent abuse, and investigate incidents (our legitimate interests)</li>
+              <li>To understand and improve how the platform is used (your consent, where analytics cookies are involved; otherwise our legitimate interests)</li>
+              <li>To comply with legal obligations, such as tax and accounting requirements</li>
             </ul>
-            <p className="mt-3">We do not sell your personal information, use it for advertising, or make automated decisions that produce legal or similarly significant effects on you.</p>
+            <p className="mt-3">We do not sell your personal information or share it for advertising, and we do not use it to make automated decisions that have legal or similarly significant effects on you.</p>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Information We Share</h3>
-            <p className="mb-3">We share data only in the following circumstances:</p>
+            <h3 className="text-xl font-semibold text-ink mb-3">How We Share Information</h3>
             <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Service providers</p>
-                <p>We use trusted third parties to operate Factory Flow, including Stripe for payment processing, an email delivery provider for transactional emails, and Google Analytics for aggregate usage reporting. These providers process data strictly on our behalf and are not permitted to use it for their own purposes.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">OAuth providers</p>
-                <p>If you use single sign-on, the relevant provider (Google, GitHub, or Microsoft) is involved in the authentication exchange. We do not share your Factory Flow data back to them.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Legal requirements</p>
-                <p>We may disclose information when required by law or to protect the rights, property, or safety of Factory Flow, our users, or the public.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Business transfers</p>
-                <p>In the event of a merger, acquisition, or sale of assets, your data may transfer as part of that transaction. We will notify you before your data becomes subject to a materially different privacy policy.</p>
-              </div>
+              <Item title="Service providers">
+                We use trusted providers to run Factory Flow, including for cloud hosting and storage, content delivery and bot protection (Cloudflare), payment processing (Stripe), email delivery, error and performance monitoring, and analytics (Google Analytics). They may only use information to provide their services to us. A current list of sub-processors is available to customers on request.
+              </Item>
+              <Item title="Within your organization">
+                Your name, email address, role, and audit log activity are visible to other members of your organization according to their permissions.
+              </Item>
+              <Item title="Legal requirements">
+                We may disclose information where required by law or to protect the rights, property, or safety of Factory Flow, our users, or others.
+              </Item>
+              <Item title="Business transfers">
+                If we are involved in a merger, acquisition, or sale of assets, information may be transferred as part of that transaction, subject to this policy.
+              </Item>
             </div>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold text-ink mb-3">International Transfers</h3>
+            <p>Our service providers may process information in countries other than your own. Where information from the European Economic Area, the United Kingdom, or Switzerland is transferred elsewhere, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses.</p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Data Retention</h3>
-            <p className="mb-3">We retain your data for as long as your account or organization is active. Specific retention periods:</p>
             <ul className="list-disc list-inside space-y-1 pl-2">
-              <li>Production time-series data (part counts, cycle times, downtime) is automatically deleted after 1 year</li>
-              <li>Audit logs are retained up to your plan's storage limit; oldest records are removed first when that limit is reached</li>
-              <li>Sessions expire after a period of inactivity or when you sign out</li>
-              <li>Password reset tokens expire shortly after they are issued</li>
+              <li>Account and organization information is kept while your account or organization is active.</li>
+              <li>Production time-series data is kept for your plan's data retention period, then deleted automatically.</li>
+              <li>Audit logs are kept up to your plan's limits, with the oldest records removed first.</li>
+              <li>When a subscription ends and is not renewed, the organization and its data are permanently deleted, normally within about 60 days. An organization deleted by its administrator is permanently removed after a 30-day grace period.</li>
+              <li>Billing records are kept for as long as tax and accounting law requires.</li>
             </ul>
-            <p className="mt-3">When an organization is permanently deleted, all associated data — machines, production records, audit logs, and team memberships — is irreversibly removed after a short grace period.</p>
+            <p className="mt-3">Deleted data may remain in backups for a limited period before it is overwritten.</p>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Your Rights and Choices</h3>
-            <div className="space-y-4">
-              <div>
-                <p className="text-ink font-medium mb-1">Access and correction</p>
-                <p>You can view and update your name and email address from your profile at any time.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Connected accounts</p>
-                <p>You can link or unlink your Google, GitHub, and Microsoft accounts from your profile settings.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">API tokens</p>
-                <p>You can revoke any API token from your organization's settings.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Delete your account</p>
-                <p>
-                  Contact{' '}
-                  <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                    support@factoryflow.io
-                  </a>{' '}
-                  to request permanent deletion of your account and personal data.
-                </p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Organization deletion</p>
-                <p>Organization administrators can schedule their organization for deletion. All associated data is permanently removed after the grace period.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Analytics opt-out</p>
-                <p>Decline the cookie banner to prevent analytics tracking. You can also install the Google Analytics Opt-out Add-on.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Email preferences</p>
-                <p>You can adjust notification preferences within the platform. Transactional emails required for the service (verification, password resets, billing) cannot be disabled while your account is active.</p>
-              </div>
-              <div>
-                <p className="text-ink font-medium mb-1">Data export</p>
-                <p>You can export your organization's production analytics data directly from the platform.</p>
-              </div>
-            </div>
+            <h3 className="text-xl font-semibold text-ink mb-3">Your Rights</h3>
+            <p className="mb-3">
+              Depending on where you live, you may have the right to access, correct, delete, or receive a copy of your personal information, to object to or restrict certain processing, and to withdraw consent at any time. To exercise these rights, contact <SupportEmail />. We may need to verify your identity, and we will respond within the time required by law. Where we hold the information on behalf of your organization, we may refer your request to it.
+            </p>
+            <p className="mb-3">
+              You can update your profile and connected sign-in accounts in the platform, and change your cookie choices at any time using the Cookie settings link on our website or in the platform.
+            </p>
+            <p>If you are in the EEA or UK and are unhappy with how we handle your information, you may complain to your local data protection authority.</p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Security</h3>
             <p>
-              We protect your data using encrypted connections, secure session management, one-way password hashing, and access controls scoped to your organization. No system is completely secure — if you believe your account has been compromised, contact{' '}
-              <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                support@factoryflow.io
-              </a>{' '}
-              immediately.
+              We use technical and organizational measures designed to protect your information, including encryption in transit, access controls, and two-factor authentication. No system is completely secure. If you believe your account has been compromised, contact <SupportEmail /> immediately.
             </p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Children</h3>
-            <p>Factory Flow is a business operations platform and is not directed at children. We do not knowingly collect personal information from individuals under 16.</p>
+            <p>Factory Flow is a business platform and is not directed at children. We do not knowingly collect personal information from anyone under 16.</p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Changes to This Policy</h3>
-            <p>When we make material changes, we will update the date at the top of this page. Continued use of the platform after changes are posted constitutes acceptance of the updated policy.</p>
+            <p>We may update this policy from time to time. We will update the date at the top of this page and, for material changes, notify account holders by email or in the platform before the changes take effect.</p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Contact</h3>
             <p>
-              <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
-                support@factoryflow.io
-              </a>
+              <SupportEmail />
             </p>
           </div>
 
-        </div>
-
-        <div className="mt-16 pt-8 border-t border-line text-sm text-ink-3">
-          Last updated May 13, 2026.
         </div>
       </main>
       <Footer />

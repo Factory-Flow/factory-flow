@@ -1,6 +1,28 @@
 import { Link } from 'react-router-dom';
+import { openCookieSettings } from './analytics';
 import AppAppBar from './components/AppAppBar';
 import Footer from './components/Footer';
+
+const CATEGORIES = [
+  {
+    name: 'Essential',
+    examples: 'Sign-in session, "Remember me", security tokens, and bot protection on sign-in forms',
+    duration: 'Session, or up to 400 days for "Remember me"',
+    consent: 'Always on',
+  },
+  {
+    name: 'Preferences',
+    examples: 'Theme, sidebar state, and other interface settings',
+    duration: 'Up to 1 year',
+    consent: 'Always on',
+  },
+  {
+    name: 'Analytics',
+    examples: 'Google Analytics (_ga, _ga_*) to understand how our website and platform are used',
+    duration: 'Up to 2 years',
+    consent: 'Only with your consent',
+  },
+];
 
 export default function CookiesPage() {
   return (
@@ -9,264 +31,110 @@ export default function CookiesPage() {
       <main className="max-w-3xl mx-auto px-6 pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mb-12">
           <h1 className="text-2xl font-semibold text-ink mb-6">Factory Flow</h1>
+
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Cookie Policy</h2>
+
+          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
+
           <Link to="/" className="text-accent hover:text-accent-hover text-sm">
             Return to Factory Flow
           </Link>
         </div>
 
-        <div className="space-y-10 leading-relaxed">
+        <div className="space-y-8 leading-relaxed">
 
-          {/* What Are Cookies */}
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">What Are Cookies?</h3>
+            <h3 className="text-xl font-semibold text-ink mb-3">About This Policy</h3>
             <p>
-              Cookies are small text files stored on your device when you visit Factory Flow. They
-              are used to maintain your session, remember your preferences, and understand how the
-              platform is used. In addition to cookies, Factory Flow uses browser{' '}
-              <span className="text-ink font-medium">localStorage</span> and{' '}
-              <span className="text-ink font-medium">sessionStorage</span> to persist certain
-              interface settings locally on your device.
+              This policy explains how Factory Flow uses cookies and similar technologies, such as browser
+              storage, on our website (factoryflow.io) and in the Factory Flow platform. Cookies are small
+              text files stored on your device that help a site work and remember your choices.
             </p>
           </div>
 
-          {/* Cookies We Use */}
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-6">Cookies We Use</h3>
-
-            {/* Essential */}
-            <div className="mb-8">
-              <h4 className="text-base font-semibold text-ink mb-1">Essential Cookies</h4>
-              <p className="text-sm text-ink-3 mb-4">
-                These cookies are required for the platform to function. They cannot be disabled.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="border-b border-line">
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/3">Cookie Name</th>
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/4">Duration</th>
-                      <th className="text-left py-2 text-ink-3 font-medium">Purpose</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    <tr>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">factory_flow_session</td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">120 minutes (or until browser close if not using "Remember me")</td>
-                      <td className="py-3 text-ink-2 align-top">Maintains your authenticated session. Stored as an encrypted, HTTP-only cookie — not accessible by JavaScript.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">CSRF token<br /><span className="text-ink-3 font-sans">(inline, not a standalone cookie)</span></td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">Per session</td>
-                      <td className="py-3 text-ink-2 align-top">Protects against cross-site request forgery on all state-changing requests. Regenerated on login and logout.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">Remember me token</td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">Up to 1 year</td>
-                      <td className="py-3 text-ink-2 align-top">Set only if you check "Remember me" at login. Allows you to stay signed in across browser sessions without re-authenticating.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Preference */}
-            <div className="mb-8">
-              <h4 className="text-base font-semibold text-ink mb-1">Preference Cookies</h4>
-              <p className="text-sm text-ink-3 mb-4">
-                These cookies remember your interface settings and are exempt from encryption so they
-                can be read before the page fully loads (e.g. to avoid a theme flash).
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="border-b border-line">
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/3">Cookie Name</th>
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/4">Duration</th>
-                      <th className="text-left py-2 text-ink-3 font-medium">Purpose</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    <tr>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">appearance</td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">365 days</td>
-                      <td className="py-3 text-ink-2 align-top">Stores your selected theme (light, dark, or system). Also mirrored in localStorage.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">sidebar_state</td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">7 days</td>
-                      <td className="py-3 text-ink-2 align-top">Remembers whether the navigation sidebar is expanded or collapsed.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Analytics */}
-            <div>
-              <h4 className="text-base font-semibold text-ink mb-1">Analytics Cookies</h4>
-              <p className="text-sm text-ink-3 mb-4">
-                These cookies are only set after you accept our cookie banner. If you decline, no
-                analytics cookies are placed.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="border-b border-line">
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium">Service</th>
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium">Cookie(s)</th>
-                      <th className="text-left py-2 pr-4 text-ink-3 font-medium">Duration</th>
-                      <th className="text-left py-2 text-ink-3 font-medium">Purpose</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    <tr>
-                      <td className="py-3 pr-4 text-ink-2 align-top">Google Analytics 4 (via Google Tag Manager)</td>
-                      <td className="py-3 pr-4 text-ink font-mono text-xs align-top">_ga, _ga_*, and related GA4 cookies</td>
-                      <td className="py-3 pr-4 text-ink-2 align-top">2 years / 1 minute</td>
-                      <td className="py-3 text-ink-2 align-top">Measures aggregate usage: page views, session counts, navigation paths, and general traffic trends. No advertising or remarketing use.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-ink-3 mt-4">
-                Factory Flow does not currently use any advertising, affiliate, or marketing tracking cookies.
-              </p>
-            </div>
-          </div>
-
-          {/* Local Storage & Session Storage */}
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Local Storage &amp; Session Storage</h3>
-            <p className="mb-4">
-              In addition to cookies, Factory Flow stores some data directly in your browser's local
-              or session storage. This data never leaves your device and is not transmitted to our
-              servers.
-            </p>
+            <h3 className="text-xl font-semibold text-ink mb-3">Cookies We Use</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-line">
-                    <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/3">Key</th>
-                    <th className="text-left py-2 pr-4 text-ink-3 font-medium w-1/5">Storage Type</th>
-                    <th className="text-left py-2 text-ink-3 font-medium">Purpose</th>
+                    <th className="text-left py-2 pr-4 text-ink-3 font-medium">Category</th>
+                    <th className="text-left py-2 pr-4 text-ink-3 font-medium">What it's used for</th>
+                    <th className="text-left py-2 pr-4 text-ink-3 font-medium">Duration</th>
+                    <th className="text-left py-2 text-ink-3 font-medium">Consent</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">factory-flow-cookie-consent</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Records whether you accepted or declined analytics cookies.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">appearance</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Synced copy of your theme preference (alongside the appearance cookie).</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">analytics:compactView</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Whether you prefer the compact view on the Analytics page.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">analytics:windowSelection</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage / sessionStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Your selected time window on the Analytics page.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink font-mono text-xs align-top">viewSettings:*</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Saved column and view layout preferences on data pages.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink-2 align-top">Beta / update banner dismissal keys</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">localStorage</td>
-                    <td className="py-3 text-ink-2 align-top">Tracks which informational banners you have dismissed.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3 pr-4 text-ink-2 align-top">Licence expiry warning</td>
-                    <td className="py-3 pr-4 text-ink-2 align-top">sessionStorage</td>
-                    <td className="py-3 text-ink-2 align-top">One-time dismissal of the licence expiry notice per browser session.</td>
-                  </tr>
+                  {CATEGORIES.map((category) => (
+                    <tr key={category.name}>
+                      <td className="py-3 pr-4 text-ink font-medium align-top">{category.name}</td>
+                      <td className="py-3 pr-4 text-ink-2 align-top">{category.examples}</td>
+                      <td className="py-3 pr-4 text-ink-2 align-top">{category.duration}</td>
+                      <td className="py-3 text-ink-2 align-top">{category.consent}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-          </div>
-
-          {/* Third-Party Services */}
-          <div>
-            <h3 className="text-xl font-semibold text-ink mb-4">Third-Party Services</h3>
-
-            <div className="mb-6">
-              <h4 className="text-base font-semibold text-ink mb-2">Google Analytics 4</h4>
-              <p>
-                We use Google Analytics to understand how the platform is used in aggregate. It is
-                loaded via Google Tag Manager only after you consent. Google may process this data
-                in accordance with{' '}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent hover:text-accent-hover"
-                >
-                  Google's Privacy Policy
-                </a>
-                . Page view tracking is configured to
-                fire on Inertia navigation events rather than on page load. We do not use Google
-                Analytics for advertising or cross-site tracking purposes.
-              </p>
-            </div>
-
-            <p className="mb-6">
-              We do not currently integrate with any other third-party analytics, customer support,
-              error monitoring, or marketing platforms.
+            <p className="mt-4">
+              We also use your browser's local and session storage to remember your cookie choice, interface
+              preferences, and which notices you have dismissed. This information stays on your device.
             </p>
-
-            <div>
-              <h4 className="text-base font-semibold text-ink mb-2">Authentication via OAuth</h4>
-              <p>
-                If you sign in using Google, Microsoft (Azure), or GitHub, those providers set
-                their own cookies during the OAuth flow. Factory Flow does not control those
-                cookies. Please refer to each provider's privacy policy for details.
-              </p>
-            </div>
+            <p className="mt-3">
+              We do not use advertising or cross-site tracking cookies, and analytics data is not used for advertising.
+            </p>
           </div>
 
-          {/* Managing Cookies */}
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Managing Cookies</h3>
-            <ul className="space-y-3 list-none pl-0">
+            <h3 className="text-xl font-semibold text-ink mb-3">Third-Party Cookies</h3>
+            <p className="mb-3">
+              Google Analytics is provided by Google, which processes this data in accordance with{' '}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:text-accent-hover"
+              >
+                Google's Privacy Policy
+              </a>
+              .
+            </p>
+            <p>
+              If you sign in with Google, Microsoft, or GitHub, or when bot protection runs on our sign-in forms,
+              those providers may set their own cookies, which are governed by their own policies.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold text-ink mb-3">Managing Your Choices</h3>
+            <ul className="list-disc list-inside space-y-2 pl-2">
               <li>
-                <span className="text-ink font-medium">Browser settings</span> — Most browsers
-                allow you to block or delete cookies via their privacy or security settings. Note
-                that disabling essential cookies will prevent you from signing in.
+                <span className="text-ink font-medium">Cookie settings</span> — You can accept or decline
+                analytics cookies when you first visit, and change your choice at any time using{' '}
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="text-accent hover:text-accent-hover cursor-pointer"
+                >
+                  Cookie settings
+                </button>{' '}
+                (also linked in our website footer and in the platform's sidebar).
               </li>
               <li>
-                <span className="text-ink font-medium">Cookie banner</span> — On your first
-                visit you will see a cookie consent banner. Declining it prevents Google Analytics
-                from loading. You can revisit this choice by clearing your browser's site data for
-                factoryflow.io, which will reset the{' '}
-                <span className="text-ink font-mono text-xs">factory-flow-cookie-consent</span>{' '}
-                localStorage key.
-              </li>
-              <li>
-                <span className="text-ink font-medium">Opt-out of Google Analytics</span> — You
-                can also install the Google Analytics Opt-out Browser Add-on to block GA4 tracking
-                across all sites.
+                <span className="text-ink font-medium">Browser settings</span> — Most browsers let you block
+                or delete cookies. Blocking essential cookies will prevent you from signing in.
               </li>
             </ul>
           </div>
 
-          {/* Updates */}
           <div>
-            <h3 className="text-xl font-semibold text-ink mb-3">Updates to This Policy</h3>
+            <h3 className="text-xl font-semibold text-ink mb-3">Changes to This Policy</h3>
             <p>
-              We may update this policy when we add or remove services that use cookies. The "Last
-              updated" date at the top of this page reflects the most recent revision.
+              We may update this policy when the cookies we use change. The date at the top of this page shows
+              when it was last revised.
             </p>
           </div>
 
-          {/* Contact */}
           <div>
             <h3 className="text-xl font-semibold text-ink mb-3">Contact</h3>
             <p>
@@ -274,13 +142,10 @@ export default function CookiesPage() {
               <a href="mailto:support@factoryflow.io" className="text-accent hover:text-accent-hover">
                 support@factoryflow.io
               </a>
-              .
+              . See also our <Link to="/privacy" className="text-accent hover:text-accent-hover">Privacy Policy</Link>.
             </p>
           </div>
-        </div>
 
-        <div className="mt-16 pt-8 border-t border-line text-sm text-ink-3">
-          Last updated May 13, 2026.
         </div>
       </main>
       <Footer />

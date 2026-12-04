@@ -83,13 +83,13 @@ export default function Pricing() {
 
   const usageTable = [
     { label: 'Facilities',           basic: '1',          pro: '2',          enterprise: '5',        selfHosted: 'Unlimited*' },
-    { label: 'Machines',             basic: '5',          pro: '25',         enterprise: '200',      selfHosted: 'Unlimited*' },
+    { label: 'Machines',             basic: '5',          pro: '25',         enterprise: '100',      selfHosted: 'Unlimited*' },
     { label: 'Production lines',     basic: '1',          pro: '3',          enterprise: '15',       selfHosted: 'Unlimited*' },
     { label: 'Shifts',               basic: '3',          pro: '5',          enterprise: '10',       selfHosted: 'Unlimited*' },
     { label: 'Team members',         basic: '1',          pro: '5',          enterprise: '20',       selfHosted: 'Unlimited*' },
-    { label: 'Connected machines',   basic: '5',          pro: '25',         enterprise: '200',      selfHosted: 'Unlimited*' },
+    { label: 'Connected machines',   basic: '5',          pro: '25',         enterprise: '100',      selfHosted: 'Unlimited*' },
     { label: 'Layouts',              basic: '—',          pro: '2',          enterprise: '5',        selfHosted: 'Unlimited*' },
-    { label: 'Gateway licenses',     basic: '—',          pro: '3',          enterprise: '5',        selfHosted: 'Custom' },
+    { label: 'Gateway licenses',     basic: '—',          pro: '1',          enterprise: '3',        selfHosted: 'Custom' },
     { label: 'Alert rules',          basic: '—',          pro: '10',         enterprise: '50',       selfHosted: 'Unlimited*' },
     { label: 'Alert groups',         basic: '—',          pro: '3',          enterprise: '10',       selfHosted: 'Unlimited*' },
     { label: 'Alert group members',  basic: '—',          pro: '5',          enterprise: '20',       selfHosted: 'Unlimited*' },
@@ -200,7 +200,7 @@ export default function Pricing() {
           <table className="w-full text-sm border-separate border-spacing-0">
             <thead>
               <tr>
-                <th className="text-left px-6 py-4 text-xs font-semibold uppercase tracking-wider text-ink-3 w-1/3 bg-surface border-b border-line rounded-tl-2xl">
+                <th className="sticky left-0 z-10 text-left px-4 sm:px-6 py-4 text-xs font-semibold uppercase tracking-wider text-ink-3 w-1/3 bg-surface border-b border-line rounded-tl-2xl">
                   Feature
                 </th>
                 {[
@@ -240,7 +240,7 @@ export default function Pricing() {
                 const cell = `px-6 py-3.5 transition-colors group-hover:bg-surface/60 ${divider}`;
                 return (
                   <tr key={row.label} className="group">
-                    <td className={`${cell} text-ink-2 ${last ? 'rounded-bl-2xl' : ''}`}>{row.label}</td>
+                    <td className={`px-4 sm:px-6 py-3.5 sticky left-0 z-10 bg-canvas group-hover:bg-surface transition-colors ${divider} text-ink-2 ${last ? 'rounded-bl-2xl' : ''}`}>{row.label}</td>
                     <td className={`${cell} text-center tabular-nums text-ink`}>{row.basic}</td>
                     <td
                       className={`px-6 py-3.5 text-center tabular-nums text-ink font-medium bg-accent-soft/40 border-x-2 border-x-accent ${divider} ${

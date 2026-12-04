@@ -1,9 +1,12 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { MockupShell, PanelHeader, StatTile, Segmented, RingGauge, ChartTooltip } from './shared';
 
 /*
  * Marketing mockup of the Cycle Time panel (replaces /panel-cycle-time.png).
  * Coded so it stays crisp at any size and its numbers tell one consistent story:
- * a CNC with a 42 s target that drifts slow mid-shift, then recovers.
+ * a CNC with a 42 s expected cycle that drifts slow mid-shift, then recovers.
+ * Trend / Distribution toggle: the distribution view folds in the Cycle Time
+ * Distribution card (histogram by running / minor stop / major stop).
  */
 
 const TARGET = 42; // s
@@ -61,51 +64,98 @@ function timeAt(i: number) {
   return `${h12}:${String(m % 60).padStart(2, '0')} ${h24 < 12 ? 'AM' : 'PM'}`;
 }
 
-function Ring({ value, caption }: { value: number; caption: string }) {
-  const r = 52;
-  const c = 2 * Math.PI * r;
-  const frac = Math.min(value / SCALE_MAX, 1);
-  const color = value > WARN ? ORANGE : GREEN;
-  const targetAngle = (TARGET / SCALE_MAX) * 360 - 90;
-  const tx = 64 + r * Math.cos((targetAngle * Math.PI) / 180);
-  const ty = 64 + r * Math.sin((targetAngle * Math.PI) / 180);
+const pctOver = Math.round(((avg - TARGET) / TARGET) * 100);
+
+/* ---- Distribution ------------------------------------------------------ */
+
+type Zone = 'run' | 'minor' | 'major';
+const zones: Record<Zone, { label: string; bg: string; bar: string; text: string }> = {
+  run: { label: 'Running', bg: 'bg-run/[0.06]', bar: 'bg-run', text: 'text-run' },
+  minor: { label: 'Minor stop', bg: 'bg-idle/[0.07]', bar: 'bg-idle', text: 'text-idle' },
+  major: { label: 'Major stop', bg: 'bg-fault/[0.07]', bar: 'bg-fault', text: 'text-fault' },
+};
+
+// Every cycle this shift, bucketed. Cycles that include a stop land in the stop zones.
+const bins: { label: string; n: number; zone: Zone }[] = [
+  { label: '36–40s', n: 18, zone: 'run' },
+  { label: '40–44s', n: 142, zone: 'run' },
+  { label: '44–48s', n: 96, zone: 'run' },
+  { label: '48–52s', n: 38, zone: 'run' },
+  { label: '52–56s', n: 17, zone: 'run' },
+  { label: '56–60s', n: 9, zone: 'run' },
+  { label: '1–2m', n: 5, zone: 'minor' },
+  { label: '2–3m', n: 2, zone: 'minor' },
+  { label: '3m+', n: 2, zone: 'major' },
+];
+const binMax = Math.max(...bins.map((b) => b.n));
+const cycles = bins.reduce((s, b) => s + b.n, 0);
+
+function Distribution() {
+  const [hover, setHover] = useState<number | null>(null);
+  const zoneSpans = (Object.keys(zones) as Zone[])
+    .map((z) => ({ z, first: bins.findIndex((b) => b.zone === z), count: bins.filter((b) => b.zone === z).length }))
+    .filter((s) => s.count > 0);
+
   return (
-    <div className="relative hidden sm:block w-28 h-28 md:w-32 md:h-32 flex-shrink-0">
-      <svg viewBox="0 0 128 128" className="w-full h-full">
-        <circle cx="64" cy="64" r={r} fill="none" stroke="var(--color-line)" strokeWidth="9" />
-        <circle
-          cx="64"
-          cy="64"
-          r={r}
-          fill="none"
-          stroke={color}
-          strokeWidth="9"
-          strokeLinecap="round"
-          strokeDasharray={`${c * frac} ${c}`}
-          transform="rotate(-90 64 64)"
-          className="transition-[stroke-dasharray] duration-200"
-        />
-        {/* Target tick */}
-        <circle cx={tx} cy={ty} r="4.5" fill="var(--color-canvas)" stroke="var(--color-ink)" strokeWidth="2" />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`text-2xl md:text-3xl font-semibold tabular-nums ${value > WARN ? 'text-idle' : 'text-run'}`}>{value}s</span>
-        <span className="text-[11px] text-ink-3">{caption}</span>
+    <>
+      <div className="relative flex-1 min-h-0 flex flex-col" onPointerLeave={() => setHover(null)}>
+        {/* Zone bands */}
+        <div className="absolute inset-x-0 top-0 bottom-5 flex pointer-events-none">
+          {zoneSpans.map(({ z, count }) => (
+            <div key={z} className={`${zones[z].bg} border-l border-canvas first:border-l-0`} style={{ width: `${(count / bins.length) * 100}%` }}>
+              <span className={`block px-1.5 pt-1 text-[11px] font-medium ${zones[z].text}`}>{zones[z].label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative h-36 sm:h-auto sm:flex-1 min-h-0 flex items-end gap-1 sm:gap-1.5 px-1 pt-6">
+          {bins.map((b, i) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-label={`${b.label}: ${b.n} cycles`}
+              onPointerEnter={() => setHover(i)}
+              onFocus={() => setHover(i)}
+              onBlur={() => setHover(null)}
+              className="relative flex-1 h-full flex items-end cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded-t-sm"
+            >
+              <span
+                className={`w-full rounded-t-sm transition-opacity ${zones[b.zone].bar} ${hover !== null && hover !== i ? 'opacity-35' : 'opacity-85'}`}
+                style={{ height: `max(3px, ${(b.n / binMax) * 100}%)` }}
+              />
+            </button>
+          ))}
+          {hover !== null && (
+            <ChartTooltip leftPct={((hover + 0.5) / bins.length) * 100} top={`${(1 - bins[hover].n / binMax) * 100}%`}>
+              <p className="text-[11px] text-ink-3">{bins[hover].label}</p>
+              <p className="text-sm font-semibold text-ink tabular-nums">
+                {bins[hover].n} cycles <span className="text-xs font-normal text-ink-3">· {Math.round((bins[hover].n / cycles) * 100)}%</span>
+              </p>
+            </ChartTooltip>
+          )}
+        </div>
+        <div className="flex gap-1 sm:gap-1.5 px-1 mt-1.5 h-3.5">
+          {bins.map((b) => (
+            <span key={b.label} className="flex-1 text-center text-[10px] sm:text-[11px] text-ink-3 tabular-nums whitespace-nowrap">
+              {b.label}
+            </span>
+          ))}
+        </div>
       </div>
-    </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <StatTile label="Median" value="44s" sub="+5% vs expected" />
+        <StatTile label="Best 10%" value="40s" />
+        <StatTile label="Slowest 10%" value="52s" className="hidden sm:block" />
+        <StatTile label="Consistency" value="Steady" tone="text-run" sub="±9%" className="hidden sm:block" />
+      </div>
+    </>
   );
 }
 
-function Stat({ label, value, tone = 'text-ink' }: { label: string; value: string; tone?: string }) {
-  return (
-    <div>
-      <p className="text-[11px] uppercase tracking-wider text-ink-3">{label}</p>
-      <p className={`mt-0.5 text-base sm:text-lg md:text-xl font-semibold tabular-nums ${tone}`}>{value}</p>
-    </div>
-  );
-}
+/* ---- Trend ------------------------------------------------------------- */
 
-export default function CycleTimeMockup() {
+function Trend() {
   const ticks = ['6 AM', '8 AM', '10 AM', '12 PM', '2 PM'];
   const svgRef = useRef<SVGSVGElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -158,27 +208,17 @@ export default function CycleTimeMockup() {
   const tipAlign = !tip ? '' : tip.left < 80 ? 'translate-x-0' : tip.left > tip.width - 80 ? '-translate-x-full' : '-translate-x-1/2';
 
   return (
-    <div className="w-full h-full p-4 sm:p-5 md:p-7 flex flex-col gap-3 sm:gap-4 md:gap-5 overflow-hidden select-none bg-canvas">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-ink-2">Cycle time</span>
-          <span className="text-xs text-ink-3">· CNC-01</span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-run/10 px-2 py-0.5 text-[11px] font-medium text-run">
-          <span className="w-1.5 h-1.5 rounded-full bg-run animate-pulse motion-reduce:animate-none" />
-          Live
-        </span>
-      </div>
-
-      {/* Gauge + stats */}
-      <div className="flex items-center gap-6 md:gap-8">
-        <Ring value={value} caption={hover === null ? 'current' : `at ${timeAt(hover)}`} />
-        <div className="grid grid-cols-4 sm:grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-3 md:gap-x-10">
-          <Stat label="Average" value={`${avg}s`} tone="text-run" />
-          <Stat label="Target" value={`${TARGET}s`} />
-          <Stat label="Min" value={`${min}s`} tone="text-run" />
-          <Stat label="Max" value={`${max}s`} tone="text-idle" />
+    <>
+      {/* Ring + tiles */}
+      <div className="flex items-center gap-3 md:gap-4">
+        <RingGauge frac={value / SCALE_MAX} color={hot ? ORANGE : GREEN} className="hidden sm:block w-[72px] h-[72px] md:w-20 md:h-20">
+          <span className={`text-lg md:text-xl font-semibold tabular-nums ${hot ? 'text-idle' : 'text-run'}`}>{value}s</span>
+          <span className="mt-0.5 text-[10px] text-ink-3">{hover === null ? 'now' : timeAt(hover)}</span>
+        </RingGauge>
+        <div className="flex-1 grid grid-cols-3 gap-2">
+          <StatTile label="Average" value={`${avg}s`} tone={avg > WARN ? 'text-idle' : 'text-run'} sub="this shift" />
+          <StatTile label="Expected" value={`${TARGET}s`} sub={`avg +${pctOver}%`} />
+          <StatTile label="Range" value={`${min}–${max}s`} tone="text-idle" sub="fastest–slowest" />
         </div>
       </div>
 
@@ -228,7 +268,7 @@ export default function CycleTimeMockup() {
           {/* Target */}
           <line x1="0" x2={W} y1={y(TARGET)} y2={y(TARGET)} stroke="var(--color-ink-3)" strokeWidth="1.5" strokeDasharray="5 5" />
           <text x={W} y={y(TARGET) + 14} textAnchor="end" fontSize="11" fill="var(--color-ink-3)">
-            Target {TARGET}s
+            Expected {TARGET}s
           </text>
 
           {hover === null ? (
@@ -272,12 +312,36 @@ export default function CycleTimeMockup() {
             <p className="text-sm font-semibold text-ink tabular-nums">
               {value}s{' '}
               <span className={`text-xs font-medium ${delta > 0 ? (hot ? 'text-idle' : 'text-ink-3') : 'text-run'}`}>
-                {delta === 0 ? 'on target' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}s vs target`}
+                {delta === 0 ? 'as expected' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}s vs expected`}
               </span>
             </p>
           </div>
         )}
       </div>
-    </div>
+    </>
+  );
+}
+
+export default function CycleTimeMockup() {
+  const [view, setView] = useState<'trend' | 'dist'>('trend');
+  return (
+    <MockupShell>
+      <PanelHeader
+        title="Cycle Time"
+        subtitle="CNC-01"
+        right={
+          <Segmented
+            label="Cycle time view"
+            value={view}
+            onChange={setView}
+            options={[
+              { id: 'trend', label: 'Trend' },
+              { id: 'dist', label: 'Distribution' },
+            ]}
+          />
+        }
+      />
+      {view === 'trend' ? <Trend /> : <Distribution />}
+    </MockupShell>
   );
 }

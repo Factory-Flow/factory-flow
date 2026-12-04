@@ -1,10 +1,10 @@
-import { useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { MockupShell, PanelHeader, MiniLabel, clock, smoothPath, toneFor, toneText, toneVar, SHIFT_START } from './shared';
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { MockupShell, PanelHeader, StatTile, RingGauge, ShiftAxis, clock, smoothPath, toneFor, toneText, toneVar, SHIFT_START } from './shared';
 
 /*
  * Marketing mockup of the OEE panel (replaces /panel-oee.png).
- * Availability × Performance × Quality = Overall, computed per reading.
- * Hover (or arrow keys) on any trend shows that moment across all four rows.
+ * Availability × Performance × Quality = OEE, computed per reading.
+ * Hover (or arrow keys) on the chart shows that moment in the ring and tiles.
  */
 
 const STEP = 20; // minutes between readings
@@ -17,87 +17,50 @@ const overall = availability.map((a, i) => Math.round((a * performance[i] * qual
 const N = overall.length;
 const avg = (xs: number[]) => Math.round(xs.reduce((s, v) => s + v, 0) / xs.length);
 
-const rows = [
-  { name: 'Overall', data: overall, main: true },
-  { name: 'Availability', data: availability },
-  { name: 'Performance', data: performance },
-  { name: 'Quality', data: quality },
+// OEE colour bands: world-class ≥ 85 %, acceptable ≥ 60 %.
+const WORLD_CLASS = 85;
+const MINIMUM = 60;
+const tone = (v: number) => toneFor(v, WORLD_CLASS, MINIMUM);
+
+const parts = [
+  { name: 'Availability', data: availability, dash: '' },
+  { name: 'Performance', data: performance, dash: '4 3' },
+  { name: 'Quality', data: quality, dash: '1.5 2.5' },
 ];
 
-// OEE colour bands: world-class ≥ 85 %, acceptable ≥ 60 %.
-const tone = (v: number) => toneFor(v, 85, 60);
+// Chart geometry — the SVG scales uniformly.
+const W = 600;
+const H = 150;
+const PAD = 6;
+const px = (i: number) => (i / (N - 1)) * W;
+const py = (v: number) => PAD + (1 - v / 100) * (H - PAD * 2);
+const overallPath = smoothPath(overall.map((v, i) => [px(i), py(v)]));
 
-function MiniRing({ value }: { value: number }) {
-  const r = 14;
-  const c = 2 * Math.PI * r;
+function LegendLine({ dash }: { dash: string }) {
   return (
-    <svg viewBox="0 0 36 36" className="w-8 h-8 md:w-9 md:h-9 flex-shrink-0 -rotate-90" aria-hidden>
-      <circle cx="18" cy="18" r={r} fill="none" stroke="var(--color-line)" strokeWidth="4" />
-      <circle
-        cx="18"
-        cy="18"
-        r={r}
-        fill="none"
-        stroke={toneVar[tone(value)]}
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeDasharray={`${(c * value) / 100} ${c}`}
-        className="transition-[stroke-dasharray] duration-200"
-      />
+    <svg width="14" height="4" aria-hidden className="flex-shrink-0">
+      <line x1="0" x2="14" y1="2" y2="2" stroke="var(--color-ink-3)" strokeWidth="2" strokeDasharray={dash || undefined} />
     </svg>
-  );
-}
-
-const SW = 200;
-const SH = 40;
-
-function Sparkline({
-  data,
-  hover,
-  onHover,
-}: {
-  data: number[];
-  hover: number | null;
-  onHover: (i: number | null) => void;
-}) {
-  const lo = Math.min(...data) - 4;
-  const hi = 100;
-  const px = (i: number) => (i / (N - 1)) * SW;
-  const py = (v: number) => 4 + (1 - (v - lo) / (hi - lo)) * (SH - 8);
-  const d = smoothPath(data.map((v, i) => [px(i), py(v)]));
-  const shown = hover ?? N - 1;
-
-  const pick = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const i = Math.round(((e.clientX - r.left) / r.width) * (N - 1));
-    onHover(Math.max(0, Math.min(N - 1, i)));
-  };
-
-  return (
-    <div
-      className="relative flex-1 min-w-0 h-9 cursor-crosshair touch-pan-y"
-      onPointerMove={pick}
-      onPointerDown={pick}
-      onPointerLeave={() => onHover(null)}
-    >
-      <svg viewBox={`0 0 ${SW} ${SH}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden>
-        <path d={d} fill="none" stroke={toneVar[tone(data[N - 1])]} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
-        {hover !== null && (
-          <line x1={px(hover)} x2={px(hover)} y1="-6" y2={SH + 6} stroke="var(--color-ink-3)" strokeOpacity="0.5" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-        )}
-      </svg>
-      {/* Point drawn in HTML so it stays round despite the stretched SVG */}
-      <span
-        className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-canvas border-2 pointer-events-none"
-        style={{ left: `${(shown / (N - 1)) * 100}%`, top: `${(py(data[shown]) / SH) * 100}%`, borderColor: toneVar[tone(data[shown])] }}
-      />
-    </div>
   );
 }
 
 export default function OeeMockup() {
   const [hover, setHover] = useState<number | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const shown = hover ?? N - 1;
+  const v = overall[shown];
+
+  function pick(e: PointerEvent<SVGSVGElement>) {
+    // Use the CTM: the SVG may be letterboxed when the panel is short.
+    const svg = svgRef.current;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const i = Math.round((pt.matrixTransform(ctm.inverse()).x / W) * (N - 1));
+    setHover(Math.max(0, Math.min(N - 1, i)));
+  }
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -108,45 +71,76 @@ export default function OeeMockup() {
 
   return (
     <MockupShell>
-      <PanelHeader title="OEE" subtitle="Press line" />
+      <PanelHeader title="OEE" subtitle={hover === null ? 'Press line' : `Press line · ${clock(SHIFT_START + hover * STEP)}`} />
 
+      {/* Ring + A / P / Q tiles */}
+      <div className="flex items-center gap-3 md:gap-4">
+        <RingGauge frac={v / 100} color={toneVar[tone(v)]} className="hidden sm:block w-[72px] h-[72px] md:w-20 md:h-20">
+          <span className={`text-lg md:text-xl font-semibold tabular-nums ${toneText[tone(v)]}`}>{v}%</span>
+          <span className="mt-0.5 text-[10px] text-ink-3 tabular-nums">avg {avg(overall)}%</span>
+        </RingGauge>
+        <div className="flex-1 grid grid-cols-3 gap-2">
+          {parts.map((p) => {
+            const pv = p.data[shown];
+            return (
+              <StatTile
+                key={p.name}
+                label={p.name}
+                marker={<LegendLine dash={p.dash} />}
+                value={`${pv}%`}
+                tone={toneText[tone(pv)]}
+                sub={`avg ${avg(p.data)}%`}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Trend */}
       <div
         tabIndex={0}
         role="group"
         aria-label="OEE over the shift. Use the left and right arrow keys to inspect readings."
         onKeyDown={onKeyDown}
         onBlur={() => setHover(null)}
-        className="flex-1 min-h-0 flex flex-col justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+        className="relative flex-1 min-h-0 flex flex-col justify-end rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
       >
-        {/* Column headings */}
-        <div className="flex items-center gap-3 md:gap-4 pb-2">
-          <span className="hidden sm:block w-9 flex-shrink-0" />
-          <span className="w-24 md:w-28 flex-shrink-0" />
-          <MiniLabel className="w-16 flex-shrink-0">{hover === null ? 'Current' : clock(SHIFT_START + hover * STEP)}</MiniLabel>
-          <MiniLabel className="hidden sm:block w-16 flex-shrink-0">Average</MiniLabel>
-          <MiniLabel className="flex-1 min-w-0 text-right">6 AM – 2 PM</MiniLabel>
-        </div>
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full h-auto max-h-full overflow-visible cursor-crosshair touch-pan-y"
+          aria-hidden
+          onPointerMove={pick}
+          onPointerDown={pick}
+          onPointerLeave={() => setHover(null)}
+        >
+          <rect x="0" y="0" width={W} height={H} fill="transparent" />
+          <line x1="0" x2={W} y1={py(0)} y2={py(0)} stroke="var(--color-line)" />
 
-        {rows.map((row) => {
-          const v = row.data[shown];
-          const a = avg(row.data);
-          return (
-            <div
-              key={row.name}
-              className={`flex items-center gap-3 md:gap-4 py-2 ${row.main ? 'border-b border-line pb-3 mb-1' : ''}`}
-            >
-              <span className="hidden sm:block">
-                <MiniRing value={v} />
-              </span>
-              <span className={`w-24 md:w-28 flex-shrink-0 text-sm ${row.main ? 'font-semibold text-ink' : 'text-ink-2'}`}>{row.name}</span>
-              <span className={`w-16 flex-shrink-0 tabular-nums font-semibold ${row.main ? 'text-lg md:text-xl' : 'text-base'} ${toneText[tone(v)]}`}>
-                {v}%
-              </span>
-              <span className={`hidden sm:block w-16 flex-shrink-0 tabular-nums font-semibold text-base ${toneText[tone(a)]}`}>{a}%</span>
-              <Sparkline data={row.data} hover={hover} onHover={setHover} />
-            </div>
-          );
-        })}
+          {/* Thresholds */}
+          <line x1="0" x2={W} y1={py(WORLD_CLASS)} y2={py(WORLD_CLASS)} stroke="var(--color-run)" strokeOpacity="0.6" strokeDasharray="5 5" />
+          <line x1="0" x2={W} y1={py(MINIMUM)} y2={py(MINIMUM)} stroke="var(--color-fault)" strokeOpacity="0.5" strokeDasharray="5 5" />
+
+          {/* Components (quiet) + OEE */}
+          {parts.map((p) => (
+            <path
+              key={p.name}
+              d={smoothPath(p.data.map((d, i) => [px(i), py(d)]))}
+              fill="none"
+              stroke="var(--color-ink-3)"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+              strokeDasharray={p.dash || undefined}
+            />
+          ))}
+          <path d={overallPath} fill="none" stroke={toneVar[tone(avg(overall))]} strokeWidth="2.5" strokeLinecap="round" />
+
+          {hover !== null && (
+            <line x1={px(hover)} x2={px(hover)} y1={0} y2={py(0)} stroke="var(--color-ink-3)" strokeOpacity="0.5" strokeDasharray="3 3" />
+          )}
+          <circle cx={px(shown)} cy={py(v)} r="4.5" fill="var(--color-canvas)" stroke={toneVar[tone(v)]} strokeWidth="2.5" />
+        </svg>
+        <ShiftAxis className="mt-1.5" />
       </div>
     </MockupShell>
   );

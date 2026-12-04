@@ -32,6 +32,29 @@ export default function AppAppBar() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, [supportDropdownPinned]);
 
+  // Mobile menu: close on Escape, and stop the page scrolling behind it while open.
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [mobileMenuOpen]);
+
+  // Close the mobile menu if the window grows to the desktop layout.
+  React.useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => mq.matches && setMobileMenuOpen(false);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const targetHash = `#${id}`;
     setMobileMenuOpen(false);
@@ -66,12 +89,14 @@ export default function AppAppBar() {
         }`}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <div
+        <button
+          type="button"
           onClick={() => scrollToSection("hero")}
-          className="cursor-pointer flex items-center gap-2 hover:opacity-80 transition-opacity"
+          aria-label="Factory Flow, back to top"
+          className="cursor-pointer flex items-center gap-2 hover:opacity-80 transition-opacity rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2"
         >
           <Sitemark />
-        </div>
+        </button>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-1">
@@ -143,7 +168,7 @@ export default function AppAppBar() {
           </div>
           <div className="w-px h-4 bg-line mx-2" />
           <a
-            href="https://demo.factoryflow.io"
+            href="https://demo.factoryflow.io/login?demo=1"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-ink border border-line-strong px-3.5 py-1.5 rounded-lg font-medium hover:bg-surface transition-colors ml-1"
@@ -165,7 +190,9 @@ export default function AppAppBar() {
         <button
           className="md:hidden text-ink p-2 hover:bg-surface rounded-md transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-controls="mobile-menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? (
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -177,7 +204,7 @@ export default function AppAppBar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-canvas border-b border-line shadow-lg p-5 md:hidden flex flex-col gap-1">
+        <div id="mobile-menu" className="absolute top-full left-0 right-0 bg-canvas border-b border-line shadow-lg p-5 md:hidden flex flex-col gap-1 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain">
           <button
             onClick={() => scrollToSection("features")}
             className="text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer"
@@ -233,7 +260,7 @@ export default function AppAppBar() {
           </div>
           <div className="h-px bg-line my-2" />
           <a
-            href="https://demo.factoryflow.io"
+            href="https://demo.factoryflow.io/login?demo=1"
             target="_blank"
             rel="noopener noreferrer"
             className="text-ink border border-line-strong px-4 py-2 rounded-lg font-medium text-center hover:bg-surface transition-colors"

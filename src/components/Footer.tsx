@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { openCookieSettings } from '../analytics';
+import CookieConsentToast from './CookieConsentToast';
 import SitemarkIcon from './Logo';
 import { Container } from './ui';
 
@@ -34,17 +36,22 @@ export default function Footer() {
   return (
     <footer className="bg-surface border-t border-line py-16">
       <Container>
-        <div className="flex flex-col md:flex-row justify-between gap-16 mb-12">
+        <div className="flex flex-col md:flex-row justify-between gap-12 md:gap-16 mb-12">
           <div className="max-w-xs">
-            <div onClick={() => scrollToSection("hero")} className="cursor-pointer flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity">
+            <button
+              type="button"
+              onClick={() => scrollToSection("hero")}
+              aria-label="Factory Flow, back to top"
+              className="cursor-pointer flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2"
+            >
               <SitemarkIcon />
-            </div>
+            </button>
             <p className="text-ink-2 text-sm leading-relaxed">
               Real-time production monitoring for any machine.
             </p>
           </div>
 
-          <div className="flex gap-16 md:gap-24 flex-wrap">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:flex sm:flex-wrap sm:gap-16 md:gap-24">
             <div>
               <h4 className="font-semibold text-ink text-sm mb-4">Product</h4>
               <ul className="space-y-3 text-sm">
@@ -61,7 +68,7 @@ export default function Footer() {
                   <a href="https://app.factoryflow.io" target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink transition-colors">Application</a>
                 </li>
                 <li>
-                  <a href="https://demo.factoryflow.io" target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink transition-colors">Demo</a>
+                  <a href="https://demo.factoryflow.io/login?demo=1" target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-ink transition-colors">Demo</a>
                 </li>
               </ul>
             </div>
@@ -82,6 +89,7 @@ export default function Footer() {
                 <li><a href="/terms" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Terms</a></li>
                 <li><a href="/privacy" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Privacy</a></li>
                 <li><a href="/cookies" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Cookies</a></li>
+                <li><button type="button" onClick={openCookieSettings} className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Cookie settings</button></li>
               </ul>
             </div>
           </div>
@@ -93,6 +101,7 @@ export default function Footer() {
           </p>
         </div>
       </Container>
+      <CookieConsentToast />
     </footer>
   );
 }
