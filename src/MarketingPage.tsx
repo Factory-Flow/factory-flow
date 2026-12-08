@@ -3,6 +3,8 @@ import Hero from './components/Hero';
 import Features from './components/Features';
 import GatewaySection from './components/gateway/GatewaySection';
 import Pricing from './components/Pricing';
+import CompareTeaser from './components/CompareTeaser';
+import { SHOW_COMPARISONS } from './featureFlags';
 import FAQ from './components/FAQ';
 import FinalCta from './components/FinalCta';
 import Footer from './components/Footer';
@@ -43,8 +45,8 @@ export default function MarketingPage() {
       offers: {
         '@type': 'AggregateOffer',
         priceCurrency: 'CAD',
-        lowPrice: '0',
-        highPrice: '999',
+        lowPrice: '199',
+        highPrice: '1499',
         offerCount: '3',
       },
       featureList: [
@@ -90,6 +92,7 @@ export default function MarketingPage() {
         <Features />
         <GatewaySection />
         <Pricing />
+        {SHOW_COMPARISONS && <CompareTeaser />}
         <FAQ />
         <FinalCta />
       </main>

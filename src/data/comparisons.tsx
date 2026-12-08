@@ -5,6 +5,8 @@ import type { ToolLogo } from '../components/compare/types';
 import NodeRedLogo from '../components/compare/NodeRedLogo';
 import IgnitionLogo from '../components/compare/IgnitionLogo';
 import VorneMark from '../components/compare/VorneMark';
+import type { WalkthroughDefinition } from '../components/compare/walkthrough/Walkthrough';
+import { nodeRedWalkthrough } from './walkthroughs/nodeRed';
 
 export type ComparisonDefinition = {
   /** URL segment — page lives at /compare/{slug} */
@@ -12,10 +14,15 @@ export type ComparisonDefinition = {
   toolName: string;
   logo: ToolLogo;
   title: ReactNode;
+  /** One-line subtitle under the title */
+  lead: string;
+  /** Longer context paragraph shown below the header */
   intro: string;
   rows: ComparisonRow[];
   whenGoodTitle: string;
   whenGoodParagraphs: string[];
+  /** Optional side-by-side build of one real task in both tools */
+  walkthrough?: WalkthroughDefinition;
 };
 
 export const comparisons: ComparisonDefinition[] = [
@@ -29,6 +36,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">Until someone asks for last month's trend.</span>
       </>
     ),
+    lead: "Factory Flow captures every cycle straight from the machine, so nobody has to write it down.",
     intro:
       "Timing cycles with a stopwatch and logging them to a spreadsheet is how a lot of shops get their first read on performance. Factory Flow Gateway automates that collection for any machine with a PLC, OPC UA, MQTT, or Modbus connection — and for the rest, you can log part counts directly through the Factory Flow API instead of a spreadsheet. Either way, it's cheap to start a spreadsheet — but every number in it cost someone time to write down, and every gap is a shift nobody can account for.",
     rows: [
@@ -36,6 +44,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Cycle time collection',
         alternative: { kind: 'no', text: 'An operator times parts with a stopwatch or clock and writes it down' },
         factoryFlow: { kind: 'yes', text: 'Captured automatically from the machine, every cycle' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'partial', text: "Little to no software spend, but paid for in operator and supervisor time spent recording, entering, and crunching numbers" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month. No added labor, the data collects itself." },
       },
       {
         label: 'Accuracy',
@@ -68,11 +81,6 @@ export const comparisons: ComparisonDefinition[] = [
         factoryFlow: { kind: 'partial', text: 'Log counts straight through the Factory Flow API — same system as your automated machines, no spreadsheet' },
       },
       {
-        label: 'Labor cost',
-        alternative: { kind: 'no', text: "Someone's time spent collecting, entering, and crunching numbers" },
-        factoryFlow: { kind: 'yes', text: 'No added labor — the data collects itself' },
-      },
-      {
         label: 'Historical trends',
         alternative: { kind: 'partial', text: 'Scattered across files, versions, and whoever kept them' },
         factoryFlow: { kind: 'yes', text: 'Structured, queryable history with export on demand' },
@@ -94,13 +102,20 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">It wasn't built to be your analytics platform.</span>
       </>
     ),
+    lead: "Factory Flow Gateway does the connection work out of the box. No flows to build or maintain.",
     intro:
       "A lot of shops start production monitoring with a Node-RED flow pulling tags off the PLC into a dashboard. Factory Flow Gateway does that same connection work out of the box — it runs on your machine network, talks OPC UA, MQTT, and Modbus, and forwards the data to Factory Flow, no flow-building required. It's a solid way to prototype — but turning a hand-built flow into something your whole team relies on is a different job.",
+    walkthrough: nodeRedWalkthrough,
     rows: [
       {
         label: 'Setup time',
         alternative: { kind: 'no', text: 'Weeks of building and wiring up flows, nodes, and dashboards' },
         factoryFlow: { kind: 'yes', text: 'Minutes — connect a machine and data starts flowing' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'partial', text: "Free, open-source software, but paid for in engineering time to build and maintain flows, plus the server and database behind them" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month. Direct machine connections with Gateway on Pro ($499 CAD/month)." },
       },
       {
         label: 'Connecting to machines',
@@ -159,6 +174,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">That's also the problem.</span>
       </>
     ),
+    lead: "Ignition is a platform you build on. Factory Flow is a product you can use on day one.",
     intro:
       "Ignition is a genuinely powerful SCADA and MES platform — unlimited tags and clients on a single server license, and no limit to what you can build with it. But it's a platform, not a product: every screen, calculation, and dashboard is something you or an integrator designs from scratch.",
     rows: [
@@ -166,6 +182,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'What you get out of the box',
         alternative: { kind: 'no', text: 'A blank SCADA/MES platform — screens, tags, and logic are yours to design' },
         factoryFlow: { kind: 'yes', text: 'Production dashboards, OEE, and alerts ready on day one' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'partial', text: "Perpetual, per-server license plus paid modules, plus engineering or integrator time to build every screen" },
+        factoryFlow: { kind: 'yes', text: "Monthly subscription from $199 CAD, nothing to license or host. Gateway machine connections on Pro ($499 CAD/month)." },
       },
       {
         label: 'Setup time',
@@ -176,11 +197,6 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Connecting to machines',
         alternative: { kind: 'partial', text: 'You configure OPC UA, MQTT, and other drivers yourself in the gateway' },
         factoryFlow: { kind: 'yes', text: 'Factory Flow Gateway connects to OPC UA, MQTT, and Modbus sources out of the box — or log counts manually through the API' },
-      },
-      {
-        label: 'Licensing model',
-        alternative: { kind: 'partial', text: 'Perpetual, per-server license plus paid modules — unlimited tags and clients on that server' },
-        factoryFlow: { kind: 'yes', text: 'Simple monthly subscription, no server to license or host' },
       },
       {
         label: 'OEE & downtime out of the box',
@@ -224,6 +240,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">We built the one you actually need first.</span>
       </>
     ),
+    lead: "Tulip is an app builder. Factory Flow is a monitoring product with nothing to design first.",
     intro:
       "Tulip is a no-code platform for frontline operations — work instructions, quality checks, andon, and yes, production tracking, if you build it. Factory Flow is narrower on purpose: it's a production monitoring and analytics product, not an app builder, so there's nothing to design before you can see your first dashboard.",
     rows: [
@@ -231,6 +248,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'What it is',
         alternative: { kind: 'partial', text: 'A no-code platform for building frontline apps — work instructions, quality checks, andon, and more' },
         factoryFlow: { kind: 'yes', text: 'A focused production monitoring and analytics product' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'no', text: "Custom, subscription-based quotes scaled to usage, not published" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month, no sales call needed." },
       },
       {
         label: 'Setup time',
@@ -246,11 +268,6 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Connecting to machines',
         alternative: { kind: 'partial', text: 'Configured per app, through their edge devices or IoT connectors' },
         factoryFlow: { kind: 'yes', text: 'Factory Flow Gateway connects to OPC UA, MQTT, and Modbus sources out of the box — or log counts manually through the API' },
-      },
-      {
-        label: 'Pricing',
-        alternative: { kind: 'no', text: 'Custom, subscription-based quotes scaled to usage — not published' },
-        factoryFlow: { kind: 'yes', text: 'Transparent plans, listed on our pricing page' },
       },
       {
         label: 'Best fit',
@@ -289,6 +306,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">We cover the whole floor.</span>
       </>
     ),
+    lead: "MachineMetrics goes deep on CNC. Factory Flow goes broad, with fast setup for any machine.",
     intro:
       "MachineMetrics is a strong, well-regarded platform if your plant runs on CNC and metalworking equipment — its controller-level integration goes deeper than most. Factory Flow takes a different angle: broad machine support and fast setup, so any manufacturer gets visibility without an enterprise sales process.",
     rows: [
@@ -296,6 +314,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Machine focus',
         alternative: { kind: 'yes', text: 'Deep CNC and metalworking controller integration — built for machine shops' },
         factoryFlow: { kind: 'partial', text: 'Works across any machine type, though without CNC-specific program and tool-level detail' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'no', text: "Enterprise sales process, custom quotes, not published" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month, no sales call needed." },
       },
       {
         label: 'Setup time',
@@ -306,11 +329,6 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Connecting to machines',
         alternative: { kind: 'yes', text: 'Purpose-built agents for CNC controllers' },
         factoryFlow: { kind: 'yes', text: "Factory Flow Gateway connects to OPC UA, MQTT, and Modbus sources on any machine — or log counts manually through the API where there's no connection at all" },
-      },
-      {
-        label: 'Pricing',
-        alternative: { kind: 'no', text: 'Enterprise sales process, custom quotes — not published' },
-        factoryFlow: { kind: 'yes', text: 'Transparent plans, listed on our pricing page' },
       },
       {
         label: 'OEE tracking',
@@ -354,6 +372,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">We put the whole floor on your screen.</span>
       </>
     ),
+    lead: "The same real-time visibility, delivered as software instead of hardware on every machine.",
     intro:
       "Vorne's XL Productivity Appliances are a proven, decades-old way to show real-time performance on the line — a physical scoreboard, one per machine, reporting on-prem. Factory Flow takes the same goal — real-time visibility — and delivers it as software, without hardware to buy or install per machine.",
     rows: [
@@ -363,9 +382,9 @@ export const comparisons: ComparisonDefinition[] = [
         factoryFlow: { kind: 'yes', text: 'Software only — connect a machine and data starts flowing' },
       },
       {
-        label: 'Cost model',
-        alternative: { kind: 'no', text: 'Hardware purchased upfront, per machine' },
-        factoryFlow: { kind: 'yes', text: 'Simple monthly subscription, no hardware to buy' },
+        label: 'Cost',
+        alternative: { kind: 'no', text: "Hardware purchased upfront for every machine" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month, no hardware to buy per machine." },
       },
       {
         label: 'Adding a new machine',
@@ -414,6 +433,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">Someone still has to build everything behind it.</span>
       </>
     ),
+    lead: "Grafana shows what you've already collected. Factory Flow collects it and turns it into OEE for you.",
     intro:
       "A lot of plants start production monitoring by wiring PLC tags into a time-series database with a custom collector script, then building Grafana panels on top. Factory Flow Gateway does that same connection work out of the box — OPC UA, MQTT, and Modbus in, dashboards and OEE out, no database or panel-building required. Grafana is a genuinely good visualization tool — it just only shows what you've already collected, structured, and queried yourself.",
     rows: [
@@ -421,6 +441,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Setup time',
         alternative: { kind: 'no', text: 'Weeks wiring up a collector, a time-series database, and dashboard panels' },
         factoryFlow: { kind: 'yes', text: 'Minutes — connect a machine and data starts flowing' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'partial', text: "Grafana itself can be free, but you pay for the database, collector scripts, hosting, and the engineer who builds and maintains them" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month. Direct machine connections with Gateway on Pro ($499 CAD/month)." },
       },
       {
         label: 'Connecting to machines',
@@ -479,6 +504,7 @@ export const comparisons: ComparisonDefinition[] = [
         <span className="text-ink-3">Running it reliably for a year is a different job.</span>
       </>
     ),
+    lead: "AI speeds up the first version. Factory Flow has already done the design, testing and upkeep that come after.",
     intro:
       "An AI-built internal tool — a dashboard someone built with Claude, Cursor, or ChatGPT pulling a few tags off a PLC — is a real, fast way to get a first look at a line, and we're not pretending otherwise. What AI speeds up is writing the first version. It doesn't do the design work of deciding what counts as downtime, the testing work of handling a sensor that drops out mid-shift, or the ongoing work of maintaining it as every new request gets prompted on top of the last — each one a little more code nobody fully reviewed, sitting on a foundation nobody originally designed for it. That's still a real job, and it compounds the longer the tool stays in use — Factory Flow has already put that time in.",
     rows: [
@@ -486,6 +512,11 @@ export const comparisons: ComparisonDefinition[] = [
         label: 'Setup time',
         alternative: { kind: 'yes', text: 'Genuinely fast — a prompt and an afternoon can get a first chart on screen' },
         factoryFlow: { kind: 'yes', text: 'Minutes — connect a machine and data starts flowing' },
+      },
+      {
+        label: 'Cost',
+        alternative: { kind: 'partial', text: "Cheap to build a first version, but paid for in ongoing developer time to test, secure, and maintain it, plus hosting" },
+        factoryFlow: { kind: 'yes', text: "Published plans from $199 CAD/month. Direct machine connections with Gateway on Pro ($499 CAD/month)." },
       },
       {
         label: 'Connecting to machines',

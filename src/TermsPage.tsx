@@ -41,7 +41,7 @@ export default function TermsPage() {
 
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Terms of Service</h2>
 
-          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
+          <p className="text-sm text-ink-3 mb-6">Last updated December 8, 2026</p>
 
           <Link
             to="/"
@@ -70,6 +70,7 @@ export default function TermsPage() {
             <div className="space-y-4">
               <Item title="Plans and limits">
                 Each subscription plan includes the features and usage limits described on our website or in your order. If your usage exceeds your plan's limits — for example after a downgrade — resources over the limit may be restricted until usage is reduced or you upgrade. Restricting resources does not delete your data.
+                We may change plan limits. If we materially reduce a limit that applies to your subscription, we will notify you by email at least 30 days in advance. The reduction will take effect at your first renewal after the notice period. Any signed order form or agreement takes precedence.
               </Item>
               <Item title="Payment and renewal">
                 Subscriptions are billed in advance through our payment processor, Stripe, and renew automatically at the end of each billing period until cancelled. By subscribing, you authorize us to charge your payment method on a recurring basis.

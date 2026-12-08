@@ -1,6 +1,7 @@
-import { ArrowRight, CircleCheck, Check, Lock, Unplug, Ban, Hash, Link2, Calculator, Type, GripVertical, ChevronDown, ChevronRight, ChevronsDownUp, ArrowUp, ArrowDown, Copy, Trash2, Plus, Plug, Download as DownloadIcon } from 'lucide-react';
+import { ArrowRight, CircleCheck, Check, Lock, Unplug, Ban, Hash, Link2, Calculator, Type, GripVertical, ChevronDown, ChevronRight, ChevronsDownUp, ArrowUp, ArrowDown, Copy, Trash2, Plus, Plug, Download as DownloadIcon, SlidersHorizontal, ListChecks } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import FactoryFlowMark from '../compare/FactoryFlowMark';
+import FloatingPanel from '../FloatingPanel';
 
 /* ---------------------------------------------------------------------------
  * Worked example, split across steps 2–4: one raw MQTT payload becoming a
@@ -301,36 +302,117 @@ export function ConversionExample() {
   );
 }
 
-/* Mapping mockup — mirrors the in-app mapping view: one connection fanning out
- * to data points, each sent to Factory Flow. Interactive: toggle a data point
- * to stop sending it; enabled values tick live. Fixed geometry so the SVG lines
- * meet each box. */
+/* Mapping mockup — mirrors the in-app mapping view: connection(s) feeding data
+ * points, each sent to Factory Flow. Interactive: toggle a data point to stop
+ * sending it; enabled values tick live. Fixed geometry so the SVG lines meet
+ * each box.
+ *
+ * One source: it fans out to every data point (the default, used on the homepage).
+ * Several sources: source i is wired straight to data point i. */
 
-const dataPoints = [
-  { id: 'good', name: 'Part Count Good', machine: 'Press 1', field: 'part_count_good' },
-  { id: 'bad', name: 'Part Count Bad', machine: 'Press 1', field: 'part_count_scrap' },
-  { id: 'total', name: 'Part Count Total', machine: 'Press 1', field: 'part_count_total' },
-] as const;
+export type MappingSource = { logo: string; name: string; address: string };
 
-const START_COUNTS = { good: 1182, bad: 14 };
-const ALL_ON = dataPoints.map(() => true);
+export type MappingPoint = {
+  id: string;
+  name: string;
+  machine: string;
+  field: string;
+  /** Starting value; ignored when sumOf is set */
+  start?: number;
+  /** Next value each tick; defaults to +1 about half the time */
+  tick?: (n: number) => number;
+  /** Shown as the sum of these other points */
+  sumOf?: string[];
+  /** Other machines on the same connection, shown as "+N" */
+  more?: number;
+  /** Not sending, with the reason shown in place of the value */
+  problem?: string;
+  /** Shown as small badges on the data point, with details on hover */
+  conversions?: PointStep[];
+  checks?: PointStep[];
+};
+
+export type PointStep = { name: string; setting: string };
+
+type HoveredPoint = { point: MappingPoint; rect: DOMRect };
+
+/* Conversions and checks for one data point, shown on hover of its badges. */
+function PointStepsCard({ hovered }: { hovered: HoveredPoint }) {
+  const { point, rect } = hovered;
+  const conv = point.conversions ?? [];
+  const checks = point.checks ?? [];
+  return (
+    <FloatingPanel rect={rect} width={340} estimatedHeight={90 + (conv.length + checks.length) * 26}>
+      <div className="px-3 py-2 border-b border-line bg-surface">
+        <p className="text-xs font-semibold text-ink">{point.name}</p>
+        <p className="font-mono text-[11px] text-ink-3">
+          {point.machine} › {point.field}
+        </p>
+      </div>
+      {conv.length > 0 && (
+        <div className="px-3 py-2.5">
+          <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-3">
+            <SlidersHorizontal className="w-3 h-3" strokeWidth={2} />
+            Conversions
+          </p>
+          <ol className="space-y-1">
+            {conv.map((c, i) => (
+              <li key={c.name} className="flex items-baseline gap-2 text-xs">
+                <span className="w-3 text-ink-3 tabular-nums">{i + 1}</span>
+                <span className="text-ink">{c.name}</span>
+                <span className="ml-auto font-mono text-[11px] text-ink-3 truncate">{c.setting}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {checks.length > 0 && (
+        <div className={`px-3 py-2.5 ${conv.length ? 'border-t border-line' : ''}`}>
+          <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-3">
+            <ListChecks className="w-3 h-3" strokeWidth={2} />
+            Checks
+          </p>
+          <ul className="space-y-1">
+            {checks.map((c) => (
+              <li key={c.name} className="flex items-baseline gap-2 text-xs">
+                <Check className="w-3 h-3 text-run flex-shrink-0 translate-y-0.5" strokeWidth={2.5} />
+                <span className="text-ink">{c.name}</span>
+                <span className="ml-auto text-[11px] text-ink-3 truncate">{c.setting}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </FloatingPanel>
+  );
+}
+
+const DEFAULT_SOURCES: MappingSource[] = [{ logo: '/influxdb-logo.svg', name: 'InfluxDB', address: '10.0.4.12:8086' }];
+
+const DEFAULT_POINTS: MappingPoint[] = [
+  { id: 'good', name: 'Part Count Good', machine: 'Press 1', field: 'part_count_good', start: 1182, tick: (n) => n + 1 + Math.floor(Math.random() * 2) },
+  { id: 'bad', name: 'Part Count Bad', machine: 'Press 1', field: 'part_count_scrap', start: 14, tick: (n) => n + (Math.random() < 0.15 ? 1 : 0) },
+  { id: 'total', name: 'Part Count Total', machine: 'Press 1', field: 'part_count_total', sumOf: ['good', 'bad'] },
+];
+
+const defaultTick = (n: number) => n + (Math.random() < 0.5 ? 1 : 0);
 
 const DP_H = 58;
 const DP_GAP = 10;
-const DP_STACK_H = dataPoints.length * DP_H + (dataPoints.length - 1) * DP_GAP;
+const stackHeight = (n: number) => n * DP_H + (n - 1) * DP_GAP;
 const dpCentre = (i: number) => i * (DP_H + DP_GAP) + DP_H / 2;
 const MAP_LINK_W = 40;
 
-function MapLinks({ fanOut, enabled }: { fanOut: boolean; enabled: boolean[] }) {
-  const mid = DP_STACK_H / 2;
+function MapLinks({ mode, active }: { mode: 'fanOut' | 'fanIn' | 'straight'; active: boolean[] }) {
+  const h = stackHeight(active.length);
+  const mid = h / 2;
   const w = MAP_LINK_W;
   return (
-    <svg aria-hidden width={w} height={DP_STACK_H} viewBox={`0 0 ${w} ${DP_STACK_H}`} fill="none" className="hidden sm:block flex-shrink-0">
-      {dataPoints.map((_, i) => {
+    <svg aria-hidden width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" className="hidden sm:block flex-shrink-0">
+      {active.map((on, i) => {
         const y = dpCentre(i);
-        const [y0, y1] = fanOut ? [mid, y] : [y, mid];
+        const [y0, y1] = mode === 'fanOut' ? [mid, y] : mode === 'fanIn' ? [y, mid] : [y, y];
         const d = `M0 ${y0} C${w / 2} ${y0} ${w / 2} ${y1} ${w} ${y1}`;
-        const on = enabled[i];
         return (
           <path
             key={i}
@@ -363,32 +445,73 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; la
   );
 }
 
-export function MappingExample() {
-  const [enabled, setEnabled] = useState<boolean[]>(ALL_ON);
-  const [counts, setCounts] = useState(START_COUNTS);
+function SourceBox({ source, compact, problem }: { source: MappingSource; compact?: boolean; problem?: boolean }) {
+  return (
+    <div
+      className={`min-w-0 rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-2.5 ${compact ? '' : 'flex-1 py-2.5'}`}
+      style={compact ? { height: DP_H } : undefined}
+    >
+      <img src={source.logo} alt={source.name} className={`${compact ? 'w-6 h-6' : 'w-7 h-7'} object-contain flex-shrink-0`} loading="lazy" />
+      <div className="min-w-0">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+          <span className="truncate">{source.name}</span>
+          <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${problem ? 'bg-idle' : 'bg-run'}`} title={problem ? 'Not responding' : 'Connected'} />
+        </p>
+        <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-ink-3 min-w-0">
+          <Lock className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
+          <span className="truncate" title={source.address}>{source.address}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
 
-  // Simulate the press producing parts.
+export function MappingExample({ sources = DEFAULT_SOURCES, points = DEFAULT_POINTS }: { sources?: MappingSource[]; points?: MappingPoint[] } = {}) {
+  const multi = sources.length > 1;
+  const allOn = points.map(() => true);
+  const [enabled, setEnabled] = useState<boolean[]>(allOn);
+  const [hoveredPoint, setHoveredPoint] = useState<HoveredPoint | null>(null);
+  const [counts, setCounts] = useState<Record<string, number>>(() =>
+    Object.fromEntries(points.filter((p) => !p.sumOf).map((p) => [p.id, p.start ?? 0])),
+  );
+
+  // Simulate the machines producing parts.
   useEffect(() => {
     const t = setInterval(() => {
-      setCounts((c) => ({ good: c.good + 1 + Math.floor(Math.random() * 2), bad: c.bad + (Math.random() < 0.15 ? 1 : 0) }));
+      setCounts((c) => Object.fromEntries(points.filter((p) => !p.sumOf).map((p) => [p.id, p.problem ? c[p.id] : (p.tick ?? defaultTick)(c[p.id])])));
     }, 2000);
     return () => clearInterval(t);
-  }, []);
+  }, [points]);
 
-  const values: Record<(typeof dataPoints)[number]['id'], number> = { good: counts.good, bad: counts.bad, total: counts.good + counts.bad };
-  const sending = enabled.filter(Boolean).length;
+  // A scroll moves the badge away from its card, so just hide it.
+  useEffect(() => {
+    if (!hoveredPoint) return;
+    const hide = () => setHoveredPoint(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+    };
+  }, [hoveredPoint]);
+
+  const valueOf = (p: MappingPoint) => (p.sumOf ? p.sumOf.reduce((n, id) => n + (counts[id] ?? 0), 0) : counts[p.id]);
+  const active = points.map((p, i) => enabled[i] && !p.problem);
+  const machines = points.reduce((n, p) => n + 1 + (p.more ?? 0), 0);
+  const sending = points.reduce((n, p, i) => n + (active[i] ? 1 + (p.more ?? 0) : 0), 0);
   const dirty = enabled.some((on) => !on);
   const toggle = (i: number) => setEnabled((prev) => prev.map((on, j) => (j === i ? !on : on)));
+  const reset = () => setEnabled(allOn);
 
   return (
     <div className="rounded-2xl border border-line bg-canvas shadow-sm p-5 md:p-6" aria-label="Example data mapping">
       <div className="hidden sm:flex mb-3">
-        <div className="flex-1"><CardLabel>Connection</CardLabel></div>
+        <div className="flex-1"><CardLabel>{multi ? 'Connections' : 'Connection'}</CardLabel></div>
         <div style={{ width: MAP_LINK_W }} />
         <div className="flex-[1.6] flex items-center justify-between gap-2">
           <CardLabel>Data points</CardLabel>
           {dirty && (
-            <button type="button" onClick={() => setEnabled(ALL_ON)} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
+            <button type="button" onClick={reset} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
               Reset example
             </button>
           )}
@@ -398,54 +521,91 @@ export function MappingExample() {
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0">
-        {/* Connection */}
-        <div className="flex-1 min-w-0 rounded-xl border border-line bg-canvas shadow-sm px-3 py-2.5 flex items-center gap-2.5">
-          <img src="/influxdb-logo.svg" alt="InfluxDB" className="w-7 h-7 flex-shrink-0" loading="lazy" />
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-              <span className="truncate">InfluxDB</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-run flex-shrink-0" title="Connected" />
-            </p>
-            <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-ink-3">
-              <Lock className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
-              <span className="truncate">10.0.4.12:8086</span>
-            </p>
+        {/* Connection(s) */}
+        {multi ? (
+          <div className="hidden sm:flex flex-1 min-w-0 flex-col" style={{ gap: DP_GAP }}>
+            {sources.map((src, i) => (
+              <SourceBox key={src.name} source={src} compact problem={!!points[i]?.problem} />
+            ))}
           </div>
-        </div>
+        ) : (
+          <SourceBox source={sources[0]} />
+        )}
 
-        <MapLinks fanOut enabled={enabled} />
+        <MapLinks mode={multi ? 'straight' : 'fanOut'} active={active} />
 
         {/* Data points. Phones: a rail runs from the connection down to Factory Flow, branching into each point. */}
         <div className="relative pl-9 sm:pl-0 flex-[1.6] min-w-0 flex flex-col" style={{ gap: DP_GAP }}>
           <span aria-hidden className={`sm:hidden absolute left-5 -top-3 -bottom-3 border-l-[1.5px] ${sending ? 'border-accent/45' : 'border-dashed border-line-strong'}`} />
-          {dataPoints.map((d, i) => {
+          {points.map((d, i) => {
             const on = enabled[i];
+            const src = multi ? sources[i] : undefined;
             return (
-              <div key={d.id} className="relative rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-3" style={{ height: DP_H }}>
+              <div
+                key={d.id}
+                className={`relative rounded-xl border border-line bg-canvas shadow-sm px-3 flex items-center gap-3 ${src ? 'py-2.5 sm:py-0 sm:h-[58px]' : ''}`}
+                style={src ? undefined : { height: DP_H }}
+              >
                 <span
                   aria-hidden
-                  className={`sm:hidden absolute -left-[17px] top-1/2 w-4 border-t-[1.5px] transition-colors ${on ? 'border-accent/45' : 'border-dashed border-line-strong'}`}
+                  className={`sm:hidden absolute -left-[17px] top-1/2 w-4 border-t-[1.5px] transition-colors ${active[i] ? 'border-accent/45' : 'border-dashed border-line-strong'}`}
                 />
-                <Toggle on={on} onChange={() => toggle(i)} label={`Send ${d.name}`} />
+                <Toggle on={on} onChange={() => toggle(i)} label={`Send ${d.name} for ${d.machine}`} />
                 <div className={`min-w-0 flex-1 transition-opacity ${on ? '' : 'opacity-50'}`}>
-                  <p className="text-sm font-semibold text-ink truncate">{d.name}</p>
+                  {/* Phones have no connections column, so show the source here. */}
+                  {src && (
+                    <p className="sm:hidden mb-1 flex items-center gap-1.5 text-xs text-ink-3 min-w-0">
+                      <img src={src.logo} alt="" className="w-3.5 h-3.5 object-contain flex-shrink-0" loading="lazy" />
+                      <span className="font-mono truncate">{src.address}</span>
+                    </p>
+                  )}
+                  <p className="text-sm font-semibold text-ink truncate">
+                    {d.name}
+                    {d.more ? <span className="ml-1.5 font-normal text-xs text-ink-3 tabular-nums">+{d.more} machines</span> : null}
+                  </p>
                   <p className="font-mono text-xs text-ink-3 truncate">
                     {d.machine} › {d.field}
                   </p>
                 </div>
-                {on ? (
-                  <span key={values[d.id]} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums flex-shrink-0">
-                    {values[d.id].toLocaleString('en-US')}
+                {!!(d.conversions?.length || d.checks?.length) && (
+                  <span
+                    tabIndex={0}
+                    aria-label={`${d.machine}: ${d.conversions?.length ?? 0} conversions, ${d.checks?.length ?? 0} checks. Show details`}
+                    onMouseEnter={(e) => setHoveredPoint({ point: d, rect: e.currentTarget.getBoundingClientRect() })}
+                    onFocus={(e) => setHoveredPoint({ point: d, rect: e.currentTarget.getBoundingClientRect() })}
+                    onMouseLeave={() => setHoveredPoint(null)}
+                    onBlur={() => setHoveredPoint(null)}
+                    className={`inline-flex items-center gap-1 flex-shrink-0 rounded-md p-0.5 cursor-help transition-opacity hover:ring-2 hover:ring-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${on ? '' : 'opacity-50'}`}
+                  >
+                    {!!d.conversions?.length && (
+                      <span className="inline-flex items-center gap-0.5 rounded border border-line bg-surface px-1 py-0.5 text-[11px] text-ink-2 tabular-nums" title="Conversions">
+                        <SlidersHorizontal className="w-3 h-3" strokeWidth={2} />
+                        {d.conversions.length}
+                      </span>
+                    )}
+                    {!!d.checks?.length && (
+                      <span className="inline-flex items-center gap-0.5 rounded border border-line bg-surface px-1 py-0.5 text-[11px] text-ink-2 tabular-nums" title="Checks">
+                        <ListChecks className="w-3 h-3" strokeWidth={2} />
+                        {d.checks.length}
+                      </span>
+                    )}
                   </span>
-                ) : (
+                )}
+                {!on ? (
                   <span className="rounded-full border border-dashed border-line-strong px-2 py-0.5 text-xs text-ink-3 flex-shrink-0">Off</span>
+                ) : d.problem ? (
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 whitespace-nowrap flex-shrink-0">{d.problem}</span>
+                ) : (
+                  <span key={valueOf(d)} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums flex-shrink-0">
+                    {valueOf(d).toLocaleString('en-US')}
+                  </span>
                 )}
               </div>
             );
           })}
         </div>
 
-        <MapLinks fanOut={false} enabled={enabled} />
+        <MapLinks mode="fanIn" active={active} />
 
         {/* Destination */}
         <div className="sm:w-28 flex-shrink-0 rounded-xl border border-line bg-canvas shadow-sm px-3 py-3 flex sm:flex-col items-center gap-2 sm:gap-1.5 sm:text-center">
@@ -456,14 +616,16 @@ export function MappingExample() {
             {sending ? 'Online' : 'Not sending'}
           </p>
           <p className="text-xs text-ink-3 tabular-nums">
-            {sending} of {dataPoints.length} sending
+            {sending} of {machines} sending
           </p>
         </div>
       </div>
 
+      {hoveredPoint && <PointStepsCard hovered={hoveredPoint} />}
+
       {dirty && (
         <div className="sm:hidden mt-3 text-center">
-          <button type="button" onClick={() => setEnabled(ALL_ON)} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
+          <button type="button" onClick={reset} className="text-xs text-accent hover:text-accent-hover font-medium cursor-pointer">
             Reset example
           </button>
         </div>

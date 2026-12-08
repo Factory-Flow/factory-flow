@@ -56,12 +56,6 @@ export default function FAQ() {
         'The Gateway keeps collecting data and stores it locally. Once the connection is back, it sends everything it collected, so there are no gaps in your production history.',
     },
     {
-      id: 'machines',
-      question: 'What’s the difference between “machines” and “connected machines” in the plan limits?',
-      answer:
-        'Machines are all the machines you set up in Factory Flow. Connected machines are the ones receiving live data through Factory Flow Gateway or the API.',
-    },
-    {
       id: 'panel3',
       question: 'Can I cancel anytime?',
       answer: 'Yes. You can cancel your Factory Flow subscription at any time with no penalty. You keep access until the end of the billing period you’ve paid for.'
@@ -70,8 +64,8 @@ export default function FAQ() {
       id: 'data-after-cancel',
       question: 'What happens to my data if I cancel or delete my organization?',
       answer: [
-        'If you cancel, your data is kept for 30 days after your subscription ends. Choose a plan in that time and everything is exactly as you left it. After that, your organization is scheduled for deletion and an admin can still restore it for another 30 days before it’s permanently erased. We email your admins before each step.',
-        'If an admin deletes your organization, it can be restored for 30 days. After that, your machines, production history and all other data are permanently erased.',
+        'If you cancel, your data is kept for 30 days after your subscription ends. Choose a plan in that time and your organization is restored. Production history still follows your plan’s retention period. After that, your organization is scheduled for deletion, and an admin can still restore it for another 30 days before it’s permanently erased. We email your admins before each step.',
+        'If an admin deletes your organization, it can be restored for 30 days. After that, your machines, production history and all other data are permanently erased. Backup copies are overwritten shortly after.',
         'Self-hosted installations keep your data on your own servers and are never deleted by us.'
       ]
     },

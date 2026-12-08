@@ -33,12 +33,12 @@ export default function Hero() {
       {/* Container spans the full width over the bleeding screenshot — let clicks pass through its empty area */}
       <Container className="relative w-full pointer-events-none">
         <div className="max-w-xl pointer-events-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-ink text-balance">
-            Every machine. Every line. Live.
+          <h1 className="text-4xl md:text-5xl lg:text-4xl font-semibold tracking-tight leading-[1.08] text-ink text-balance">
+            Production Monitoring.<br/>Simplified.
           </h1>
 
           <p className="mt-6 text-lg text-ink-2 leading-relaxed text-pretty">
-            Real-time production monitoring for any machine — no new hardware, no months of integration.
+            Turn your existing machine data into real-time production insights. No new hardware. No complicated integrations.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-3">

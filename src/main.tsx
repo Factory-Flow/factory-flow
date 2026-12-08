@@ -14,7 +14,10 @@ import MarketingPage from "./MarketingPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
 import CookiesPage from "./CookiesPage.tsx";
+import ComparePage from "./ComparePage.tsx";
+import CompareToolPage from "./CompareToolPage.tsx";
 import { initAnalytics, trackPageview } from "./analytics.ts";
+import { SHOW_COMPARISONS } from "./featureFlags.ts";
 
 // Returning visitors who already accepted cookies get analytics straight away.
 initAnalytics();
@@ -78,8 +81,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />
-        <Route path="/compare" element={<Navigate to="/" replace />} />
-        <Route path="/compare/:slug" element={<Navigate to="/" replace />} />
+        {/* Comparisons are behind a flag; when off, their URLs go home. */}
+        <Route path="/compare" element={SHOW_COMPARISONS ? <ComparePage /> : <Navigate to="/" replace />} />
+        <Route path="/compare/:slug" element={SHOW_COMPARISONS ? <CompareToolPage /> : <Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>,

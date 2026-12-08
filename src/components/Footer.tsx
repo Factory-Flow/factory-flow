@@ -4,6 +4,7 @@ import { openCookieSettings } from '../analytics';
 import CookieConsentToast from './CookieConsentToast';
 import SitemarkIcon from './Logo';
 import { Container } from './ui';
+import { SHOW_COMPARISONS } from '../featureFlags';
 
 export default function Footer() {
   const location = useLocation();
@@ -47,7 +48,7 @@ export default function Footer() {
               <SitemarkIcon />
             </button>
             <p className="text-ink-2 text-sm leading-relaxed">
-              Real-time production monitoring for any machine.
+              Production Monitoring. Simplified.
             </p>
           </div>
 
@@ -58,6 +59,9 @@ export default function Footer() {
                 <li><button onClick={() => scrollToSection("features")} className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Features</button></li>
                 <li><button onClick={() => scrollToSection("pricing")} className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Pricing</button></li>
                 <li><button onClick={() => scrollToSection("faq")} className="text-ink-2 hover:text-ink transition-colors cursor-pointer">FAQ</button></li>
+                {SHOW_COMPARISONS && (
+                  <li><a href="/compare" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Compare</a></li>
+                )}
               </ul>
             </div>
 

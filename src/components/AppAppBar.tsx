@@ -1,10 +1,16 @@
 import * as React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import Sitemark from './Logo';
 import PromoBanner from './PromoBanner';
 import { trackSignupClick } from '../analytics';
 
-export default function AppAppBar() {
+type AppAppBarProps = {
+  /** Optional back link pinned under the nav, so it stays visible while scrolling */
+  backLink?: { to: string; label: string };
+};
+
+export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [supportDropdownOpen, setSupportDropdownOpen] = React.useState(false);
@@ -201,6 +207,18 @@ export default function AppAppBar() {
           )}
         </button>
       </div>
+
+      {backLink && (
+        <div className="max-w-6xl mx-auto px-6 pt-3">
+          <Link
+            to={backLink.to}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            {backLink.label}
+          </Link>
+        </div>
+      )}
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (

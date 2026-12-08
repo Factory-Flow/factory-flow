@@ -1,4 +1,5 @@
 import { Check, Server } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Section, SectionHeader, buttonClass } from './ui';
 import { trackSignupClick, type SignupLocation } from '../analytics';
 
@@ -96,7 +97,8 @@ export default function Pricing() {
     { label: 'Alert history',        basic: '—',          pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
     { label: 'Audit logs',           basic: '100',        pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
     { label: 'API tokens',           basic: '1',          pro: '5',          enterprise: '10',        selfHosted: 'Unlimited*' },
-    { label: 'Email alerts / month', basic: '50',         pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
+    { label: 'API requests / month', basic: '350,000',    pro: '750,000',    enterprise: '1,000,000', selfHosted: 'Unlimited*' },
+    { label: 'Email alerts / month', basic: '—',          pro: '500',        enterprise: '1,000',    selfHosted: 'Unlimited*' },
     { label: 'Data retention',       basic: '3 months',   pro: '6 months',   enterprise: '1 year',   selfHosted: 'Unlimited*' },
   ];
 
@@ -259,6 +261,11 @@ export default function Pricing() {
           </div>
         </div>
         <p className="mt-4 text-sm text-ink-3">* Subject to your infrastructure capacity.</p>
+        <p className="mt-2 text-sm text-ink-3">
+          Plan limits may change. See our{' '}
+          <Link to="/terms" className="text-accent hover:text-accent-hover underline">Terms of Service</Link>{' '}
+          for how changes apply to your subscription.
+        </p>
       </div>
     </Section>
   );

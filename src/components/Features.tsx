@@ -182,6 +182,8 @@ const security = [
   { icon: ShieldAlert, title: 'Attack protection',            description: 'Cloudflare shields Factory Flow from bots and malicious traffic.' },
 ];
 
+const showCertificationRoadmap = false;
+
 const certifications = [
   { name: 'SOC 2 Type II', scope: 'Audited controls over the security, availability, and confidentiality of customer data.' },
   { name: 'ISO 27001',     scope: 'International standard for information security management across our organization.' },
@@ -194,8 +196,8 @@ export default function Features() {
     <Section id="features" tone="surface">
       <SectionHeader
         eyebrow="Features"
-        title="One view. Every machine you run."
-        lead="Cycle time, OEE, production, downtime and losses, all from a single part counter."
+        title="One platform. Every machine."
+        lead="Unlock real-time production insights from a single part counter. Monitor cycle times, production, downtime, and performance across your entire facility."
       />
 
       <Showcase
@@ -229,20 +231,22 @@ export default function Features() {
             ))}
           </div>
 
-          <div className="mt-12 pt-8 border-t border-line">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-5">On our roadmap</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6">
-              {certifications.map((s) => (
-                <div key={s.name}>
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <h4 className="text-sm font-semibold text-ink">{s.name}</h4>
-                    <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs font-medium text-ink-3">Planned</span>
+          {showCertificationRoadmap && (
+            <div className="mt-12 pt-8 border-t border-line">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-3 mb-5">On our roadmap</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6">
+                {certifications.map((s) => (
+                  <div key={s.name}>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <h4 className="text-sm font-semibold text-ink">{s.name}</h4>
+                      <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs font-medium text-ink-3">Planned</span>
+                    </div>
+                    <p className="text-sm text-ink-2 leading-relaxed">{s.scope}</p>
                   </div>
-                  <p className="text-sm text-ink-2 leading-relaxed">{s.scope}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </Section>

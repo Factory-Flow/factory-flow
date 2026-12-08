@@ -19,10 +19,12 @@ export default function CompareToolPage() {
       toolName={comparison.toolName}
       logo={comparison.logo}
       title={comparison.title}
+      lead={comparison.lead}
       intro={comparison.intro}
       rows={comparison.rows}
       whenGoodTitle={comparison.whenGoodTitle}
       whenGoodParagraphs={comparison.whenGoodParagraphs}
+      walkthrough={comparison.walkthrough}
       otherComparisons={otherComparisons}
     />
   );

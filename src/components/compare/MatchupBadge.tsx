@@ -19,8 +19,8 @@ export default function MatchupBadge({ toolName, logo, size = 'md', showNames = 
   return (
     <div className={`flex ${showNames ? 'items-start' : 'items-center'} justify-center gap-3 sm:gap-4`}>
       <div className="flex flex-col items-center gap-2 min-w-0">
-        <div className={`${tile} bg-accent flex items-center justify-center flex-shrink-0 shadow-sm`}>
-          <FactoryFlowMark className={`${mark} text-white`} />
+        <div className={`${tile} bg-white border border-line flex items-center justify-center flex-shrink-0 shadow-sm`}>
+          <FactoryFlowMark className={`${mark} text-black`} />
         </div>
         {showNames && (
           <span className={`${label} font-semibold text-ink whitespace-nowrap`}>Factory Flow</span>

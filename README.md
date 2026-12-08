@@ -40,6 +40,13 @@ above) to hide the "Download Gateway" button and skip mounting the modal entirel
 Worker's R2 bucket isn't populated yet. It defaults to shown; any value other than the literal
 string `"false"` keeps it visible.
 
+## Comparison pages
+
+The comparison pages (`/compare` and `/compare/:slug`), the "How Factory Flow compares" section on
+the homepage, and the footer's Compare link sit behind `VITE_SHOW_COMPARISONS`. They're off unless it
+is set to the literal string `"true"`; while off, the `/compare` URLs redirect to the homepage. Set it
+in `.env.development` to work on them locally, or pass it to the build step to ship them.
+
 ## Analytics
 
 Google Analytics 4 is wired up with measurement ID `G-MBRSNLKTMD` in production builds only. The tracker initializes automatically and records page views for every route change when deployed.
