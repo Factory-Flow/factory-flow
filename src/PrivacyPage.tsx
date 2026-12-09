@@ -32,7 +32,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Privacy Policy</h2>
 
-          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
+          <p className="text-sm text-ink-3 mb-6">Last updated December 9, 2026</p>
 
           <Link
             to="/"
@@ -80,13 +80,17 @@ export default function PrivacyPage() {
                 When Gateway connects to the platform, we receive the gateway's name, software version, a device identifier, and the IP address it connects from. Connection settings and credentials for your industrial equipment are stored, encrypted, on the computer running Gateway and are not sent to us.
               </Item>
               <Item title="Security and activity information">
-                IP addresses, browser and device information, an approximate location derived from your IP address, sign-in events, and an audit log of significant actions within your organization (who did what, and when). We use this to keep accounts secure and to let your organization review activity.
+                IP addresses, browser and device information, an approximate location derived from your IP address, sign-in events, and an audit log of significant actions within your organization (who did what, and when). We also keep a record of the browsers you have signed in from, so we can email you when your account is used from a new one, and we email you after repeated failed sign-in attempts. We use this to keep accounts secure and to let your organization review activity.
               </Item>
               <Item title="Billing information">
                 Payments are processed by Stripe. We store your Stripe customer identifier and a summary of your payment method (such as card brand and last four digits), but never full card details.
               </Item>
               <Item title="Communications">
                 The content of messages you send to us, such as support requests.
+              </Item>
+              <Item title="Bot protection">
+                Our sign-in, sign-up, and password reset forms use Cloudflare Turnstile to tell people apart from automated abuse. It runs automatically in the background, usually without showing anything, and checks signals such as your IP address and browser and device characteristics. Cloudflare processes this information to provide the check; see{' '}
+                <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-hover">Cloudflare's Turnstile privacy addendum</a>.
               </Item>
               <Item title="Website and product analytics">
                 With your consent, we use Google Analytics to understand how our website and platform are used, such as pages visited and features used. See our{' '}
@@ -137,6 +141,7 @@ export default function PrivacyPage() {
               <li>Account and organization information is kept while your account or organization is active.</li>
               <li>Production time-series data is kept for your plan's data retention period, then deleted automatically.</li>
               <li>Audit logs are kept up to your plan's limits, with the oldest records removed first.</li>
+              <li>Records of browsers you have signed in from are removed after a year without use, or when your account is deleted.</li>
               <li>When a subscription ends and is not renewed, the organization and its data are permanently deleted, normally within about 60 days. An organization deleted by its administrator is permanently removed after a 30-day grace period.</li>
               <li>Billing records are kept for as long as tax and accounting law requires.</li>
             </ul>

@@ -25,7 +25,7 @@ const layoutViews = [
     src: '/layout-view.jpg',
     alt: 'Layout View: 3D factory map with live machine status',
     width: 2400,
-    height: 1234,
+    height: 1268,
   },
   {
     id: 'machine',
@@ -33,7 +33,7 @@ const layoutViews = [
     src: '/layout-machine-detail.jpg',
     alt: 'Layout View: machine detail panel with status, cycle time, OEE, production and downtime',
     width: 2400,
-    height: 1107,
+    height: 1229,
   },
 ] as const;
 

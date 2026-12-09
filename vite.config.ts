@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
+import blogFeed from './vite-plugin-blog-feed'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -56,6 +57,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      blogFeed({ enabled: env.VITE_SHOW_BLOG === 'true', root: __dirname }),
       // Emit a SPA fallback for GH Pages: copy index.html to 404.html
       {
         name: 'emit-404-for-gh-pages',

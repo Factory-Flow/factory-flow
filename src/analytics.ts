@@ -73,7 +73,8 @@ export type SignupLocation =
   | "pricing_pro"
   | "pricing_enterprise"
   | "final_cta"
-  | "compare";
+  | "compare"
+  | "about_page";
 
 export function trackSignupClick(location: SignupLocation) {
   if (!initialized || readConsent() !== "accepted") return;

@@ -1,6 +1,7 @@
 import Lightbox from './Lightbox';
 import { Container, buttonClass } from './ui';
 import { trackSignupClick } from '../analytics';
+import LatestPostPill from './blog/LatestPostPill';
 
 function HeroScreenshot({ className }: { className: string }) {
   return (
@@ -33,6 +34,7 @@ export default function Hero() {
       {/* Container spans the full width over the bleeding screenshot — let clicks pass through its empty area */}
       <Container className="relative w-full pointer-events-none">
         <div className="max-w-xl pointer-events-auto">
+          <LatestPostPill className="mb-6" />
           <h1 className="text-4xl md:text-5xl lg:text-4xl font-semibold tracking-tight leading-[1.08] text-ink text-balance">
             Production Monitoring.<br/>Simplified.
           </h1>

@@ -6,8 +6,8 @@ import Footer from './components/Footer';
 const CATEGORIES = [
   {
     name: 'Essential',
-    examples: 'Sign-in session, "Remember me", security tokens, and bot protection on sign-in forms',
-    duration: 'Session, or up to 400 days for "Remember me"',
+    examples: 'Sign-in session, "Remember me", security tokens, bot protection on sign-in forms, and recognising browsers you have signed in from (for new sign-in alerts)',
+    duration: 'Session, or up to 400 days for "Remember me" and sign-in alerts',
     consent: 'Always on',
   },
   {
@@ -34,7 +34,7 @@ export default function CookiesPage() {
 
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink mb-6">Cookie Policy</h2>
 
-          <p className="text-sm text-ink-3 mb-6">Last updated December 4, 2026</p>
+          <p className="text-sm text-ink-3 mb-6">Last updated December 9, 2026</p>
 
           <Link to="/" className="text-accent hover:text-accent-hover text-sm">
             Return to Factory Flow

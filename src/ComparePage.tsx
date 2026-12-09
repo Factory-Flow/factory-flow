@@ -1,8 +1,7 @@
-import { ArrowRight, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Mail } from 'lucide-react';
 import AppAppBar from './components/AppAppBar';
 import Footer from './components/Footer';
-import MatchupBadge from './components/compare/MatchupBadge';
+import CompareCard from './components/compare/CompareCard';
 import { comparisons } from './data/comparisons';
 import { Container, buttonClass } from './components/ui';
 
@@ -22,16 +21,9 @@ export default function ComparePage() {
         </Container>
 
         <Container className="pb-16 md:pb-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {comparisons.map((c) => (
-              <Link
-                key={c.slug}
-                to={`/compare/${c.slug}`}
-                className="group relative rounded-2xl border border-line bg-canvas shadow-sm hover:shadow-md hover:border-line-strong transition-all p-8 flex items-center justify-center"
-              >
-                <MatchupBadge toolName={c.toolName} logo={c.logo} />
-                <ArrowRight className="absolute top-4 right-4 w-4 h-4 text-ink-3 group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
-              </Link>
+              <CompareCard key={c.slug} comparison={c} />
             ))}
           </div>
 

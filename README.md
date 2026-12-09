@@ -47,6 +47,35 @@ the homepage, and the footer's Compare link sit behind `VITE_SHOW_COMPARISONS`. 
 is set to the literal string `"true"`; while off, the `/compare` URLs redirect to the homepage. Set it
 in `.env.development` to work on them locally, or pass it to the build step to ship them.
 
+## Blog
+
+The blog (`/blog`, `/blog/:slug`, `/blog/category/:category`) and the footer's Blog link sit behind
+`VITE_SHOW_BLOG`. Like comparisons, it's off unless set to the literal string `"true"`, and its URLs
+redirect home while off.
+
+- **Posts** are Markdown files in `src/content/blog/`. The filename is the URL slug. The frontmatter
+  fields (title, description, date, category, author, cover, tags, featured, draft) are documented at
+  the top of `src/data/blog.ts`.
+- **Categories** live in `src/data/blogCategories.ts`. A post whose `category` isn't listed there
+  fails loudly in dev and is skipped in production builds. Every category gets a filter chip on /blog,
+  even before it has posts.
+- **Edits**: add `updated: YYYY-MM-DD` after a meaningful change and the post page shows
+  "Updated <date>" next to the publish date. Skip it for typo fixes.
+- **RSS**: the build writes `/blog/rss.xml` (newest 30 published posts, no drafts) and adds the
+  feed link to the page head. `npm run dev` serves it too. Only generated while the blog flag is on.
+- **Search**: the search box on /blog filters by title, description, tags, category, and body text,
+  in the browser. Results live at `/blog?q=…`, so they can be shared.
+- **Drafts** (`draft: true`) show only under `npm run dev`, marked with a Draft badge.
+- **Cover images** go in `public/blog/` and are referenced as `cover: /blog/your-image.jpg` (add
+  `coverAlt` to describe it, and `badge: Beta` or similar to put a small label on it). Posts without one show a logo placeholder.
+
+## About page
+
+`/about` and its footer link (under Company) sit behind `VITE_SHOW_ABOUT`, off unless `"true"`.
+All of its content is in constants at the top of `src/AboutPage.tsx`. Its pricing and cancellation
+claims mirror the Pricing and FAQ sections, so update both together. The team section stays hidden
+until the `team` list has someone in it; photos go in `public/about/`.
+
 ## Analytics
 
 Google Analytics 4 is wired up with measurement ID `G-MBRSNLKTMD` in production builds only. The tracker initializes automatically and records page views for every route change when deployed.

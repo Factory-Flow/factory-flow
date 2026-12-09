@@ -16,8 +16,11 @@ import PrivacyPage from "./PrivacyPage.tsx";
 import CookiesPage from "./CookiesPage.tsx";
 import ComparePage from "./ComparePage.tsx";
 import CompareToolPage from "./CompareToolPage.tsx";
+import BlogPage from "./BlogPage.tsx";
+import BlogPostPage from "./BlogPostPage.tsx";
+import AboutPage from "./AboutPage.tsx";
 import { initAnalytics, trackPageview } from "./analytics.ts";
-import { SHOW_COMPARISONS } from "./featureFlags.ts";
+import { SHOW_ABOUT, SHOW_BLOG, SHOW_COMPARISONS } from "./featureFlags.ts";
 
 // Returning visitors who already accepted cookies get analytics straight away.
 initAnalytics();
@@ -84,6 +87,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         {/* Comparisons are behind a flag; when off, their URLs go home. */}
         <Route path="/compare" element={SHOW_COMPARISONS ? <ComparePage /> : <Navigate to="/" replace />} />
         <Route path="/compare/:slug" element={SHOW_COMPARISONS ? <CompareToolPage /> : <Navigate to="/" replace />} />
+        <Route path="/about" element={SHOW_ABOUT ? <AboutPage /> : <Navigate to="/" replace />} />
+        {/* Blog is behind a flag; when off, its URLs go home. */}
+        <Route path="/blog" element={SHOW_BLOG ? <BlogPage /> : <Navigate to="/" replace />} />
+        <Route path="/blog/category/:category" element={SHOW_BLOG ? <BlogPage /> : <Navigate to="/" replace />} />
+        <Route path="/blog/:slug" element={SHOW_BLOG ? <BlogPostPage /> : <Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>,

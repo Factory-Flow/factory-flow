@@ -161,7 +161,7 @@ export default function GatewaySection() {
         </div>
         <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-ink-2">
           <RefreshCw className="w-4 h-4" strokeWidth={2} />
-          Updates automatically
+          Built-in updates
         </p>
       </SectionHeader>
 

@@ -91,7 +91,7 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
     <div className="fixed top-0 left-0 right-0 z-50">
     <PromoBanner />
     <nav
-      className={`relative transition-all duration-200 border-b ${isScrolled ? 'bg-canvas/85 backdrop-blur-lg border-line py-3' : 'bg-canvas border-transparent py-4'
+      className={`relative z-10 transition-all duration-200 border-b ${isScrolled ? 'bg-canvas/85 backdrop-blur-lg border-line py-3' : 'bg-canvas border-transparent py-4'
         }`}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
@@ -146,16 +146,12 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
               }}
               className="text-sm text-ink-2 hover:text-ink transition-colors px-3 py-1.5 rounded-md hover:bg-surface cursor-pointer flex items-center gap-1"
             >
-              Support
+              Resources
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform ${supportDropdownOpen ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             {supportDropdownOpen && (
               <div className="absolute top-full left-0 pt-2 w-52">
                 <div className="bg-canvas border border-line rounded-lg overflow-hidden shadow-lg">
-                  <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    Contact
-                  </a>
                   <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                     Documentation
@@ -167,6 +163,10 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
                   <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                     Status
+                  </a>
+                  <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-4 py-2.5 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Contact
                   </a>
                 </div>
               </div>
@@ -208,17 +208,6 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
         </button>
       </div>
 
-      {backLink && (
-        <div className="max-w-6xl mx-auto px-6 pt-3">
-          <Link
-            to={backLink.to}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink transition-colors group"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-            {backLink.label}
-          </Link>
-        </div>
-      )}
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
@@ -252,15 +241,11 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
               onClick={() => setSupportDropdownOpen(!supportDropdownOpen)}
               className="w-full text-left text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors cursor-pointer flex items-center justify-between"
             >
-              Support
+              Resources
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform ${supportDropdownOpen ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             {supportDropdownOpen && (
               <div className="mt-1 ml-3 flex flex-col gap-1">
-                <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  Contact
-                </a>
                 <a href="https://docs.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                   Documentation
@@ -272,6 +257,10 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
                 <a href="https://status.factoryflow.io" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                   Status
+                </a>
+                <a href="mailto:support@factoryflow.io" className="flex items-center gap-2.5 text-sm text-ink-2 hover:text-ink hover:bg-surface px-3 py-2 rounded-md transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  Contact
                 </a>
               </div>
             )}
@@ -297,6 +286,21 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
         </div>
       )}
     </nav>
+    {backLink && (
+      <div
+        className={`border-b border-line bg-canvas/85 backdrop-blur-lg ${isScrolled ? '' : 'border-t'}`}
+      >
+        <div className="max-w-6xl mx-auto px-6 py-2">
+          <Link
+            to={backLink.to}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink transition-colors group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            {backLink.label}
+          </Link>
+        </div>
+      </div>
+    )}
     </div>
     </>
   );

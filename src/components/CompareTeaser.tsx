@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { comparisons } from '../data/comparisons';
-import ToolTile from './compare/ToolTile';
+import CompareCard from './compare/CompareCard';
 import { Section, SectionHeader } from './ui';
 
 export default function CompareTeaser() {
@@ -13,18 +13,9 @@ export default function CompareTeaser() {
         lead="Honest, specific comparisons against common tools manufacturers already use."
       />
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {comparisons.map((c) => (
-          <Link
-            key={c.slug}
-            to={`/compare/${c.slug}`}
-            className="group w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3.75rem)/6)] rounded-xl border border-line bg-canvas p-4 sm:p-6 flex flex-col items-center gap-2 sm:gap-3 text-center hover:bg-surface transition-colors"
-          >
-            <ToolTile logo={c.logo} />
-            <span className="text-sm font-medium text-ink-2 group-hover:text-ink transition-colors">
-              vs. {c.toolName}
-            </span>
-          </Link>
+          <CompareCard key={c.slug} comparison={c} hideLeadOnMobile />
         ))}
       </div>
 
