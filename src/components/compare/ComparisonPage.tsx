@@ -44,6 +44,7 @@ import FactoryFlowMark from './FactoryFlowMark';
 import ToolTile from './ToolTile';
 import type { ToolLogo } from './types';
 import Walkthrough, { type WalkthroughDefinition } from './walkthrough/Walkthrough';
+import { TRIAL_DAYS } from '../../trial';
 
 export type { ToolLogo, ToolIconComponent } from './types';
 
@@ -269,11 +270,11 @@ export default function ComparisonPage({
           <div className="mt-16 md:mt-20 rounded-2xl border border-line bg-surface p-8 md:p-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Get started today</h2>
-              <p className="mt-3 text-ink-2">See your machines live in Factory Flow without months of integration work.</p>
+              <p className="mt-3 text-ink-2">See your machines live in Factory Flow without months of integration work. Try any plan free for {TRIAL_DAYS} days.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
               <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('compare')} className={buttonClass('primary', 'lg')}>
-                Get started
+                Start free trial
               </a>
               <a href="https://demo.factoryflow.io/login?demo=1" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>
                 Try demo

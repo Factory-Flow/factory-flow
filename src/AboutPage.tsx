@@ -234,7 +234,7 @@ export default function AboutPage() {
                 onClick={() => trackSignupClick('about_page')}
                 className={buttonClass('primary', 'md')}
               >
-                Get started
+                Start free trial
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

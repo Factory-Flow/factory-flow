@@ -1,6 +1,6 @@
 ---
 title: Factory Flow is live, and in beta
-description: Live production monitoring for any machine with a part counter. Here's what's ready today, what "beta" means, and how early teams get 50% off for life.
+description: Live production monitoring for any machine with a part counter. Here's what's ready today, what "beta" means, and how to try it free for 14 days, then get 50% off for life.
 date: 2026-12-09
 category: product
 author: Factory Flow Team
@@ -11,7 +11,7 @@ coverAlt: Factory Flow logo with a Beta tag
 draft: true
 ---
 
-Factory Flow is open for sign-ups. If you run machines with a PLC, OPC UA, MQTT, or Modbus connection, or anything that can send a part count, you can have live cycle time, downtime, and OEE on screen within a few days.
+Factory Flow is open for sign-ups, and every plan starts with a 14-day free trial. If you run machines with a PLC, OPC UA, MQTT, or Modbus connection, or anything that can send a part count, you can have live cycle time, downtime, and OEE on screen within a few days.
 
 We're launching as a **beta**. The product is in daily use, but it's still early, and we want the first teams on it to help shape what comes next.
 
@@ -45,13 +45,15 @@ You get the full product: live dashboards, alerts, the Gateway, and the API. You
 
 In return, expect things to keep moving. Screens will get refined, new features will land often, and now and then something will change based on what early teams tell us. If something doesn't work the way you need, we want to hear about it. Email [support@factoryflow.io](mailto:support@factoryflow.io) and you'll get a reply from the team, not a ticket queue.
 
-## Early access: 50% off for life
+## Try it free, then 50% off for life
 
-Teams that sign up during the beta get **50% off their subscription for life**. That covers every plan, from Basic at $199 CAD/month through Enterprise. You can cancel any time.
+Every plan starts with a **14-day free trial**. You add a card at checkout, but you aren't charged until the trial ends, and if you cancel before then you pay nothing. Two weeks is usually enough to connect a machine and see a few shifts of real data before you decide. You can also switch plans during the trial if you find you need Pro's alerts or Gateway.
+
+Teams that sign up during the beta also get **50% off their subscription for life** once the trial ends. That covers every plan, from Basic at $199 CAD/month through Enterprise. You can cancel any time.
 
 ## Get started
 
-- **[Create an account](https://app.factoryflow.io/register)** and connect your first machine.
+- **[Start your free trial](https://app.factoryflow.io/register)** and connect your first machine.
 - **[Try the live demo](https://demo.factoryflow.io/login?demo=1)** to explore it with sample data first.
 - **[Read the docs](https://docs.factoryflow.io)** for setup guides and the API reference.
 

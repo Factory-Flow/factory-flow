@@ -2,6 +2,7 @@ import { Check, Server } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Section, SectionHeader, buttonClass } from './ui';
 import { trackSignupClick, type SignupLocation } from '../analytics';
+import { TRIAL_DAYS, TRIAL_LABEL } from '../trial';
 
 export default function Pricing() {
   const scrollToGateway = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -27,7 +28,7 @@ export default function Pricing() {
         'Full audit trail for compliance and accountability'
       ],
       cta: {
-        label: 'Get started',
+        label: 'Start free trial',
         href: 'https://app.factoryflow.io/register',
         location: 'pricing_basic' as SignupLocation,
       },
@@ -49,7 +50,7 @@ export default function Pricing() {
         </>
       ],
       cta: {
-        label: 'Get started',
+        label: 'Start free trial',
         href: 'https://app.factoryflow.io/register',
         location: 'pricing_pro' as SignupLocation,
       },
@@ -66,7 +67,7 @@ export default function Pricing() {
         'Retain up to 1 year of historical data'
       ],
       cta: {
-        label: 'Get started',
+        label: 'Start free trial',
         href: 'https://app.factoryflow.io/register',
         location: 'pricing_enterprise' as SignupLocation,
       },
@@ -116,7 +117,7 @@ export default function Pricing() {
 
   return (
     <Section id="pricing" tone="surface">
-      <SectionHeader eyebrow="Pricing" title="Choose the plan that fits your operation" lead="Simple monthly pricing. Cancel anytime." />
+      <SectionHeader eyebrow="Pricing" title="Choose the plan that fits your operation" lead={`Every plan starts with a ${TRIAL_LABEL}. Simple monthly pricing. Cancel anytime.`} />
 
       {/* Pricing cards */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -137,6 +138,7 @@ export default function Pricing() {
               <span className="text-4xl font-semibold tracking-tight text-ink">{tier.price}</span>
               <span className="text-sm text-ink-3">{tier.cadence}</span>
             </div>
+            <p className="mt-2 text-sm font-medium text-accent">{TRIAL_DAYS} days free, then billed monthly</p>
 
             <a href={tier.cta.href} onClick={() => trackSignupClick(tier.cta.location)} className={buttonClass(tier.highlight ? 'primary' : 'secondary', 'md', 'mt-6')}>
               {tier.cta.label}
