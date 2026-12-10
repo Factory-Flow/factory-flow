@@ -2,6 +2,7 @@ import Lightbox from './Lightbox';
 import { Container, buttonClass } from './ui';
 import { trackSignupClick } from '../analytics';
 import LatestPostPill from './blog/LatestPostPill';
+import { TRIAL_DAYS } from '../trial';
 
 function HeroScreenshot({ className }: { className: string }) {
   return (
@@ -51,7 +52,7 @@ export default function Hero() {
               onClick={() => trackSignupClick('hero')}
               className={buttonClass('primary', 'lg')}
             >
-              Get started
+              Start free trial
             </a>
             <a
               href="https://demo.factoryflow.io/login?demo=1"
@@ -63,7 +64,7 @@ export default function Hero() {
             </a>
           </div>
           <p className="mt-4 text-sm text-ink-3">
-            Limited spots available. Early members get 50% off their subscription for life.
+            Try any plan free for {TRIAL_DAYS} days, then get 50% off for life as an early member.
           </p>
         </div>
 

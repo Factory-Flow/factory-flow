@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Section, SectionHeader } from './ui';
+import { TRIAL_DAYS } from '../trial';
 
 export default function FAQ() {
   const [expanded, setExpanded] = React.useState<string[]>([]);
@@ -56,9 +57,17 @@ export default function FAQ() {
         'The Gateway keeps collecting data and stores it locally. Once the connection is back, it sends everything it collected, so there are no gaps in your production history.',
     },
     {
+      id: 'free-trial',
+      question: 'Is there a free trial?',
+      answer: [
+        `Yes. Every plan starts with a ${TRIAL_DAYS}-day free trial. You add a card at checkout, but you aren’t charged until the trial ends, and you can cancel any time before then to pay nothing.`,
+        'You can switch plans during your trial, for example from Basic to Pro, and the trial carries over. The free trial is available once per person, for organizations that haven’t had a subscription before.',
+      ],
+    },
+    {
       id: 'panel3',
       question: 'Can I cancel anytime?',
-      answer: 'Yes. You can cancel your Factory Flow subscription at any time with no penalty. You keep access until the end of the billing period you’ve paid for.'
+      answer: 'Yes. You can cancel your Factory Flow subscription at any time with no penalty. If you cancel during your free trial, you won’t be charged at all. Otherwise you keep access until the end of the billing period you’ve paid for.'
     },
     {
       id: 'data-after-cancel',

@@ -188,7 +188,7 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
             onClick={() => trackSignupClick('navbar')}
             className="text-sm bg-accent text-white px-3.5 py-1.5 rounded-lg font-medium hover:bg-accent-hover transition-colors shadow-sm ml-1"
           >
-            Get started
+            Start free trial
           </a>
         </div>
 
@@ -281,7 +281,7 @@ export default function AppAppBar({ backLink }: AppAppBarProps = {}) {
             onClick={() => trackSignupClick('navbar_mobile')}
             className="bg-accent text-white px-4 py-2 rounded-lg font-medium text-center hover:bg-accent-hover transition-colors"
           >
-            Get started
+            Start free trial
           </a>
         </div>
       )}

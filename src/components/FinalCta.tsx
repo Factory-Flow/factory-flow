@@ -1,5 +1,6 @@
 import { Container, buttonClass } from './ui';
 import { trackSignupClick } from '../analytics';
+import { TRIAL_DAYS } from '../trial';
 
 /** Closing call to action between the FAQ and the footer. */
 export default function FinalCta() {
@@ -11,11 +12,11 @@ export default function FinalCta() {
             Ready to see your whole plant live?
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-lg text-ink-2 leading-relaxed text-pretty">
-            Start with one machine and a part counter — most teams are live within days.
+            Start with one machine and a part counter — most teams are live within days, well inside your {TRIAL_DAYS}-day free trial.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <a href="https://app.factoryflow.io/register" target="_blank" rel="noopener noreferrer" onClick={() => trackSignupClick('final_cta')} className={buttonClass('primary', 'lg')}>
-              Get started
+              Start free trial
             </a>
             <a href="https://demo.factoryflow.io/login?demo=1" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'lg')}>
               Try demo
