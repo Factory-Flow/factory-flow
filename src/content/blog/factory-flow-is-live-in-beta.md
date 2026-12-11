@@ -1,6 +1,6 @@
 ---
-title: Factory Flow is live, and in beta
-description: Live production monitoring for any machine with a part counter. Here's what's ready today, what "beta" means, and how to try it free for 14 days, then get 50% off for life.
+title: Welcome to Factory Flow
+description: Connect one machine and track cycle time, downtime, and production pace across real shifts with a 14-day free trial.
 date: 2026-12-09
 category: product
 author: Factory Flow Team
@@ -8,53 +8,50 @@ tags: [launch, beta]
 featured: true
 cover: /blog/factory-flow-beta.jpg
 coverAlt: Factory Flow logo with a Beta tag
+coverWidth: 1600
+coverHeight: 900
 draft: true
 ---
 
-Factory Flow is open for sign-ups, and every plan starts with a 14-day free trial. If you run machines with a PLC, OPC UA, MQTT, or Modbus connection, or anything that can send a part count, you can have live cycle time, downtime, and OEE on screen within a few days.
+Is your line on pace to hit its shift target? With Factory Flow, you can see how many parts you’ve made, when a machine stopped, and where you’re losing time while the shift is still running.
 
-We're launching as a **beta**. The product is in daily use, but it's still early, and we want the first teams on it to help shape what comes next.
+Factory Flow is open for sign-ups, and every plan starts with a **14-day free trial**. Start with one machine and see what a few shifts of your own production data can tell you.
 
-## Why we built it
+**[Start your free trial](https://app.factoryflow.io/register)**
 
-Most plants we talked to fell into one of two camps. Some were still timing cycles with a stopwatch and rebuilding the week in a spreadsheet. Others had bought monitoring systems that took months of integration work before anyone saw a number.
+## Connect your first machine
 
-We wanted something in between: connect a machine, see what it's doing, and know where the lost time is going. No new sensors, no long project, no consultants.
+Pick a machine you’d like to understand better. A part count is enough to start tracking cycle time, downtime, and production pace. If you also collect scrap counts, you can see how rejected parts affect your output.
 
-## What's ready today
+On Pro and Enterprise, you can use **Factory Flow Gateway** to read counts from your equipment without writing code. The Gateway is read-only and uses encrypted outbound connections. If you already collect counts in another system, you can send them directly to the **Factory Flow API** on any plan.
 
-All you need is a part counter. From one count signal per machine, Factory Flow works out:
+## Follow a few shifts in real time
 
-- **Cycle time**: every cycle compared against the expected time, live, so you catch drift before it backs up the line.
-- **OEE**: Availability, Performance, and Quality, calculated as data comes in rather than after the shift.
-- **Downtime**: every stop captured and categorized automatically, with MTBF and MTTR.
-- **Production and pace**: live counts against the shift target, with a projection to end of shift.
-- **Loss breakdown**: every missing part traced back to downtime, slow cycles, or scrap.
-- **Line and facility views**: compare lines side by side, or see the whole floor on a 3D layout map.
-- **Threshold alerts**: get notified when OEE, cycle time, or a stop crosses a limit you set.
+- **See if you’re on pace.** Compare your live part count with the shift target and see where you’re projected to finish.
+- **Spot stops and slow cycles.** See when a machine stopped, how long it was down, and when cycles started taking longer than expected.
+- **See where output is lost.** Use live overall equipment effectiveness (OEE) and the loss breakdown to see how downtime, slow cycles, and scrap affect production.
 
-To connect your machines, you can use **Factory Flow Gateway** (included with Pro and Enterprise), which reads from your equipment without writing code. Or send counts straight to the **Factory Flow API**, which is available on every plan.
+<figure>
+  <img src="/machine-view-example.webp" alt="Factory Flow machine dashboard showing production pace, downtime, and lost output for Torque Station 1" width="2000" height="1276" loading="lazy" decoding="async">
+  <figcaption>The <strong>Production</strong> panel projects 600 parts by shift end against a target of 1,152. The <strong>Losses</strong> panel shows that slow cycles account for more of the shortfall so far than downtime. <a href="/machine-view-example.webp">View the full-size dashboard screenshot.</a></figcaption>
+</figure>
 
-## Safe to put on your network
+As you connect more machines, you can compare performance across shifts and lines. Pro and Enterprise also include threshold alerts and a 3D view of your floor.
 
-The Gateway is read-only. It never writes to your PLCs, controllers, or machines. It only makes outbound connections, so there are no firewall ports to open. Everything is encrypted in transit, and every organization gets its own isolated workspace.
+## How the free trial works
 
-## What "beta" means
+You’ll add a card at checkout. Billing starts when the trial ends. Cancel before then to pay nothing. You can also switch plans during your trial and keep the time you have left.
 
-You get the full product: live dashboards, alerts, the Gateway, and the API. You also get a direct line to the people building it.
+Sign up during the beta and get **50% off your subscription for life** after your trial.
 
-In return, expect things to keep moving. Screens will get refined, new features will land often, and now and then something will change based on what early teams tell us. If something doesn't work the way you need, we want to hear about it. Email [support@factoryflow.io](mailto:support@factoryflow.io) and you'll get a reply from the team, not a ticket queue.
+Want to look around first? Explore the dashboards with sample data in the [live demo](https://demo.factoryflow.io/login?demo=1).
 
-## Try it free, then 50% off for life
+To connect your first machine, follow the [setup guides](https://docs.factoryflow.io). If you’d like a hand, email us at [support@factoryflow.io](mailto:support@factoryflow.io).
 
-Every plan starts with a **14-day free trial**. You add a card at checkout, but you aren't charged until the trial ends, and if you cancel before then you pay nothing. Two weeks is usually enough to connect a machine and see a few shifts of real data before you decide. You can also switch plans during the trial if you find you need Pro's alerts or Gateway.
+## Why we built Factory Flow
 
-Teams that sign up during the beta also get **50% off their subscription for life** once the trial ends. That covers every plan, from Basic at $199 CAD/month through Enterprise. You can cancel any time.
+We started Factory Flow to make it easier for manufacturers to collect and use data from the machines they already have. We care about keeping production monitoring affordable and easy to set up and maintain, so more teams can see what’s happening on their shop floor.
 
-## Get started
+Thanks for taking a look at Factory Flow. If you give it a try, we’d love to hear what you think.
 
-- **[Start your free trial](https://app.factoryflow.io/register)** and connect your first machine.
-- **[Try the live demo](https://demo.factoryflow.io/login?demo=1)** to explore it with sample data first.
-- **[Read the docs](https://docs.factoryflow.io)** for setup guides and the API reference.
-
-Thanks for being early. We're looking forward to seeing what your lines are really doing.
+— The Factory Flow Team

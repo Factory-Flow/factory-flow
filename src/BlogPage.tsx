@@ -4,15 +4,18 @@ import { Rss, Search, X } from 'lucide-react';
 import AppAppBar from './components/AppAppBar';
 import Footer from './components/Footer';
 import { Container } from './components/ui';
+import BlogCopyNotice from './components/blog/BlogCopyNotice';
+import BlogSkipLink, { BLOG_MAIN_ID } from './components/blog/BlogSkipLink';
 import { PostRow } from './components/blog/PostCard';
 import Pagination from './components/blog/Pagination';
+import useBlogLinkCopy from './components/blog/useBlogLinkCopy';
 import { blogPosts, type BlogPost } from './data/blog';
-import { blogCategories, getCategory } from './data/blogCategories';
+import { blogCategories, blogDescription, getCategory } from './data/blogCategories';
 
 const POSTS_PER_PAGE = 10;
 
 const tabBase =
-  'relative block whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:text-ink';
+  'blog-category-link relative block whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors';
 const tabOn = 'border-accent text-ink';
 const tabOff = 'border-transparent text-ink-3 hover:text-ink';
 
@@ -66,7 +69,9 @@ export default function BlogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedPage = Number(searchParams.get('page') ?? '1');
   const query = searchParams.get('q') ?? '';
+  const { copyLink, notice } = useBlogLinkCopy(categorySlug ?? '');
   const [mobileSearchOpen, setMobileSearchOpen] = useState(query !== '');
+  const mobileSearchButtonRef = useRef<HTMLButtonElement>(null);
 
   const setQuery = (q: string) => {
     // Typing resets to page 1; replace so each keystroke isn't a history entry.
@@ -110,12 +115,14 @@ export default function BlogPage() {
   const closeMobileSearch = () => {
     setQuery('');
     setMobileSearchOpen(false);
+    requestAnimationFrame(() => mobileSearchButtonRef.current?.focus());
   };
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      <BlogSkipLink />
       <AppAppBar backLink={category ? { to: '/blog', label: 'All posts' } : { to: '/', label: 'Back home' }} />
-      <main className="pt-40 md:pt-44">
+      <main id={BLOG_MAIN_ID} tabIndex={-1} className="blog-main pt-40 md:pt-44">
         <Container className="pb-4">
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-ink">
@@ -131,7 +138,7 @@ export default function BlogPage() {
             </a>
           </div>
           <p className="mt-2 max-w-2xl text-ink-2 text-pretty">
-            {category ? category.description : 'Product updates, guides, and news from the Factory Flow team.'}
+            {category ? category.description : blogDescription}
           </p>
         </Container>
 
@@ -140,7 +147,7 @@ export default function BlogPage() {
             <nav
               ref={tabsRef}
               aria-label="Categories"
-              className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className={`min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${mobileSearchOpen ? 'max-sm:invisible' : ''}`}
             >
               <ul className="flex gap-6">
                 <li>
@@ -174,10 +181,11 @@ export default function BlogPage() {
 
             {/* Phones: an icon that opens the search box over the tab row. */}
             <button
+              ref={mobileSearchButtonRef}
               type="button"
               onClick={() => setMobileSearchOpen(true)}
               aria-label="Search posts"
-              className="sm:hidden -mr-2 flex-shrink-0 rounded-lg p-2 text-ink-3 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              className={`sm:hidden -mr-2 flex-shrink-0 rounded-lg p-2 text-ink-3 hover:text-ink ${mobileSearchOpen ? 'invisible' : ''}`}
             >
               <Search className="h-5 w-5" />
             </button>
@@ -219,13 +227,14 @@ export default function BlogPage() {
           ) : (
             <div className="divide-y divide-line">
               {pageRows.map((post) => (
-                <PostRow key={post.slug} post={post} />
+                <PostRow key={post.slug} post={post} copyLink={copyLink} />
               ))}
             </div>
           )}
           <Pagination page={page} totalPages={totalPages} href={(p) => withParams(basePath, { q: query, page: p })} />
         </Container>
       </main>
+      <BlogCopyNotice message={notice} />
       <Footer />
     </div>
   );

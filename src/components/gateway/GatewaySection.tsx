@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowLeftRight, ArrowRight, Code2, Zap, ShieldCheck, Download, RefreshCw, Plug, SlidersHorizontal, ListChecks, ScrollText, Network } from 'lucide-react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeftRight, ArrowRight, ChevronLeft, ChevronRight, Code2, Zap, ShieldCheck, Download, RefreshCw, Plug, SlidersHorizontal, ListChecks, ScrollText, Network } from 'lucide-react';
 import Lightbox from '../Lightbox';
 import { Section, SectionHeader, buttonClass } from '../ui';
 import Showcase, { type ShowcaseItem } from '../Showcase';
@@ -10,6 +10,84 @@ import { MappingExample, ConversionExample, ChecksExample, SendExample, Activity
 import DownloadModal, { type Platform } from './DownloadModal';
 
 const SHOW_DOWNLOAD_BUTTON = import.meta.env.VITE_SHOW_GATEWAY_DOWNLOAD === 'true';
+const gatewayScreenshots = [
+  {
+    label: 'Gateway dashboard',
+    src: '/gateway-app.jpg',
+    alt: 'Factory Flow Gateway dashboard showing collector status, connections, throughput and logs',
+    width: 2500,
+    height: 1638,
+  },
+  {
+    label: 'CNC machine details',
+    src: '/gateway-app.png',
+    alt: 'Factory Flow Gateway showing live CNC machine part counts from an OPC UA connection',
+    width: 2868,
+    height: 1856,
+  },
+];
+
+function GatewayScreenshotCarousel() {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const last = gatewayScreenshots.length - 1;
+  const arrowClass = 'grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-canvas text-ink-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-40';
+
+  function goTo(index: number) {
+    if (!track.current || index < 0 || index > last) return;
+    track.current.scrollTo({ left: index * track.current.clientWidth });
+  }
+
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label="Factory Flow Gateway screenshots" className="mx-auto max-w-4xl">
+      <div
+        ref={track}
+        tabIndex={0}
+        aria-label="Scroll through Gateway screenshots"
+        onScroll={(event) => {
+          const { scrollLeft, clientWidth } = event.currentTarget;
+          if (clientWidth) setActive(Math.max(0, Math.min(last, Math.round(scrollLeft / clientWidth))));
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+        }}
+        className="flex aspect-[2500/1638] snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl border border-line-strong bg-canvas shadow-xl shadow-ink/10 [scrollbar-width:none] motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-scrollbar]:hidden"
+      >
+        {gatewayScreenshots.map(({ label, ...image }, i) => (
+          <div key={image.src} role="group" aria-roledescription="slide" aria-label={label} aria-hidden={active !== i} className="w-full flex-none snap-start">
+            <Lightbox src={image.src} alt={image.alt} wrapperClassName="block h-full">
+              <img {...image} className="block h-full w-full object-contain" draggable={false} loading="lazy" />
+            </Lightbox>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-2">
+        <button type="button" aria-label="Previous Gateway screenshot" disabled={active === 0} onClick={() => goTo(active - 1)} className={arrowClass}>
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </button>
+        {gatewayScreenshots.map(({ src, label }, i) => (
+          <button
+            key={src}
+            type="button"
+            aria-label={`Show ${label}`}
+            aria-current={active === i ? 'true' : undefined}
+            onClick={() => goTo(i)}
+            className="grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span aria-hidden="true" className={`h-1.5 rounded-full ${active === i ? 'w-4 bg-accent' : 'w-1.5 bg-ink-3/50'}`} />
+          </button>
+        ))}
+        <button type="button" aria-label="Next Gateway screenshot" disabled={active === last} onClick={() => goTo(active + 1)} className={arrowClass}>
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </button>
+      </div>
+      <p className="sr-only" aria-live="polite">{gatewayScreenshots[active].label}, {active + 1} of {gatewayScreenshots.length}</p>
+    </div>
+  );
+}
 
 function detectPlatform(): Platform {
   const ua = navigator.userAgent;
@@ -166,18 +244,7 @@ export default function GatewaySection() {
       </SectionHeader>
 
       <div ref={ref} className={`gw-reveal ${inView ? 'gw-in-view' : ''}`}>
-        <div className="max-w-4xl mx-auto rounded-2xl border border-line-strong bg-canvas overflow-hidden shadow-xl shadow-ink/10">
-          <Lightbox src="/gateway-app.jpg" alt="Factory Flow Gateway dashboard" wrapperClassName="block">
-            <img
-              src="/gateway-app.jpg"
-              alt="Factory Flow Gateway dashboard showing collector status, connections, throughput and logs"
-              width={2500}
-              height={1638}
-              className="block w-full h-auto"
-              loading="lazy"
-            />
-          </Lightbox>
-        </div>
+        <GatewayScreenshotCarousel />
       </div>
 
       <div className="mt-20 md:mt-24">

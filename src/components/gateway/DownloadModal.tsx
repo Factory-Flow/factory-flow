@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type SVGProps } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode, type SVGProps } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2, Check } from 'lucide-react';
 import { AppleIcon, WindowsIcon, LinuxIcon } from './PlatformIcons';
@@ -37,7 +37,8 @@ function toTopPlatform(platform: Platform): TopPlatform {
 
 const DOWNLOAD_API_URL = import.meta.env.VITE_DOWNLOAD_API_URL || 'https://downloads.factoryflow.io';
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
-const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const REQUEST_ERROR = 'Something went wrong. Please try again.';
 
 declare global {
   interface Window {
@@ -46,34 +47,38 @@ declare global {
         container: HTMLElement,
         options: {
           sitekey: string;
+          appearance: 'interaction-only';
+          size: 'normal' | 'compact';
           callback: (token: string) => void;
           'error-callback'?: () => void;
           'expired-callback'?: () => void;
         }
       ) => string;
-      reset: (widgetId?: string) => void;
       remove: (widgetId?: string) => void;
     };
   }
 }
 
+let turnstileScript: Promise<void> | undefined;
+
 function loadTurnstileScript(): Promise<void> {
   if (window.turnstile) return Promise.resolve();
-  const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT_SRC}"]`);
-  if (existing) {
-    return new Promise((resolve) => {
-      if (window.turnstile) resolve();
-      else existing.addEventListener('load', () => resolve(), { once: true });
-    });
-  }
-  return new Promise((resolve) => {
+  turnstileScript ??= new Promise<void>((resolve, reject) => {
     const script = document.createElement('script');
+    const fail = () => {
+      script.remove();
+      reject(new Error('Turnstile failed to load'));
+    };
     script.src = TURNSTILE_SCRIPT_SRC;
     script.async = true;
-    script.defer = true;
-    script.onload = () => resolve();
+    script.onload = () => window.turnstile ? resolve() : fail();
+    script.onerror = fail;
     document.head.appendChild(script);
+  }).catch((error: unknown) => {
+    turnstileScript = undefined;
+    throw error;
   });
+  return turnstileScript;
 }
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -89,11 +94,14 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
   const [platform, setPlatform] = useState<Platform>(initialPlatform);
   const [email, setEmail] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
+  const [verificationFailed, setVerificationFailed] = useState(false);
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   const turnstileRef = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<string | undefined>(undefined);
+  const requestRef = useRef<AbortController | undefined>(undefined);
+  const closeTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (!open) return;
@@ -104,23 +112,51 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
   useEffect(() => {
     if (!open || !TURNSTILE_SITE_KEY) return;
     let cancelled = false;
+    let widgetId: string | undefined;
+    const fail = () => {
+      if (cancelled) return;
+      setTurnstileToken('');
+      setVerificationFailed(true);
+    };
+
     loadTurnstileScript().then(() => {
-      if (cancelled || !turnstileRef.current || !window.turnstile) return;
-      widgetId.current = window.turnstile.render(turnstileRef.current, {
+      const container = turnstileRef.current;
+      if (cancelled || !container || !window.turnstile) return;
+      widgetId = window.turnstile.render(container, {
         sitekey: TURNSTILE_SITE_KEY,
-        callback: (token) => setTurnstileToken(token),
-        'error-callback': () => setTurnstileToken(''),
-        'expired-callback': () => setTurnstileToken(''),
+        appearance: 'interaction-only',
+        size: container.clientWidth < 300 ? 'compact' : 'normal',
+        callback: (token) => {
+          if (cancelled) return;
+          setTurnstileToken(token);
+          setVerificationFailed(false);
+        },
+        'error-callback': fail,
+        'expired-callback': () => {
+          if (!cancelled) setTurnstileToken('');
+        },
       });
-    });
+    }).catch(fail);
     return () => {
       cancelled = true;
-      if (widgetId.current && window.turnstile) {
-        window.turnstile.remove(widgetId.current);
-        widgetId.current = undefined;
-      }
+      if (widgetId) window.turnstile?.remove(widgetId);
     };
-  }, [open]);
+  }, [open, verificationAttempt]);
+
+  const handleClose = useCallback(() => {
+    if (closeTimer.current !== undefined) return;
+    requestRef.current?.abort();
+    setVisible(false);
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = undefined;
+      setStatus('idle');
+      setErrorMessage('');
+      setEmail('');
+      setTurnstileToken('');
+      setVerificationFailed(false);
+      onClose();
+    }, 200);
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -129,7 +165,12 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, handleClose]);
+
+  useEffect(() => () => {
+    requestRef.current?.abort();
+    if (closeTimer.current !== undefined) window.clearTimeout(closeTimer.current);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -146,21 +187,24 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
     }
   }
 
-  function handleClose() {
-    setVisible(false);
-    setTimeout(() => {
-      setStatus('idle');
-      setErrorMessage('');
-      setEmail('');
-      setTurnstileToken('');
-      onClose();
-    }, 200);
+  function retryVerification() {
+    setTurnstileToken('');
+    setVerificationFailed(false);
+    setVerificationAttempt((attempt) => attempt + 1);
+  }
+
+  function showRequestError(message = REQUEST_ERROR) {
+    setStatus('error');
+    setErrorMessage(message);
+    retryVerification();
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email || !turnstileToken || status === 'submitting') return;
+    if (!email || !turnstileToken || requestRef.current || closeTimer.current !== undefined) return;
 
+    const request = new AbortController();
+    requestRef.current = request;
     setStatus('submitting');
     setErrorMessage('');
 
@@ -169,27 +213,28 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, platform, turnstileToken }),
+        signal: request.signal,
       });
       const data = await res.json().catch(() => ({}));
+      if (request.signal.aborted) return;
       if (!res.ok) {
-        setStatus('error');
-        setErrorMessage(data.error || 'Something went wrong. Please try again.');
-        if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
-        setTurnstileToken('');
+        showRequestError(typeof data?.error === 'string' && data.error ? data.error : REQUEST_ERROR);
         return;
       }
       setStatus('success');
     } catch {
-      setStatus('error');
-      setErrorMessage('Something went wrong. Please try again.');
-      if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
-      setTurnstileToken('');
+      if (!request.signal.aborted) showRequestError();
+    } finally {
+      if (requestRef.current === request) requestRef.current = undefined;
     }
   }
 
   if (!open) return null;
 
   const topPlatform = toTopPlatform(platform);
+  const verifying = Boolean(TURNSTILE_SITE_KEY && !turnstileToken && !verificationFailed);
+  const busy = verifying || status === 'submitting';
+  const submitLabel = status === 'submitting' ? 'Sending…' : verifying ? 'Verifying…' : 'Send me the download link';
 
   return createPortal(
     <div
@@ -199,7 +244,7 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
       onClick={handleClose}
     >
       <div
-        className={`relative w-full max-w-md rounded-2xl border border-line bg-canvas p-6 shadow-2xl transition-all duration-200 ${
+        className={`relative max-h-full w-full max-w-md overflow-y-auto rounded-2xl border border-line bg-canvas p-6 shadow-2xl transition-all duration-200 ${
           visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -279,24 +324,35 @@ export default function DownloadModal({ open, onClose, initialPlatform }: Downlo
               <input
                 type="email"
                 required
-                placeholder="you@example.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-lg border border-line-strong bg-canvas px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
               />
 
-              {TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
+              {status === 'error' && <p role="alert" className="text-xs text-fault">{errorMessage}</p>}
 
-              {status === 'error' && <p className="text-xs text-fault">{errorMessage}</p>}
+              {verificationFailed && (
+                <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                  <p role="alert" className="text-fault">Verification couldn’t finish.</p>
+                  <button type="button" onClick={retryVerification} className="cursor-pointer font-medium text-accent underline hover:text-accent-hover">
+                    Retry verification
+                  </button>
+                </div>
+              )}
 
-              <button
-                type="submit"
-                disabled={!email || !turnstileToken || status === 'submitting'}
-                className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-colors text-base cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {status === 'submitting' && <Loader2 className="w-4 h-4 animate-spin" />}
-                Send me the download link
-              </button>
+              <div>
+                {TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
+                <button
+                  type="submit"
+                  disabled={!email || !turnstileToken || busy}
+                  aria-busy={busy}
+                  className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-colors text-base cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {busy && <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin motion-reduce:animate-none" />}
+                  {submitLabel}
+                </button>
+              </div>
             </form>
           </>
         )}

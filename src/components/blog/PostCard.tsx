@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom';
-import { formatPostDate, type BlogPost } from '../../data/blog';
+import { formatPostDate, isRecentPost, type BlogPost } from '../../data/blog';
+import { blogPostPath } from '../../data/blogRoutes';
+import NewPostBadge from './NewPostBadge';
+import PostActions from './PostActions';
 import PostCover from './PostCover';
+import type { CopyBlogLink } from './useBlogLinkCopy';
 
 export function PostMeta({ post, showUpdated = false }: { post: BlogPost; showUpdated?: boolean }) {
   return (
@@ -33,17 +37,20 @@ export function CategoryLabel({ post }: { post: BlogPost }) {
 }
 
 /** Compact horizontal row for the main post list: small thumbnail, text beside it. */
-export function PostRow({ post }: { post: BlogPost }) {
+export function PostRow({ post, copyLink }: { post: BlogPost; copyLink: CopyBlogLink }) {
   return (
-    <article className="group relative flex items-center gap-5 sm:gap-6 py-5">
-      <PostCover post={post} zoomOnHover className="w-28 sm:w-40 flex-shrink-0 aspect-[16/10] rounded-xl" />
+    <article className="group relative flex items-center gap-3 py-5 sm:gap-6">
+      <PostCover post={post} zoomOnHover className="w-20 sm:w-40 flex-shrink-0 aspect-[16/10] rounded-xl" />
       <div className="min-w-0 flex-1">
-        <CategoryLabel post={post} />
-        <h3 className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-ink line-clamp-2 group-hover:text-accent transition-colors">
-          <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0">
+        <div className="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-0.5">
+          <CategoryLabel post={post} />
+          {!post.draft && isRecentPost(post.date) && <NewPostBadge />}
+        </div>
+        <h2 className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-ink line-clamp-2 group-hover:text-accent transition-colors">
+          <Link to={blogPostPath(post.slug)} className="after:absolute after:inset-0">
             {post.title}
           </Link>
-        </h3>
+        </h2>
         {post.description && (
           <p className="mt-1 hidden sm:block text-sm text-ink-2 leading-normal line-clamp-1">{post.description}</p>
         )}
@@ -51,6 +58,7 @@ export function PostRow({ post }: { post: BlogPost }) {
           <PostMeta post={post} />
         </div>
       </div>
+      <PostActions title={post.title} slug={post.slug} copyLink={copyLink} />
     </article>
   );
 }

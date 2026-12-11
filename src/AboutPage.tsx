@@ -6,7 +6,6 @@ import Footer from './components/Footer';
 import { Container, IconTile, buttonClass } from './components/ui';
 import { trackSignupClick } from './analytics';
 import { LogoMark } from './components/Logo';
-import { SHOW_BLOG } from './featureFlags';
 
 /*
  * About page content. Everything editable lives in these constants.
@@ -152,16 +151,11 @@ export default function AboutPage() {
             </div>
             <p className="mt-8 max-w-3xl text-ink-2 leading-relaxed">
               We ship improvements regularly, from new features to faster dashboards and better reliability.{' '}
-              {SHOW_BLOG && (
-                <>
-                  See what's new in our{' '}
-                  <Link to="/blog/category/product" className="font-medium text-accent hover:text-accent-hover">
-                    product updates
-                  </Link>
-                  , and check
-                </>
-              )}
-              {!SHOW_BLOG && 'Check'} live uptime on our{' '}
+              See what's new in our{' '}
+              <Link to="/blog/category/product" className="font-medium text-accent hover:text-accent-hover">
+                product updates
+              </Link>
+              , and check live uptime on our{' '}
               <a
                 href="https://status.factoryflow.io"
                 target="_blank"

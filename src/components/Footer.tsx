@@ -5,7 +5,7 @@ import { openCookieSettings } from '../analytics';
 import CookieConsentToast from './CookieConsentToast';
 import SitemarkIcon from './Logo';
 import { Container, buttonClass } from './ui';
-import { SHOW_ABOUT, SHOW_BLOG, SHOW_COMPARISONS } from '../featureFlags';
+import { SHOW_ABOUT, SHOW_COMPARISONS } from '../featureFlags';
 
 export default function Footer() {
   const location = useLocation();
@@ -91,9 +91,7 @@ export default function Footer() {
                 {SHOW_ABOUT && (
                   <li><a href="/about" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">About</a></li>
                 )}
-                {SHOW_BLOG && (
-                  <li><a href="/blog" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Blog</a></li>
-                )}
+                <li><a href="/blog" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Blog</a></li>
                 <li><a href="mailto:support@factoryflow.io" className="text-ink-2 hover:text-ink transition-colors cursor-pointer">Contact</a></li>
               </ul>
             </div>

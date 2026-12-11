@@ -10,6 +10,8 @@ export type BlogCategory = {
   description: string;
 };
 
+export const blogDescription = 'Product updates, guides, and news from the Factory Flow team.';
+
 export const blogCategories: BlogCategory[] = [
   {
     slug: 'product',
